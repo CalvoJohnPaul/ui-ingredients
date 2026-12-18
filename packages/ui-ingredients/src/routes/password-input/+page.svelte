@@ -1,5 +1,5 @@
 <script lang="ts">
-import {PasswordInput} from '$lib/index.js';
+import {PasswordInput} from '@lib';
 import EyeIcon from '../@icons/EyeIcon.svelte';
 import EyeOffIcon from '../@icons/EyeOffIcon.svelte';
 

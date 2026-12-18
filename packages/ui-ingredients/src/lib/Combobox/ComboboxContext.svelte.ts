@@ -1,6 +1,6 @@
 import type {ItemGroupProps, ItemProps} from '@zag-js/combobox';
 import {createContext} from 'svelte';
-import type {Accessor} from '$lib/types.js';
+import type {Accessor} from '../types.js';
 import type {CreateComboboxReturn} from './createCombobox.svelte.js';
 
 export const [getComboboxContext, setComboboxContext] =

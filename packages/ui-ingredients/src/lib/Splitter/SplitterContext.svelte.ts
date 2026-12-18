@@ -1,5 +1,5 @@
 import {createContext} from 'svelte';
-import type {Accessor} from '$lib/types.js';
+import type {Accessor} from '../types.js';
 import type {CreateSplitterReturn} from './createSplitter.svelte.js';
 
 export const [getSplitterContext, setSplitterContext] =

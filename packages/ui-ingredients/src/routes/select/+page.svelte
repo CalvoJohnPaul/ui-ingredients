@@ -1,5 +1,5 @@
 <script lang="ts">
-import {createListCollection, Portal, Select} from '$lib/index.js';
+import {createListCollection, Portal, Select} from '@lib';
 import CheckIcon from '../@icons/CheckIcon.svelte';
 import ChevronDownIcon from '../@icons/ChevronDownIcon.svelte';
 import XIcon from '../@icons/XIcon.svelte';

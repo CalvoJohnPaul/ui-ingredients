@@ -1,6 +1,10 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
+		"paths": {
+			"@lib": ["./src/lib/index.ts"],
+			"@lib/*": ["./src/lib/*"]
+		},
 		"allowJs": true,
 		"checkJs": true,
 		"esModuleInterop": true,
@@ -12,5 +16,6 @@
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext"
 	},
-	"include": ["src"]
+	"include": ["src", "tests", "playwright.config.ts"],
+	"exclude": ["tests/dist"]
 }

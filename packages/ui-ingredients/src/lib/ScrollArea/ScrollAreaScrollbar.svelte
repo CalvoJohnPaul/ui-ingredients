@@ -1,7 +1,7 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
-import type {HtmlIngredientProps} from '$lib/types.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
+import type {HtmlIngredientProps} from '../types.js';
 import type {ScrollbarProps} from '@zag-js/scroll-area';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';

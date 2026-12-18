@@ -1,0 +1,84 @@
+name: publish-npm-package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/ui-ingredients/package.json
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.compare.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: compare
+        name: Check for a version increase across the entire push
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          manifest=packages/ui-ingredients/package.json
+          previous=$(git show "$BEFORE:$manifest" | jq -er .version)
+          current=$(jq -er .version "$manifest")
+          if [[ "$previous" == "$current" ]]; then
+            echo "Version unchanged: $current"
+            exit 0
+          fi
+          npm exec --yes --package=semver@7.8.6 -- semver "$current" --include-prerelease -r ">$previous"
+          tag=latest
+          if [[ "${current%%+*}" == *-* ]]; then tag=next; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: version
+    if: needs.version.outputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter ui-ingredients check
+      - run: pnpm --filter ui-ingredients exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test
+      - run: pnpm --filter ui-ingredients run package
+      - run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+        working-directory: packages/ui-ingredients
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/ui-ingredients-*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: [version, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency: publish-ui-ingredients
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+      - name: Publish the verified tarball using npm trusted publishing
+        env:
+          DIST_TAG: ${{ needs.version.outputs.tag }}
+        run: npm publish ./ui-ingredients-*.tgz --access public --provenance --tag "$DIST_TAG"

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Accordion} from '$lib/index.js';
+import {Accordion} from '@lib';
 import ChevronDownIcon from '../@icons/ChevronDownIcon.svelte';
 
 let items = [

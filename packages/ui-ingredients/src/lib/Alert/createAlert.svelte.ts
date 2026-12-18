@@ -1,8 +1,8 @@
 import {getDocument, getWindow} from '@zag-js/dom-query';
 import type {HTMLAttributes} from 'svelte/elements';
-import {getEnvironmentContext} from '$lib/EnvironmentProvider/EnvironmentProviderContext.svelte.js';
-import {getLocaleContext} from '$lib/LocaleProvider/LocaleProviderContext.svelte.js';
-import type {Accessor} from '$lib/types.js';
+import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 import {anatomy} from './Alert.anatomy.js';
 
 interface ElementIds {
@@ -41,12 +41,15 @@ export function createAlert(props: Accessor<CreateAlertProps>): Accessor<CreateA
   $effect(() => {
     const rootNode = environment?.().getRootNode() ?? document;
 
-    const doc = getDocument(rootNode);
     const win = getWindow(rootNode);
+    const scope =
+      rootNode instanceof win.Element || rootNode instanceof win.DocumentFragment
+        ? rootNode
+        : getDocument(rootNode);
 
     function handler() {
-      hasTitle = doc.getElementById(ids.title) !== null;
-      hasDescription = doc.getElementById(ids.description) !== null;
+      hasTitle = scope.querySelector(`#${CSS.escape(ids.title)}`) !== null;
+      hasDescription = scope.querySelector(`#${CSS.escape(ids.description)}`) !== null;
     }
 
     handler();

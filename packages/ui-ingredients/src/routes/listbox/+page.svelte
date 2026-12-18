@@ -1,5 +1,5 @@
 <script lang="ts">
-import {createListCollection, Listbox} from '$lib/index.js';
+import {createListCollection, Listbox} from '@lib';
 import CheckIcon from '../@icons/CheckIcon.svelte';
 
 let collection = createListCollection({

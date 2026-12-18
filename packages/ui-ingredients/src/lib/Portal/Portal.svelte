@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
+import {defineKeyset} from '../defineKeySet.js';
 import {portal} from '@zag-js/svelte';
 import {fromAction} from 'svelte/attachments';
 import type {SvelteHTMLElements} from 'svelte/elements';

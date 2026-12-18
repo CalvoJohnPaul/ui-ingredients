@@ -31,12 +31,14 @@ export function createPresence(
     lazyMount = false,
     keepMounted = true,
     animateOnMount = true,
+    onEnterComplete,
     onExitComplete,
   } = $derived(props());
 
   const service = useMachine(presence.machine, () => ({
     present,
     immediate,
+    onEnterComplete,
     onExitComplete,
   }));
 
@@ -45,7 +47,8 @@ export function createPresence(
   function getPresenceProps(): HTMLAttributes<HTMLElement> {
     return {
       hidden: !api.present,
-      'data-state': api.skip && !animateOnMount ? undefined : present ? 'open' : 'closed',
+      // Zag's mergeProps preserves earlier values for undefined. Null clears the attribute.
+      'data-state': api.skip && !animateOnMount ? null : present ? 'open' : 'closed',
       [createAttachmentKey()]: (node) => {
         api.setNode(node);
         return api.setNode(null);

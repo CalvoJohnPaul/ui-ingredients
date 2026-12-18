@@ -1,5 +1,5 @@
 <script lang="ts">
-import Label from '$components/ui/Label.svelte';
+import Label from '@components/ui/Label.svelte';
 import {AngleSlider} from 'ui-ingredients';
 
 let degrees = [0, 45, 90, 135, 180, 225, 270, 315];

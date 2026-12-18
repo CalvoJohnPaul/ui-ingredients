@@ -1,6 +1,6 @@
 <script lang="ts">
 import {page} from '$app/state';
-import {components, overview, utilities} from '$velite';
+import {components, overview, utilities} from '@velite';
 import {ChevronLeftIcon, ChevronRightIcon} from '@untitled-theme/icons-svelte';
 
 const links = [

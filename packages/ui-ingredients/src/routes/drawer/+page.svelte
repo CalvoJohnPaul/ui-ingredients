@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Drawer} from '$lib/index.js';
+import {Drawer} from '@lib';
 
 let open = $state(false);
 

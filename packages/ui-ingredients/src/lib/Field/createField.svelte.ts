@@ -6,9 +6,9 @@ import type {
   HTMLSelectAttributes,
   HTMLTextareaAttributes,
 } from 'svelte/elements';
-import {getEnvironmentContext} from '$lib/EnvironmentProvider/EnvironmentProviderContext.svelte.js';
-import {getLocaleContext} from '$lib/LocaleProvider/LocaleProviderContext.svelte.js';
-import type {Accessor} from '$lib/types.js';
+import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 import {parts} from './Field.anatomy.js';
 
 interface ElementIds {

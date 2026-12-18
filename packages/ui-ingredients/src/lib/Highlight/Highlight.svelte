@@ -2,8 +2,8 @@
 import type {HighlightWordProps} from '@zag-js/highlight-word';
 import {highlightWord} from '@zag-js/highlight-word';
 import type {Merge} from 'type-fest';
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 
 export interface HighlightProps

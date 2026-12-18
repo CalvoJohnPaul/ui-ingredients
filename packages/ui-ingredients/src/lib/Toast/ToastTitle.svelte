@@ -20,7 +20,7 @@ let mergedProps = $derived(mergeProps(toast().getTitleProps(), props));
 </script>
 
 {#if asChild}
-	{@render asChild(mergedProps)}
+	{@render asChild(() => mergedProps)}
 {:else}
 	<h2 bind:this={ref} {...mergedProps}>
 		{#if children}

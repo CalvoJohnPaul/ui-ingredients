@@ -1,4 +1,4 @@
-import {createSafeContext} from '$lib/createSafeContext.svelte.js';
+import {createSafeContext} from '../createSafeContext.svelte.js';
 import type {Accessor} from '../types.js';
 
 export interface Environment {

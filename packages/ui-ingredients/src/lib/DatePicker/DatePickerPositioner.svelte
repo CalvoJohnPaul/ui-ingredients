@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {getPresenceContext} from '$lib/Presence/PresenceContext.svelte.js';
+import {getPresenceContext} from '../Presence/PresenceContext.svelte.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {HtmlIngredientProps} from '../types.js';
 import {getDatePickerContext} from './DatePickerContext.svelte.js';

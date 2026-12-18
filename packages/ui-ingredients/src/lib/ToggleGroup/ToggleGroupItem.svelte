@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {splitProps} from '$lib/splitProps.js';
+import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {ItemProps, ItemState} from '@zag-js/toggle-group';
 import type {Merge} from 'type-fest';

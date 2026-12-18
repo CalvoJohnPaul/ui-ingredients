@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Slider} from '$lib/index.js';
+import {Slider} from '@lib';
 
 let value = $state([0, 25]);
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {ToggleGroup} from '$lib/index.js';
+import {ToggleGroup} from '@lib';
 
 let value: string[] = $state([]);
 

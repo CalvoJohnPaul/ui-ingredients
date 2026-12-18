@@ -1,9 +1,9 @@
 import * as numberInput from '@zag-js/number-input';
 import {normalizeProps, useMachine} from '@zag-js/svelte';
-import {getEnvironmentContext} from '$lib/EnvironmentProvider/EnvironmentProviderContext.svelte.js';
-import {getFieldContext} from '$lib/Field/FieldContext.svelte.js';
-import {getLocaleContext} from '$lib/LocaleProvider/LocaleProviderContext.svelte.js';
-import type {Accessor} from '$lib/types.js';
+import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {getFieldContext} from '../Field/FieldContext.svelte.js';
+import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 
 export interface CreateNumberInputProps extends Omit<numberInput.Props, 'dir' | 'getRootNode'> {}
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {AngleSlider} from '$lib/index.js';
+import {AngleSlider} from '@lib';
 
 let degrees = [0, 45, 90, 135, 180, 225, 270, 315];
 </script>

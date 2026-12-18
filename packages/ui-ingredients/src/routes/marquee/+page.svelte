@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Marquee} from '$lib/index.js';
+import {Marquee} from '@lib';
 
 const items = [
 	{name: 'Microsoft', logo: '🏢'},

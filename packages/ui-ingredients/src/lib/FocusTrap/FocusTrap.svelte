@@ -4,9 +4,9 @@ import {mergeProps} from '@zag-js/svelte';
 import {BROWSER} from 'esm-env';
 import {createAttachmentKey} from 'svelte/attachments';
 import type {Merge} from 'type-fest';
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {getEnvironmentContext} from '$lib/EnvironmentProvider/EnvironmentProviderContext.svelte.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 
 interface FocusTrapOptions
@@ -51,6 +51,7 @@ let focusTrapPropKeys = defineKeyset<FocusTrapOptions>()([
 	'trapStack',
 	'followControlledElements',
 	'getShadowRoot',
+	'persistentElements',
 	'disabled',
 ]);
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {RadioGroup} from '$lib/index.js';
+import {RadioGroup} from '@lib';
 
 let items = [
 	{value: '1', label: 'Item 1'},

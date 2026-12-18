@@ -1,6 +1,6 @@
 <script lang="ts">
 import {Portal, Tooltip} from 'ui-ingredients';
-import Button from '$components/ui/Button.svelte';
+import Button from '@components/ui/Button.svelte';
 </script>
 
 <Tooltip.Root lazyMount>

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {ColorPicker} from '$lib/index.js';
+import {ColorPicker} from '@lib';
 import DropperIcon from '../@icons/DropperIcon.svelte';
 
 let presets = [
@@ -47,7 +47,7 @@ $inspect({value});
 					</ColorPicker.EyeDropperTrigger>
 
 					<div
-						style="height:40px;flex-grow:1;display:grid;grid-rows:repeat(2, 1fr);gap:5px;"
+						style="height:40px;flex-grow:1;display:grid;grid-template-rows:repeat(2, 1fr);gap:5px;"
 					>
 						<ColorPicker.ChannelSlider channel="hue">
 							<ColorPicker.ChannelSliderTrack />

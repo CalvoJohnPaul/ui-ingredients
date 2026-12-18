@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Tabs} from '$lib/index.js';
+import {Tabs} from '@lib';
 
 let items = [
 	{

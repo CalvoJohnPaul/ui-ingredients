@@ -1,9 +1,9 @@
 <script lang="ts">
 import {DropperIcon} from '@untitled-theme/icons-svelte';
 import {ColorPicker} from 'ui-ingredients';
-import IconButton from '$components/ui/IconButton.svelte';
-import Input from '$components/ui/Input.svelte';
-import Label from '$components/ui/Label.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
 
 let presets = [
 	'hsl(10, 81%, 59%)',
@@ -92,7 +92,7 @@ let presets = [
 				<div class="mt-4 flex items-center gap-4">
 					<ColorPicker.EyeDropperTrigger>
 						{#snippet asChild(props)}
-							<IconButton {...props()}> <DropperIcon /> </IconButton>
+							<IconButton {...props()}> <DropperIcon class="shrink-0" /> </IconButton>
 						{/snippet}
 					</ColorPicker.EyeDropperTrigger>
 

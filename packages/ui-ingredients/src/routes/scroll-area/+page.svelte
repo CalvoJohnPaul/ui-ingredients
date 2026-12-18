@@ -1,5 +1,5 @@
 <script lang="ts">
-import {ScrollArea} from '$lib/index.js';
+import {ScrollArea} from '@lib';
 </script>
 
 <ScrollArea.Root>

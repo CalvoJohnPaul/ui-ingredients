@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Checkbox, Field} from '$lib/index.js';
+import {Checkbox, Field} from '@lib';
 import CheckIcon from '../@icons/CheckIcon.svelte';
 
 let checked = $state(false);

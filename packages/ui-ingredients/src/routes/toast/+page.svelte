@@ -1,5 +1,5 @@
 <script lang="ts">
-import {createToaster, Toast, Toaster} from '$lib/index.js';
+import {createToaster, Toast, Toaster} from '@lib';
 
 const toaster = createToaster({
 	placement: 'bottom-end',

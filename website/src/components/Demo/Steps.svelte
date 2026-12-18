@@ -1,5 +1,5 @@
 <script lang="ts">
-import Button from '$components/ui/Button.svelte';
+import Button from '@components/ui/Button.svelte';
 import {CheckIcon} from '@untitled-theme/icons-svelte';
 import {Steps} from 'ui-ingredients';
 

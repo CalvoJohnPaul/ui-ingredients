@@ -1,5 +1,5 @@
 <script lang="ts">
-import {RatingGroup} from '$lib/index.js';
+import {RatingGroup} from '@lib';
 import StarIcon from '../@icons/StarIcon.svelte';
 
 let value = $state(1);

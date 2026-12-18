@@ -1,6 +1,6 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';
@@ -52,6 +52,7 @@ let createComboboxPropKeys = defineKeyset<CreateComboboxProps>()([
 	'name',
 	'form',
 	'disabled',
+	'loading',
 	'readOnly',
 	'invalid',
 	'required',

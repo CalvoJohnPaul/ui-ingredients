@@ -1,7 +1,7 @@
 <script>
 import {page} from '$app/state';
-import {navbarStore} from '$stores/navbar.svelte';
-import {components, overview, utilities} from '$velite';
+import {navbarStore} from '@stores/navbar.svelte.ts';
+import {components, overview, utilities} from '@velite';
 import {Drawer, Portal, ScrollArea} from 'ui-ingredients';
 import Search from './Search.svelte';
 

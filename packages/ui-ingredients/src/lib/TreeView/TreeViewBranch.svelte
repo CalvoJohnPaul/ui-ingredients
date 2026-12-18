@@ -1,8 +1,8 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {setCollapsibleContext} from '$lib/Collapsible/CollapsibleContext.svelte.js';
-import {createCollapsible} from '$lib/Collapsible/createCollapsible.svelte.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {setCollapsibleContext} from '../Collapsible/CollapsibleContext.svelte.js';
+import {createCollapsible} from '../Collapsible/createCollapsible.svelte.js';
+import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {NodeProps, NodeState} from '@zag-js/tree-view';
 import type {Merge} from 'type-fest';
@@ -55,7 +55,7 @@ setTreeViewNodePropsContext(() => nodeProps);
 </script>
 
 {#if asChild}
-	{@render asChild(mergedProps, nodeState)}
+	{@render asChild(() => mergedProps, nodeState)}
 {:else}
 	<div bind:this={ref} {...mergedProps}>{@render children?.(nodeState)}</div>
 {/if}

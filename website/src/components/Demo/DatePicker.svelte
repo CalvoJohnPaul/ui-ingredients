@@ -5,9 +5,9 @@ import {
 	ChevronRightIcon,
 } from '@untitled-theme/icons-svelte';
 import {DatePicker, Portal} from 'ui-ingredients';
-import IconButton from '$components/ui/IconButton.svelte';
-import Input from '$components/ui/Input.svelte';
-import Label from '$components/ui/Label.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
 
 let cellStyle = [
 	'flex',
@@ -92,7 +92,7 @@ let rangeTextStyle = [
 			</DatePicker.Input>
 			<DatePicker.Trigger>
 				{#snippet asChild(props)}
-					<IconButton {...props()}> <CalendarIcon /> </IconButton>
+					<IconButton {...props()}> <CalendarIcon class="shrink-0" /> </IconButton>
 				{/snippet}
 			</DatePicker.Trigger>
 		</DatePicker.Control>
@@ -141,13 +141,13 @@ let rangeTextStyle = [
 					<DatePicker.View view="day">
 						<DatePicker.ViewControl class={viewControlStyle}>
 							<DatePicker.PrevTrigger class={prevOrNextTriggerStyle}>
-								<ChevronLeftIcon />
+								<ChevronLeftIcon class="shrink-0" />
 							</DatePicker.PrevTrigger>
 							<DatePicker.ViewTrigger>
 								<DatePicker.RangeText class={rangeTextStyle} />
 							</DatePicker.ViewTrigger>
 							<DatePicker.NextTrigger class={prevOrNextTriggerStyle}>
-								<ChevronRightIcon />
+								<ChevronRightIcon class="shrink-0" />
 							</DatePicker.NextTrigger>
 						</DatePicker.ViewControl>
 
@@ -190,13 +190,13 @@ let rangeTextStyle = [
 					<DatePicker.View view="month">
 						<DatePicker.ViewControl class={viewControlStyle}>
 							<DatePicker.PrevTrigger class={prevOrNextTriggerStyle}>
-								<ChevronLeftIcon />
+								<ChevronLeftIcon class="shrink-0" />
 							</DatePicker.PrevTrigger>
 							<DatePicker.ViewTrigger>
 								<DatePicker.RangeText class={rangeTextStyle} />
 							</DatePicker.ViewTrigger>
 							<DatePicker.NextTrigger class={prevOrNextTriggerStyle}>
-								<ChevronRightIcon />
+								<ChevronRightIcon class="shrink-0" />
 							</DatePicker.NextTrigger>
 						</DatePicker.ViewControl>
 
@@ -225,13 +225,13 @@ let rangeTextStyle = [
 					<DatePicker.View view="year">
 						<DatePicker.ViewControl class={viewControlStyle}>
 							<DatePicker.PrevTrigger class={prevOrNextTriggerStyle}>
-								<ChevronLeftIcon />
+								<ChevronLeftIcon class="shrink-0" />
 							</DatePicker.PrevTrigger>
 							<DatePicker.ViewTrigger>
 								<DatePicker.RangeText class={rangeTextStyle} />
 							</DatePicker.ViewTrigger>
 							<DatePicker.NextTrigger class={prevOrNextTriggerStyle}>
-								<ChevronRightIcon />
+								<ChevronRightIcon class="shrink-0" />
 							</DatePicker.NextTrigger>
 						</DatePicker.ViewControl>
 

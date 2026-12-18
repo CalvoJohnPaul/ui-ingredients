@@ -1,5 +1,5 @@
 <script lang="ts">
-import {NumberInput} from '$lib/index.js';
+import {NumberInput} from '@lib';
 import ChevronDownIcon from '../@icons/ChevronDownIcon.svelte';
 import ChevronUpIcon from '../@icons/ChevronUpIcon.svelte';
 

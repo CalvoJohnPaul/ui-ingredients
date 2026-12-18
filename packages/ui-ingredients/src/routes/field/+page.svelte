@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Field} from '$lib/index.js';
+import {Field} from '@lib';
 import {tick} from 'svelte';
 
 let data = $state({

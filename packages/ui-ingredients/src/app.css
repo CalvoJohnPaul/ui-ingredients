@@ -2065,7 +2065,7 @@ h6 {
 	width: 400px;
 }
 
-[data-scope="marquee"][data-part="root"][data-paused] * {
+[data-scope="marquee"][data-part="root"]:where([data-paused]) * {
 	animation-play-state: paused !important;
 }
 

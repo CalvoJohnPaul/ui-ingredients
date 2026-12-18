@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import type {HtmlIngredientProps} from '$lib/types.js';
+import type {HtmlIngredientProps} from '../types.js';
 import {mergeProps} from '@zag-js/svelte';
 import {getScrollAreaContext} from './ScrollAreaContext.svelte.js';
 

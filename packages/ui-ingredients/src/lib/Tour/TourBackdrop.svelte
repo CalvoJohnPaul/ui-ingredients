@@ -1,6 +1,6 @@
 <script lang="ts" module>
-import {createPresence} from '$lib/Presence/createPresence.svelte.js';
-import {getPresenceStrategyPropsContext} from '$lib/Presence/PresenceContext.svelte.js';
+import {createPresence} from '../Presence/createPresence.svelte.js';
+import {getPresenceStrategyPropsContext} from '../Presence/PresenceContext.svelte.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {HtmlIngredientProps} from '../types.js';
 import {getTourContext} from './TourContext.svelte.js';

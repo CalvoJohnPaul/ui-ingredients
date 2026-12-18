@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Timer} from '$lib/index.js';
+import {Timer} from '@lib';
 </script>
 
 <Timer.Root

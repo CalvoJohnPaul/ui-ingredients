@@ -1,6 +1,6 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
 import type {HtmlIngredientProps} from '../types.js';
@@ -32,6 +32,7 @@ let createSplitterPropKeys = defineKeyset<CreateSplitterProps>()([
 	'size',
 	'defaultSize',
 	'panels',
+	'registry',
 	'onResize',
 	'onResizeStart',
 	'onResizeEnd',

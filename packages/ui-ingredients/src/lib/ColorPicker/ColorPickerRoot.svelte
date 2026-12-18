@@ -1,7 +1,7 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {setPresenceContext} from '$lib/Presence/PresenceContext.svelte.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
 import {

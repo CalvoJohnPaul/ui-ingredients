@@ -1,14 +1,14 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
+import {defineKeyset} from '../defineKeySet.js';
 import {type Snippet} from 'svelte';
 import {
 	createPresence,
 	type PresenceStrategyProps,
 } from '../Presence/createPresence.svelte.js';
 
-import {setPresenceContext} from '$lib/Presence/PresenceContext.svelte.js';
-import {splitProps} from '$lib/splitProps.js';
-import type {Accessor} from '$lib/types.js';
+import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
+import type {Accessor} from '../types.js';
 import type {SetOptional} from 'type-fest';
 import {
 	createMenu,

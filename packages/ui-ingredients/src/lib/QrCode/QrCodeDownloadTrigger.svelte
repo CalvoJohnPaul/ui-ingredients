@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {splitProps} from '$lib/splitProps.js';
+import {splitProps} from '../splitProps.js';
 import type {DownloadTriggerProps} from '@zag-js/qr-code';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';

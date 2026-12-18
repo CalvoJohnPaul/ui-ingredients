@@ -1,23 +1,38 @@
 {
-	"$schema": "https://turbo.build/schema.json",
+	"$schema": "https://turborepo.com/schema.json",
+	"ui": "tui",
 	"tasks": {
+		"test": {
+			"cache": false
+		},
 		"build": {
-			"dependsOn": ["^build"],
-			"outputs": ["dist/**", ".svelte-kit/**", "build/**"]
+			"dependsOn": ["^build", "package", "prepare"],
+			"outputs": [".svelte-kit/output/**", ".vercel/output/**"]
+		},
+		"package": {
+			"outputs": ["dist/**"]
 		},
 		"check": {
-			"dependsOn": ["^check"],
-			"outputs": []
+			"dependsOn": ["^package", "prepare"]
 		},
 		"dev": {
 			"cache": false,
 			"persistent": true
 		},
-		"lint": {
-			"outputs": []
+		"@ui-ingredients/website#dev": {
+			"dependsOn": ["^package", "prepare"],
+			"with": ["ui-ingredients#package:watch"],
+			"cache": false,
+			"persistent": true
+		},
+		"package:watch": {
+			"dependsOn": ["package"],
+			"cache": false,
+			"persistent": true
 		},
 		"prepare": {
-			"outputs": []
+			"inputs": ["src/content/**", "velite.config.ts", "package.json"],
+			"outputs": ["src/.velite/**"]
 		}
 	}
 }

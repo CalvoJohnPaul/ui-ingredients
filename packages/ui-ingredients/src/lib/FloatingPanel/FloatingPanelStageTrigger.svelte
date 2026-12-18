@@ -2,8 +2,8 @@
 import type {StageTriggerProps} from '@zag-js/floating-panel';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {getFloatingPanelContext} from './FloatingPanelContext.svelte.js';
 
