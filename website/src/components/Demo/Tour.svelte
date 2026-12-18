@@ -1,5 +1,5 @@
 <script lang="ts">
-import Button from '$components/ui/Button.svelte';
+import Button from '#components/ui/Button.svelte';
 import {XCloseIcon} from '@untitled-theme/icons-svelte';
 import {Tour, type TourStepDetails} from 'ui-ingredients';
 
@@ -99,7 +99,7 @@ const steps: TourStepDetails[] = [
 				</div>
 
 				<Tour.CloseTrigger class="absolute right-4 top-4">
-					<XCloseIcon />
+					<XCloseIcon class="shrink-0" />
 				</Tour.CloseTrigger>
 			</Tour.Content>
 		</Tour.Positioner>

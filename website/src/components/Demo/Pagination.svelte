@@ -1,6 +1,6 @@
 <script lang="ts">
-import Button from '$components/ui/Button.svelte';
-import IconButton from '$components/ui/IconButton.svelte';
+import Button from '#components/ui/Button.svelte';
+import IconButton from '#components/ui/IconButton.svelte';
 import {ChevronLeftIcon, ChevronRightIcon} from '@untitled-theme/icons-svelte';
 import {Pagination} from 'ui-ingredients';
 </script>
@@ -14,7 +14,7 @@ import {Pagination} from 'ui-ingredients';
 		<Pagination.PrevTrigger>
 			{#snippet asChild(props)}
 				<IconButton variant="outline" {...props()}>
-					<ChevronLeftIcon />
+					<ChevronLeftIcon class="shrink-0" />
 				</IconButton>
 			{/snippet}
 		</Pagination.PrevTrigger>
@@ -39,7 +39,7 @@ import {Pagination} from 'ui-ingredients';
 		<Pagination.NextTrigger>
 			{#snippet asChild(props)}
 				<IconButton variant="outline" {...props()}>
-					<ChevronRightIcon />
+					<ChevronRightIcon class="shrink-0" />
 				</IconButton>
 			{/snippet}
 		</Pagination.NextTrigger>

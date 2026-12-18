@@ -1,5 +1,5 @@
 <script lang="ts">
-import {PinInput} from '$lib/index.js';
+import {PinInput} from '@lib';
 
 let value: string[] = $state([]);
 

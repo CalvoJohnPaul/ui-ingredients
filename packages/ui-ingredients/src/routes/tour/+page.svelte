@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Tour, type TourStepDetails} from '$lib/index.js';
+import {Tour, type TourStepDetails} from '@lib';
 import XIcon from '../@icons/XIcon.svelte';
 
 const length = 5;

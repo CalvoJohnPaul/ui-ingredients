@@ -1,5 +1,5 @@
 <script lang="ts">
-import {FloatingPanel, Portal} from '$lib/index.js';
+import {FloatingPanel, Portal} from '@lib';
 import ArrowDownLeftIcon from '../@icons/ArrowDownLeftIcon.svelte';
 import DotsGridIcon from '../@icons/DotsGridIcon.svelte';
 import MaximizeIcon from '../@icons/MaximizeIcon.svelte';

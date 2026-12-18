@@ -1,5 +1,5 @@
 <script lang="ts">
-import {QrCode} from '$lib/index.js';
+import {QrCode} from '@lib';
 </script>
 
 <QrCode.Root value="UI Ingredients">

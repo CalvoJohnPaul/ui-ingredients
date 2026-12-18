@@ -1,6 +1,6 @@
 import {normalizeProps, useMachine} from '@zag-js/svelte';
 import * as toggle from '@zag-js/toggle';
-import type {Accessor} from '$lib/types.js';
+import type {Accessor} from '../types.js';
 
 export interface CreateToggleProps extends toggle.Props {}
 export interface CreateToggleReturn extends toggle.Api {}

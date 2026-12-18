@@ -1,5 +1,5 @@
 <script lang="ts">
-import {SegmentGroup} from '$lib/index.js';
+import {SegmentGroup} from '@lib';
 
 let items = [
 	{

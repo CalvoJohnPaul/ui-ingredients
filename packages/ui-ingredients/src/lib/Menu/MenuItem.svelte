@@ -1,6 +1,6 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {ItemProps, ItemState} from '@zag-js/menu';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';

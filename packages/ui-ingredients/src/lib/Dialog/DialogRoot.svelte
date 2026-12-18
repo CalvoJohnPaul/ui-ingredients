@@ -1,7 +1,7 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
-import type {Accessor} from '$lib/types.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
+import type {Accessor} from '../types.js';
 import type {Snippet} from 'svelte';
 import type {SetOptional} from 'type-fest';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';

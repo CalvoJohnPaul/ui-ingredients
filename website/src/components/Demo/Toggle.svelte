@@ -1,5 +1,5 @@
 <script lang="ts">
-import IconButton from '$components/ui/IconButton.svelte';
+import IconButton from '#components/ui/IconButton.svelte';
 import {Bell02Icon, BellOff02Icon} from '@untitled-theme/icons-svelte';
 import {Toggle} from 'ui-ingredients';
 </script>
@@ -8,9 +8,9 @@ import {Toggle} from 'ui-ingredients';
 	{#snippet asChild(props, api)}
 		<IconButton class="mx-auto" {...props()}>
 			{#if api().pressed}
-				<BellOff02Icon />
+				<BellOff02Icon class="shrink-0" />
 			{:else}
-				<Bell02Icon />
+				<Bell02Icon class="shrink-0" />
 			{/if}
 		</IconButton>
 	{/snippet}

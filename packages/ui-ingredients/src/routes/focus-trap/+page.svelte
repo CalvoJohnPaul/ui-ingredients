@@ -1,5 +1,5 @@
 <script lang="ts">
-import {FocusTrap} from '$lib/index.js';
+import {FocusTrap} from '@lib';
 
 let trapped = $state(false);
 

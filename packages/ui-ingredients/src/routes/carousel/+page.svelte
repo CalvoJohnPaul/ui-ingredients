@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Carousel} from '$lib/index.js';
+import {Carousel} from '@lib';
 import ChevronLeftIcon from '../@icons/ChevronLeftIcon.svelte';
 import ChevronRightIcon from '../@icons/ChevronRightIcon.svelte';
 

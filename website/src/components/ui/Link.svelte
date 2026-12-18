@@ -1,5 +1,5 @@
 <script lang="ts">
-import type {Assign} from '$types';
+import type {Assign} from '#types';
 import type {SvelteHTMLElements} from 'svelte/elements';
 import {splitProps} from 'ui-ingredients';
 import {buttonRecipe, type ButtonRecipeProps} from './Button.recipe';
@@ -12,6 +12,6 @@ let [recipeProps, localProps] = $derived(
 );
 </script>
 
-<a {...props} class={[buttonRecipe(recipeProps), localProps.class]}>
+<a {...props} href={props.href} class={[buttonRecipe(recipeProps), localProps.class]}>
 	{@render children?.()}
 </a>

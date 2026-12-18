@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Pagination} from '$lib/index.js';
+import {Pagination} from '@lib';
 import ChevronLeftIcon from '../@icons/ChevronLeftIcon.svelte';
 import ChevronRightIcon from '../@icons/ChevronRightIcon.svelte';
 

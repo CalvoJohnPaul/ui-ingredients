@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Presence} from '$lib/index.js';
+import {Presence} from '@lib';
 
 let present = $state(false);
 

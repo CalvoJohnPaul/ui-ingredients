@@ -1,7 +1,7 @@
 <script lang="ts" module>
-import {getCollapsibleContext} from '$lib/Collapsible/CollapsibleContext.svelte.js';
-import {getPresenceStrategyPropsContext} from '$lib/Presence/PresenceContext.svelte.js';
-import {createPresence} from '$lib/Presence/createPresence.svelte.js';
+import {getCollapsibleContext} from '../Collapsible/CollapsibleContext.svelte.js';
+import {getPresenceStrategyPropsContext} from '../Presence/PresenceContext.svelte.js';
+import {createPresence} from '../Presence/createPresence.svelte.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {HtmlIngredientProps} from '../types.js';
 import {

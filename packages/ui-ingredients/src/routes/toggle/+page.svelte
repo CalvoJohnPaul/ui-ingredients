@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Toggle} from '$lib/index.js';
+import {Toggle} from '@lib';
 
 let pressed = $state(false);
 

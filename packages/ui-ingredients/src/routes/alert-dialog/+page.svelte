@@ -1,6 +1,6 @@
 <script lang="ts">
-import {AlertDialog} from '$lib/index.js';
-import Portal from '$lib/Portal/Portal.svelte';
+import {AlertDialog} from '@lib';
+import Portal from '@lib/Portal/Portal.svelte';
 
 let open = $state(false);
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 import {Popover, Portal} from 'ui-ingredients';
-import Button from '$components/ui/Button.svelte';
+import Button from '#components/ui/Button.svelte';
 </script>
 
 <Popover.Root

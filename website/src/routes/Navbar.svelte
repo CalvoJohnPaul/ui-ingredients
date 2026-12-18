@@ -4,13 +4,12 @@ import {
 	CloudSun02Icon,
 	Menu05Icon,
 } from '@untitled-theme/icons-svelte';
-import {useTheme} from 'svelte-os-themes';
+import {mode, toggleMode} from 'mode-watcher';
 import packageJson from 'ui-ingredients/package.json';
 import {page} from '$app/state';
-import Badge from '$components/ui/Badge.svelte';
-import {navbarStore} from '$stores/navbar.svelte';
+import Badge from '#components/ui/Badge.svelte';
+import {navbarStore} from '#stores/navbar.svelte.ts';
 
-let theme = useTheme();
 
 let links: {
 	label: string;
@@ -78,15 +77,9 @@ let links: {
 
 			<button
 				type="button"
-				onclick={() => {
-					if (theme.current === 'dark') {
-						theme.current = 'light';
-					} else {
-						theme.current = 'dark';
-					}
-				}}
+				onclick={toggleMode}
 			>
-				{#if theme.current === 'dark'}
+				{#if mode.current === 'dark'}
 					<CloudMoonIcon class="size-5" />
 					<span class="sr-only">Light mode</span>
 				{:else}

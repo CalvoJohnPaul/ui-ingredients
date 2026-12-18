@@ -7,7 +7,7 @@ export interface ToasterProps {
 </script>
 
 <script lang="ts">
-import type {Accessor} from '$lib/types.js';
+import type {Accessor} from '../types.js';
 import {normalizeProps, portal, useMachine} from '@zag-js/svelte';
 import * as toast from '@zag-js/toast';
 import type {Snippet} from 'svelte';

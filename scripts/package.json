@@ -3,18 +3,19 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
+		"check": "tsc --noEmit",
 		"generate:anatomy-icons": "tsx src/generateAnatomyIcons.ts"
 	},
 	"dependencies": {
-		"@clack/prompts": "^1.1.0",
-		"@tsconfig/node22": "^22.0.5",
-		"@types/react": "^19.2.14",
-		"@types/react-dom": "^19.2.3",
-		"@zag-js/anatomy-icons": "^1.38.1",
-		"react": "^19.2.4",
-		"react-dom": "^19.2.4",
+		"@clack/prompts": "^1.9.0",
+		"@tsconfig/node22": "^22.0.8",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@zag-js/anatomy-icons": "^1.49.4",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"svgson": "^5.3.1",
-		"tsx": "^4.21.0",
-		"typescript": "^6.0.2"
+		"tsx": "^4.23.16",
+		"typescript": "^7.1.2"
 	}
 }

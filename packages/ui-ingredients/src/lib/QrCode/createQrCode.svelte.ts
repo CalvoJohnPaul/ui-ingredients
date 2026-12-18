@@ -1,6 +1,6 @@
 import * as qrCode from '@zag-js/qr-code';
 import {normalizeProps, useMachine} from '@zag-js/svelte';
-import type {Accessor} from '$lib/types.js';
+import type {Accessor} from '../types.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
 

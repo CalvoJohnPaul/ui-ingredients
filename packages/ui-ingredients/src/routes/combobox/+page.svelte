@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Combobox, createFilter, createListCollection} from '$lib/index.js';
+import {Combobox, createFilter, createListCollection} from '@lib';
 import CheckIcon from '../@icons/CheckIcon.svelte';
 import ChevronDownIcon from '../@icons/ChevronDownIcon.svelte';
 import XIcon from '../@icons/XIcon.svelte';

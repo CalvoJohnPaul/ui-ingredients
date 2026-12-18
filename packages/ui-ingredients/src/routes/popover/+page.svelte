@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Popover} from '$lib/index.js';
+import {Popover} from '@lib';
 </script>
 
 <Popover.Root

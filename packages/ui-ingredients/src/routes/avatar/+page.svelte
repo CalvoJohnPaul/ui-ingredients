@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Avatar} from '$lib/index.js';
+import {Avatar} from '@lib';
 </script>
 
 <Avatar.Root>

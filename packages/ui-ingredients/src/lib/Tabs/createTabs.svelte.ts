@@ -1,6 +1,6 @@
 import {normalizeProps, useMachine} from '@zag-js/svelte';
 import * as tabs from '@zag-js/tabs';
-import type {Accessor} from '$lib/types.js';
+import type {Accessor} from '../types.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
 

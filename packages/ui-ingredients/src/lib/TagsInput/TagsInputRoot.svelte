@@ -1,8 +1,8 @@
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
 	type CreateTagsInputProps,
@@ -46,6 +46,7 @@ let createTagsInputPropKeys = defineKeyset<CreateTagsInputProps>()([
 	'onHighlightChange',
 	'onValueInvalid',
 	'validate',
+	'sanitizeValue',
 	'blurBehavior',
 	'addOnPaste',
 	'max',

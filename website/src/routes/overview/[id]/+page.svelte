@@ -1,5 +1,5 @@
 <script lang="ts">
-import Metadata from '$components/Metadata.svelte';
+import Metadata from '#components/Metadata.svelte';
 
 let {data} = $props();
 </script>

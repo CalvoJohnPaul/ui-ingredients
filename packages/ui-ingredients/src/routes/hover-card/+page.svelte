@@ -1,5 +1,5 @@
 <script lang="ts">
-import {HoverCard} from '$lib/index.js';
+import {HoverCard} from '@lib';
 </script>
 
 <HoverCard.Root

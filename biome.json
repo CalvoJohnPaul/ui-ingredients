@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.4.9/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -23,7 +23,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"complexity": {
 				"noImportantStyles": "off"
 			},
@@ -56,6 +56,23 @@
 		}
 	},
 	"overrides": [
+		{
+			"includes": [
+				"packages/ui-ingredients/src/lib/**/*Label.svelte",
+				"packages/ui-ingredients/src/lib/Checkbox/CheckboxRoot.svelte",
+				"packages/ui-ingredients/src/lib/RadioGroup/RadioGroupItem.svelte",
+				"packages/ui-ingredients/src/lib/SegmentGroup/SegmentGroupItem.svelte",
+				"packages/ui-ingredients/src/lib/Switch/SwitchRoot.svelte",
+				"website/src/components/ui/Label.svelte"
+			],
+			"linter": {
+				"rules": {
+					"a11y": {
+						"noLabelWithoutControl": "off"
+					}
+				}
+			}
+		},
 		{
 			"includes": ["**/*.svelte", "**/*.svelte.ts"],
 			"linter": {

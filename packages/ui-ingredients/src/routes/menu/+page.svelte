@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Menu} from '$lib/index.js';
+import {Menu} from '@lib';
 import ChevronDownIcon from '../@icons/ChevronDownIcon.svelte';
 
 let items = [

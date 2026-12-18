@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Tooltip} from '$lib/index.js';
+import {Tooltip} from '@lib';
 </script>
 
 <Tooltip.Root lazyMount>

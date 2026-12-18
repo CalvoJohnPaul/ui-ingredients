@@ -8,16 +8,10 @@
 	"files.associations": {
 		"*.css": "tailwindcss"
 	},
-	"tailwindCSS.experimental.classRegex": [
-		["cx\\(([^)]*)\\)", "'([^']*)'"],
-		["twJoin\\(([^)]*)\\)", "'([^']*)'"],
-		["twMerge\\(([^)]*)\\)", "'([^']*)'"]
-	],
+	"tailwindCSS.classFunctions": ["cx", "twJoin", "twMerge"],
 	"tailwindCSS.experimental.configFile": {
 		"website/src/app.css": "website/src/**"
 	},
-	"biome.enabled": true,
-	"prettier.enable": false,
 	"[svelte]": {
 		"editor.defaultFormatter": "biomejs.biome"
 	}

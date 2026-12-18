@@ -4,7 +4,7 @@ import {
 	EnvironmentProvider,
 	LocaleProvider,
 	PortalProvider,
-} from '$lib/index.js';
+} from '@lib';
 import '../app.css';
 
 let {children} = $props();

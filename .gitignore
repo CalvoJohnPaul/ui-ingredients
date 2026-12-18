@@ -23,4 +23,4 @@ vite.config.ts.timestamp-*
 
 # Velite
 .velite
-~legacy
+.turbo

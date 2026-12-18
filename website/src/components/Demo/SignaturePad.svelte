@@ -1,5 +1,5 @@
 <script lang="ts">
-import Label from '$components/ui/Label.svelte';
+import Label from '#components/ui/Label.svelte';
 import {RefreshCcw01Icon} from '@untitled-theme/icons-svelte';
 import {SignaturePad} from 'ui-ingredients';
 </script>

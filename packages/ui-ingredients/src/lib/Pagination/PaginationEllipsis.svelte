@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {splitProps} from '$lib/splitProps.js';
+import {splitProps} from '../splitProps.js';
 import type {EllipsisProps} from '@zag-js/pagination';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';
@@ -28,7 +28,7 @@ let mergedProps = $derived(
 </script>
 
 {#if asChild}
-	{@render asChild(mergedProps)}
+	{@render asChild(() => mergedProps)}
 {:else}
 	<span bind:this={ref} {...mergedProps}>
 		{#if children}

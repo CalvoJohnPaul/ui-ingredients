@@ -5,9 +5,9 @@ import {
 	XCloseIcon,
 } from '@untitled-theme/icons-svelte';
 import {Combobox, createListCollection, Portal} from 'ui-ingredients';
-import IconButton from '$components/ui/IconButton.svelte';
-import Input from '$components/ui/Input.svelte';
-import Label from '$components/ui/Label.svelte';
+import IconButton from '#components/ui/IconButton.svelte';
+import Input from '#components/ui/Input.svelte';
+import Label from '#components/ui/Label.svelte';
 
 let items = [
 	{label: 'Option 1', value: '1'},
@@ -66,7 +66,7 @@ let collection = createListCollection(() => ({
 		</Combobox.Trigger>
 		<Combobox.ClearTrigger>
 			{#snippet asChild(props)}
-				<IconButton {...props()}> <XCloseIcon /> </IconButton>
+				<IconButton {...props()}> <XCloseIcon class="shrink-0" /> </IconButton>
 			{/snippet}
 		</Combobox.ClearTrigger>
 	</Combobox.Control>

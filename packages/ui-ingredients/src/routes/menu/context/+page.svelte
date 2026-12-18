@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Menu} from '$lib/index.js';
+import {Menu} from '@lib';
 
 let items = [
 	{value: '1', label: 'Item 1'},

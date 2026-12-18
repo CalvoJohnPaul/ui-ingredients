@@ -1,5 +1,5 @@
 <script lang="ts">
-import {createTreeCollection, type NodeProps, TreeView} from '$lib/index.js';
+import {createTreeCollection, type NodeProps, TreeView} from '@lib';
 import type {Component} from 'svelte';
 import ChevronRightIcon from '../@icons/ChevronRightIcon.svelte';
 import FileIcon from '../@icons/FileIcon.svelte';

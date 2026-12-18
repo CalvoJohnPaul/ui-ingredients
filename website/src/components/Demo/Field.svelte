@@ -1,6 +1,6 @@
 <script lang="ts">
-import Input from '$components/ui/Input.svelte';
-import Label from '$components/ui/Label.svelte';
+import Input from '#components/ui/Input.svelte';
+import Label from '#components/ui/Label.svelte';
 import {Field} from 'ui-ingredients';
 </script>
 

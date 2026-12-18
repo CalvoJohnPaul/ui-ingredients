@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Splitter} from '$lib/index.js';
+import {Splitter} from '@lib';
 </script>
 
 <Splitter.Root

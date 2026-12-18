@@ -1,5 +1,5 @@
 <script lang="ts">
-import {FileUpload} from '$lib/index.js';
+import {FileUpload} from '@lib';
 import XIcon from '../@icons/XIcon.svelte';
 </script>
 

@@ -1,8 +1,8 @@
 import {getDocument, getWindow} from '@zag-js/dom-query';
 import type {HTMLAttributes} from 'svelte/elements';
-import {getEnvironmentContext} from '$lib/EnvironmentProvider/EnvironmentProviderContext.svelte.js';
-import {getLocaleContext} from '$lib/LocaleProvider/LocaleProviderContext.svelte.js';
-import type {Accessor} from '$lib/types.js';
+import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 import {anatomy} from './Alert.anatomy.js';
 
 interface ElementIds {

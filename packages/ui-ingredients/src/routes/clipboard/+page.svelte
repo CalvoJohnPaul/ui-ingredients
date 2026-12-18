@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Clipboard} from '$lib/index.js';
+import {Clipboard} from '@lib';
 import CheckIcon from '../@icons/CheckIcon.svelte';
 import CopyIcon from '../@icons/CopyIcon.svelte';
 

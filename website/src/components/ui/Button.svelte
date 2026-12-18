@@ -1,5 +1,5 @@
 <script lang="ts">
-import type {Assign} from '$types';
+import type {Assign} from '#types';
 import type {SvelteHTMLElements} from 'svelte/elements';
 import {splitProps} from 'ui-ingredients';
 import {buttonRecipe, type ButtonRecipeProps} from './Button.recipe';

@@ -22,5 +22,5 @@ let mergedProps = $derived(mergeProps(hoverCard().getTriggerProps(), props));
 {#if asChild}
 	{@render asChild(() => mergedProps)}
 {:else}
-	<a bind:this={ref} {...mergedProps}> {@render children?.()} </a>
+	<a bind:this={ref} {...mergedProps} href={mergedProps.href}> {@render children?.()} </a>
 {/if}

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Dialog} from '$lib/index.js';
+import {Dialog} from '@lib';
 
 let open = $state(false);
 

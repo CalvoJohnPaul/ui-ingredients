@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Menu} from '$lib/index.js';
+import {Menu} from '@lib';
 import CheckIcon from '../../@icons/CheckIcon.svelte';
 import ChevronDownIcon from '../../@icons/ChevronDownIcon.svelte';
 

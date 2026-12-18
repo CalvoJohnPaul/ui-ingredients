@@ -1,5 +1,5 @@
 <script lang="ts">
-import {TagsInput} from '$lib/index.js';
+import {TagsInput} from '@lib';
 import XIcon from '../@icons/XIcon.svelte';
 
 let value = $state(['Hello']);

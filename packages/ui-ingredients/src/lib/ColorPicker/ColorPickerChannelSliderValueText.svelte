@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {getLocaleContext} from '$lib/LocaleProvider/LocaleProviderContext.svelte.js';
+import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {HtmlIngredientProps} from '../types.js';
 import {

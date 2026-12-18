@@ -1,9 +1,9 @@
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
-import {defineKeyset} from '$lib/defineKeySet.js';
-import {setPresenceStrategyPropsContext} from '$lib/Presence/PresenceContext.svelte.js';
-import {splitProps} from '$lib/splitProps.js';
+import {defineKeyset} from '../defineKeySet.js';
+import {setPresenceStrategyPropsContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {

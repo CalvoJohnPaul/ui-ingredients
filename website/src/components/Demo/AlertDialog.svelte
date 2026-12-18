@@ -1,6 +1,6 @@
 <script lang="ts">
 import {AlertDialog, Portal} from 'ui-ingredients';
-import Button from '$components/ui/Button.svelte';
+import Button from '#components/ui/Button.svelte';
 </script>
 
 <AlertDialog.Root lazyMount>

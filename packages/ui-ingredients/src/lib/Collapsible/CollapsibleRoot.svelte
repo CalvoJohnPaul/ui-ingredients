@@ -1,5 +1,5 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
+import {defineKeyset} from '../defineKeySet.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';

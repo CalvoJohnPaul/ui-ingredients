@@ -7,7 +7,7 @@ import {
 	XCloseIcon,
 } from '@untitled-theme/icons-svelte';
 import {FloatingPanel, Portal} from 'ui-ingredients';
-import Button from '$components/ui/Button.svelte';
+import Button from '#components/ui/Button.svelte';
 </script>
 
 <FloatingPanel.Root lazyMount>

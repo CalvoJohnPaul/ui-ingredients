@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Editable} from '$lib/index.js';
+import {Editable} from '@lib';
 
 let value = $state('Double click to edit');
 

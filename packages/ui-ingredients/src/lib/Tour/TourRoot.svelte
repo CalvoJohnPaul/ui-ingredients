@@ -1,10 +1,10 @@
 <script lang="ts" module>
-import {defineKeyset} from '$lib/defineKeySet.js';
+import {defineKeyset} from '../defineKeySet.js';
 import {
 	setPresenceContext,
 	setPresenceStrategyPropsContext,
-} from '$lib/Presence/PresenceContext.svelte.js';
-import {splitProps} from '$lib/splitProps.js';
+} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {Snippet} from 'svelte';
 import type {SetOptional} from 'type-fest';
 import {

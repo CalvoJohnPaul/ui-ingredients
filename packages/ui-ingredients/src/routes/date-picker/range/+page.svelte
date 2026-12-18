@@ -1,5 +1,5 @@
 <script lang="ts">
-import {DatePicker, Portal, type DateValue} from '$lib/index.js';
+import {DatePicker, Portal, type DateValue} from '@lib';
 import CalendarIcon from '../../@icons/CalendarIcon.svelte';
 import ChevronLeftIcon from '../../@icons/ChevronLeftIcon.svelte';
 import ChevronRightIcon from '../../@icons/ChevronRightIcon.svelte';

@@ -1,5 +1,5 @@
 <script lang="ts">
-import {Steps} from '$lib/index.js';
+import {Steps} from '@lib';
 
 const items = [
 	{title: 'First', content: 'Do this first.'},

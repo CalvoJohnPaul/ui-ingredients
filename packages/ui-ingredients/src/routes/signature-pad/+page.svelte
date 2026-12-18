@@ -1,5 +1,5 @@
 <script lang="ts">
-import {SignaturePad} from '$lib/index.js';
+import {SignaturePad} from '@lib';
 import RefreshIcon from '../@icons/RefreshIcon.svelte';
 </script>
 
