@@ -27,8 +27,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Check and build the website and local library
         run: pnpm exec turbo run check build --filter=@ui-ingredients/website
+      # Vercel resolves its configured website/ root from the CLI working directory.
+      - name: Stage SvelteKit output at the repository root
+        run: |
+          mkdir -p .vercel
+          mv website/.vercel/output .vercel/output
       - name: Deploy the prebuilt website to Vercel
-        working-directory: website
         env:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
