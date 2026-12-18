@@ -2,6 +2,13 @@
 	"extends": "$app/tsconfig",
 	"contentMappers": [{"package": "@sveltejs/ts-content-mapper"}],
 	"compilerOptions": {
+		"paths": {
+			"@components/*": ["./src/components/*"],
+			"@stores/*": ["./src/stores/*"],
+			"@templates/*": ["./src/templates/*"],
+			"@types": ["./src/types/index.ts"],
+			"@velite": ["./src/.velite/index.d.ts"]
+		},
 		"allowJs": true,
 		"checkJs": true,
 		"esModuleInterop": true,

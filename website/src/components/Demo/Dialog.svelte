@@ -1,9 +1,9 @@
 <script lang="ts">
 import {XCloseIcon} from '@untitled-theme/icons-svelte';
 import {Dialog, Field, Portal} from 'ui-ingredients';
-import Button from '#components/ui/Button.svelte';
-import Input from '#components/ui/Input.svelte';
-import Label from '#components/ui/Label.svelte';
+import Button from '@components/ui/Button.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
 </script>
 
 <Dialog.Root lazyMount>

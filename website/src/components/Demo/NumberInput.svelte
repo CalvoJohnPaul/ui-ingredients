@@ -1,6 +1,6 @@
 <script lang="ts">
-import Input from '#components/ui/Input.svelte';
-import Label from '#components/ui/Label.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
 import {ChevronDownIcon, ChevronUpIcon} from '@untitled-theme/icons-svelte';
 import {NumberInput} from 'ui-ingredients';
 </script>

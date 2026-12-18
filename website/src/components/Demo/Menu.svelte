@@ -1,7 +1,7 @@
 <script lang="ts">
 import {ChevronDownIcon} from '@untitled-theme/icons-svelte';
 import {Menu, Portal} from 'ui-ingredients';
-import Button from '#components/ui/Button.svelte';
+import Button from '@components/ui/Button.svelte';
 
 let items = [
 	{value: 'Item 1'},

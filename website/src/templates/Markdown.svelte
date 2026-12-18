@@ -16,10 +16,10 @@ const TAG_REGEX = new RegExp(
 
 <script lang="ts">
 import {navigating} from '$app/state';
-import Anatomy from '#components/Anatomy.svelte';
-import Api from '#components/Api/index.ts';
-import Demo from '#components/Demo/index.ts';
-import KeyboardSupport from '#components/KeyboardSupport.svelte';
+import Anatomy from '@components/Anatomy.svelte';
+import Api from '@components/Api/index.ts';
+import Demo from '@components/Demo/index.ts';
+import KeyboardSupport from '@components/KeyboardSupport.svelte';
 
 interface Props {
 	id: string;

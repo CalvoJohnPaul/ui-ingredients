@@ -3,10 +3,10 @@ import {CloudMoonIcon, CloudSun02Icon} from '@untitled-theme/icons-svelte';
 import {mode, toggleMode} from 'mode-watcher';
 import packageJson from 'ui-ingredients/package.json';
 import {page} from '$app/state';
-import Metadata from '#components/Metadata.svelte';
-import Badge from '#components/ui/Badge.svelte';
-import Button from '#components/ui/Button.svelte';
-import Link from '#components/ui/Link.svelte';
+import Metadata from '@components/Metadata.svelte';
+import Badge from '@components/ui/Badge.svelte';
+import Button from '@components/ui/Button.svelte';
+import Link from '@components/ui/Link.svelte';
 
 let links: {
 	label: string;

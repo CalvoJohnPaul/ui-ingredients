@@ -1,6 +1,6 @@
 <script lang="ts">
 import {MinusIcon} from '@untitled-theme/icons-svelte';
-import Table from '#components/ui/Table/index.ts';
+import Table from '@components/ui/Table/index.ts';
 import accordion from './Accordion';
 import alert from './Alert';
 import alertDialog from './AlertDialog';

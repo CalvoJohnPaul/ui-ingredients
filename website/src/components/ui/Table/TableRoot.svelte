@@ -1,5 +1,5 @@
 <script lang="ts">
-import type {Assign} from '#types';
+import type {Assign} from '@types';
 import type {SvelteHTMLElements} from 'svelte/elements';
 import {mergeProps} from 'ui-ingredients';
 import {createTable, type CreateTableProps} from './createTable.svelte';

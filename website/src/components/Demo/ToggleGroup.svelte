@@ -1,5 +1,5 @@
 <script lang="ts">
-import IconButton from '#components/ui/IconButton.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
 import {
 	Bold01Icon,
 	Italic01Icon,

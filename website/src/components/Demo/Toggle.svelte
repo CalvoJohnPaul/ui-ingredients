@@ -1,5 +1,5 @@
 <script lang="ts">
-import IconButton from '#components/ui/IconButton.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
 import {Bell02Icon, BellOff02Icon} from '@untitled-theme/icons-svelte';
 import {Toggle} from 'ui-ingredients';
 </script>

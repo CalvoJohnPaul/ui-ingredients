@@ -1,6 +1,6 @@
 <script lang="ts">
-import Button from '#components/ui/Button.svelte';
-import Label from '#components/ui/Label.svelte';
+import Button from '@components/ui/Button.svelte';
+import Label from '@components/ui/Label.svelte';
 import {XCloseIcon} from '@untitled-theme/icons-svelte';
 import {TagsInput} from 'ui-ingredients';
 </script>

@@ -42,7 +42,7 @@ import {
 	TooltipAnatomyIcon,
 	TourAnatomyIcon,
 	TreeViewAnatomyIcon,
-} from '#components/icons/anatomy/index.ts';
+} from '@components/icons/anatomy/index.ts';
 
 const MAP: Record<string, Component | null> = {
 	'alert-dialog': DialogAnatomyIcon,

@@ -5,9 +5,9 @@ import {
 	ChevronRightIcon,
 } from '@untitled-theme/icons-svelte';
 import {DatePicker, Portal} from 'ui-ingredients';
-import IconButton from '#components/ui/IconButton.svelte';
-import Input from '#components/ui/Input.svelte';
-import Label from '#components/ui/Label.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
 
 let cellStyle = [
 	'flex',

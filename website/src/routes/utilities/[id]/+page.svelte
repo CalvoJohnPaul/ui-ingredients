@@ -1,6 +1,6 @@
 <script lang="ts">
-import Metadata from '#components/Metadata.svelte';
-import Markdown from '#templates/Markdown.svelte';
+import Metadata from '@components/Metadata.svelte';
+import Markdown from '@templates/Markdown.svelte';
 
 let {data} = $props();
 </script>

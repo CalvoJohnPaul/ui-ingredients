@@ -1,5 +1,5 @@
 <script lang="ts">
-import Label from '#components/ui/Label.svelte';
+import Label from '@components/ui/Label.svelte';
 import {CheckIcon} from '@untitled-theme/icons-svelte';
 import {Checkbox} from 'ui-ingredients';
 </script>

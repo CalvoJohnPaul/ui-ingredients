@@ -1,7 +1,7 @@
 <script lang="ts">
 import {XCloseIcon} from '@untitled-theme/icons-svelte';
 import {Drawer, Portal} from 'ui-ingredients';
-import Button from '#components/ui/Button.svelte';
+import Button from '@components/ui/Button.svelte';
 </script>
 
 <Drawer.Root lazyMount>

@@ -7,8 +7,8 @@ import {
 import {mode, toggleMode} from 'mode-watcher';
 import packageJson from 'ui-ingredients/package.json';
 import {page} from '$app/state';
-import Badge from '#components/ui/Badge.svelte';
-import {navbarStore} from '#stores/navbar.svelte.ts';
+import Badge from '@components/ui/Badge.svelte';
+import {navbarStore} from '@stores/navbar.svelte.ts';
 
 
 let links: {

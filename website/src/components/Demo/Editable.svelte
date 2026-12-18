@@ -1,5 +1,5 @@
 <script lang="ts">
-import Label from '#components/ui/Label.svelte';
+import Label from '@components/ui/Label.svelte';
 import {Editable} from 'ui-ingredients';
 </script>
 

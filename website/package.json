@@ -2,13 +2,6 @@
 	"name": "@ui-ingredients/website",
 	"type": "module",
 	"private": true,
-	"imports": {
-		"#components/*": "./src/components/*",
-		"#stores/*": "./src/stores/*",
-		"#templates/*": "./src/templates/*",
-		"#types": "./src/types/index.ts",
-		"#velite": "./src/.velite/index.js"
-	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",

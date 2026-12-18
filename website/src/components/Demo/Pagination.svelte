@@ -1,6 +1,6 @@
 <script lang="ts">
-import Button from '#components/ui/Button.svelte';
-import IconButton from '#components/ui/IconButton.svelte';
+import Button from '@components/ui/Button.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
 import {ChevronLeftIcon, ChevronRightIcon} from '@untitled-theme/icons-svelte';
 import {Pagination} from 'ui-ingredients';
 </script>

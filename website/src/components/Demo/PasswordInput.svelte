@@ -1,7 +1,7 @@
 <script lang="ts">
-import Button from '#components/ui/Button.svelte';
-import Input from '#components/ui/Input.svelte';
-import Label from '#components/ui/Label.svelte';
+import Button from '@components/ui/Button.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
 import {EyeIcon, EyeOffIcon} from '@untitled-theme/icons-svelte';
 import {PasswordInput} from 'ui-ingredients';
 </script>

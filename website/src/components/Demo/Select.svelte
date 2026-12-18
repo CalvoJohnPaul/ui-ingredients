@@ -5,9 +5,9 @@ import {
 	XCloseIcon,
 } from '@untitled-theme/icons-svelte';
 import {createListCollection, Portal, Select} from 'ui-ingredients';
-import Button from '#components/ui/Button.svelte';
-import IconButton from '#components/ui/IconButton.svelte';
-import Label from '#components/ui/Label.svelte';
+import Button from '@components/ui/Button.svelte';
+import IconButton from '@components/ui/IconButton.svelte';
+import Label from '@components/ui/Label.svelte';
 
 let collection = createListCollection({
 	items: [

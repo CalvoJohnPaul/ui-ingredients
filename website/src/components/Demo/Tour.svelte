@@ -1,5 +1,5 @@
 <script lang="ts">
-import Button from '#components/ui/Button.svelte';
+import Button from '@components/ui/Button.svelte';
 import {XCloseIcon} from '@untitled-theme/icons-svelte';
 import {Tour, type TourStepDetails} from 'ui-ingredients';
 

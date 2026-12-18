@@ -1,5 +1,5 @@
 <script lang="ts">
-import type {Assign} from '#types';
+import type {Assign} from '@types';
 import type {SvelteHTMLElements} from 'svelte/elements';
 import {splitProps} from 'ui-ingredients';
 import {inputRecipe, type InputRecipeProps} from './Input.recipe';
