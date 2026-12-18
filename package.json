@@ -10,6 +10,7 @@
 	"scripts": {
 		"build": "turbo run build",
 		"check": "turbo run check",
+		"test": "turbo run test",
 		"dev": "turbo run dev",
 		"ui-ingredients": "pnpm --filter=ui-ingredients",
 		"scripts": "pnpm --filter=@ui-ingredients/scripts",

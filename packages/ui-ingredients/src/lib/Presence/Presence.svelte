@@ -20,8 +20,10 @@ let [createPresenceProps, localProps] = $derived(
 	splitProps(props, [
 		'immediate',
 		'keepMounted',
+		'animateOnMount',
 		'lazyMount',
 		'present',
+		'onEnterComplete',
 		'onExitComplete',
 	]),
 );

@@ -90,6 +90,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
+		"test": "playwright test",
 		"build": "vite build",
 		"preview": "vite preview",
 		"package": "svelte-kit sync && svelte-package && publint",
@@ -162,6 +163,7 @@
 		"svelte": "^5.29.0"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.66.0",
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/package": "^3.0.3",

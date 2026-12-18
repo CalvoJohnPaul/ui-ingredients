@@ -41,12 +41,15 @@ export function createAlert(props: Accessor<CreateAlertProps>): Accessor<CreateA
   $effect(() => {
     const rootNode = environment?.().getRootNode() ?? document;
 
-    const doc = getDocument(rootNode);
     const win = getWindow(rootNode);
+    const scope =
+      rootNode instanceof win.Element || rootNode instanceof win.DocumentFragment
+        ? rootNode
+        : getDocument(rootNode);
 
     function handler() {
-      hasTitle = doc.getElementById(ids.title) !== null;
-      hasDescription = doc.getElementById(ids.description) !== null;
+      hasTitle = scope.querySelector(`#${CSS.escape(ids.title)}`) !== null;
+      hasDescription = scope.querySelector(`#${CSS.escape(ids.description)}`) !== null;
     }
 
     handler();

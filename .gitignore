@@ -23,4 +23,10 @@ vite.config.ts.timestamp-*
 
 # Velite
 .velite
+
+# Turbo
 .turbo
+
+# Playwright
+test-results/
+playwright-report/

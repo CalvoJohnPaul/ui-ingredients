@@ -2,6 +2,9 @@
 	"$schema": "https://turborepo.com/schema.json",
 	"ui": "tui",
 	"tasks": {
+		"test": {
+			"cache": false
+		},
 		"build": {
 			"dependsOn": ["^build", "package", "prepare"],
 			"outputs": [".svelte-kit/output/**", ".vercel/output/**"]
