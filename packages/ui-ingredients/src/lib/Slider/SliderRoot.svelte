@@ -1,13 +1,31 @@
+<!--
+@component
+Selects a numeric value by dragging a thumb or pressing the arrow keys.
+
+```svelte
+<script lang="ts">
+  import {Slider} from 'ui-ingredients';
+</script>
+
+<Slider.Root name="level" defaultValue={[30]} step={5}>
+  <Slider.Label>Level</Slider.Label>
+  <Slider.Control>
+    <Slider.Track><Slider.Range /></Slider.Track>
+    <Slider.Thumb index={0}><Slider.HiddenInput /></Slider.Thumb>
+  </Slider.Control>
+</Slider.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createSlider,
 	type CreateSliderProps,
 	type CreateSliderReturn,
+	createSlider,
 } from './createSlider.svelte.js';
 import {setSliderContext} from './SliderContext.svelte.js';
 

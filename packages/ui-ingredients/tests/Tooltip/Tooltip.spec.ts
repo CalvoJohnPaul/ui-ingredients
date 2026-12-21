@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('shows content on hover and dismisses on Escape', async ({page}) => {
   await page.goto('/Tooltip');
@@ -40,4 +41,12 @@ test('presence unmounts only after the exit animation on each cycle', async ({pa
     await panel.waitFor({state: 'detached'});
     await expect(page.locator('body')).toHaveAttribute('data-exits', String(cycle + 1));
   }
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Tooltip');
+  await checkAccessibility(page);
+  await page.getByTestId('toggle').hover();
+  await expect(page.getByTestId('panel')).toBeVisible();
+  await checkAccessibility(page, 'open');
 });

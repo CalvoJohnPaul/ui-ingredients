@@ -19,5 +19,14 @@ export function createScrollArea(
     ...props(),
   }));
 
-  return () => scrollArea.connect(service, normalizeProps);
+  return () => {
+    const api = scrollArea.connect(service, normalizeProps);
+    return {
+      ...api,
+      getViewportProps: () => ({
+        ...api.getViewportProps(),
+        tabindex: api.hasOverflowX || api.hasOverflowY ? 0 : undefined,
+      }),
+    };
+  };
 }

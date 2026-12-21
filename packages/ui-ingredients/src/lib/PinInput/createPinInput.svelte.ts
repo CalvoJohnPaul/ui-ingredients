@@ -22,18 +22,28 @@ export function createPinInputContext(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        hiddenInput: field?.().ids.control,
-      },
       invalid: field?.().invalid,
       required: field?.().required,
       readOnly: field?.().readOnly,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => pinInput.connect(service, normalizeProps);
+  return () => {
+    const api = pinInput.connect(service, normalizeProps);
+    return {
+      ...api,
+      getControlProps: () => ({
+        ...api.getControlProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

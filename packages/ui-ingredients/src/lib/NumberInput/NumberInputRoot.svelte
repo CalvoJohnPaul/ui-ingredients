@@ -1,13 +1,30 @@
+<!--
+@component
+Edits a number with optional bounds and step controls.
+
+```svelte
+<script lang="ts">
+  import {NumberInput} from 'ui-ingredients';
+</script>
+
+<NumberInput.Root defaultValue="2" min={0} max={6} step={2}>
+  <NumberInput.Label>Count</NumberInput.Label>
+  <NumberInput.Input />
+  <NumberInput.IncrementTrigger aria-label="More">More</NumberInput.IncrementTrigger>
+  <NumberInput.DecrementTrigger aria-label="Less">Less</NumberInput.DecrementTrigger>
+</NumberInput.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createNumberInput,
 	type CreateNumberInputProps,
 	type CreateNumberInputReturn,
+	createNumberInput,
 } from './createNumberInput.svelte.js';
 import {setNumberInputContext} from './NumberInputContext.svelte.js';
 

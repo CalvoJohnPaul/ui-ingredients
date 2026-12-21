@@ -10,7 +10,10 @@ import {Checkbox} from '@lib/Checkbox/index.js';
 		<Checkbox.Label>Updates</Checkbox.Label>
 		<Checkbox.HiddenInput />
 	</Checkbox.Root>
-	<Checkbox.Root disabled>
+	<Checkbox.Root
+		disabled
+		ids={{label: 'locked-label', hiddenInput: 'locked-input'}}
+	>
 		<Checkbox.Label>Locked</Checkbox.Label>
 		<Checkbox.HiddenInput />
 	</Checkbox.Root>

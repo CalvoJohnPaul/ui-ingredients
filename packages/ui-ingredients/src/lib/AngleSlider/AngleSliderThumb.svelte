@@ -22,5 +22,5 @@ let mergedProps = $derived(mergeProps(angleSlider().getThumbProps(), props));
 {#if asChild}
 	{@render asChild(() => mergedProps)}
 {:else}
-	<div {...mergedProps}>{@render children?.()}</div>
+	<div bind:this={ref} {...mergedProps}>{@render children?.()}</div>
 {/if}

@@ -1,13 +1,34 @@
+<!--
+@component
+Provides a scrollable viewport and a custom scrollbar. Constrain the viewport height for vertical scrolling.
+
+```svelte
+<script lang="ts">
+  import {ScrollArea} from 'ui-ingredients';
+</script>
+
+<ScrollArea.Root style="height: 10rem">
+  <ScrollArea.Viewport style="height: 100%">
+    <ScrollArea.Content>
+      {#each Array.from({length: 40}) as _, index}
+        <p>Line {index + 1}</p>
+      {/each}
+    </ScrollArea.Content>
+  </ScrollArea.Viewport>
+  <ScrollArea.Scrollbar orientation="vertical"><ScrollArea.Thumb /></ScrollArea.Scrollbar>
+</ScrollArea.Root>
+```
+-->
 <script lang="ts" module>
+import {mergeProps} from '@zag-js/svelte';
+import type {Merge, SetOptional} from 'type-fest';
 import {defineKeyset} from '../defineKeySet.js';
 import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
-import {mergeProps} from '@zag-js/svelte';
-import type {Merge, SetOptional} from 'type-fest';
 import {
-	createScrollArea,
 	type CreateScrollAreaProps,
 	type CreateScrollAreaReturn,
+	createScrollArea,
 } from './createScrollArea.svelte.js';
 import {setScrollAreaContext} from './ScrollAreaContext.svelte.js';
 

@@ -23,10 +23,28 @@ export function createSignaturePad(
     return {
       dir: locale?.().dir,
       getRootNode: environment?.().getRootNode,
+      readOnly: field?.().readOnly,
+      invalid: field?.().invalid,
+      required: field?.().required,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => signaturePad.connect(service, normalizeProps);
+  return () => {
+    const api = signaturePad.connect(service, normalizeProps);
+    return {
+      ...api,
+      getControlProps: () => ({
+        ...api.getControlProps(),
+        'aria-labelledby': props().ids?.label ?? field?.().ids.label,
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

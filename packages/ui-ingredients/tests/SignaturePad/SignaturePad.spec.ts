@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('captures a pointer stroke and clears it', async ({page}) => {
   await page.goto('/SignaturePad');
@@ -23,4 +24,21 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).not.toHaveAttribute('data-disabled');
   await control.dragTo(control, {sourcePosition: {x: 30, y: 40}, targetPosition: {x: 160, y: 100}});
   await expect(page.locator('output')).toHaveText('1');
+});
+
+test('connects Field helper and error text to the interactive control', async ({page}) => {
+  await page.goto('/SignaturePad?field');
+  const control = page.getByRole('application');
+  await expect(control).toHaveAccessibleDescription('Choose a value.');
+  await page.getByText('Toggle validation').click();
+  await expect(control).toHaveAccessibleDescription('Check your value. Choose a value.');
+  await expect(control).toHaveAttribute('aria-labelledby', 'field-label');
+  await expect(control).toHaveAttribute('data-invalid', '');
+  await page.getByText('Toggle read-only').click();
+  await expect(control).toHaveAttribute('data-readonly', '');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/SignaturePad');
+  await checkAccessibility(page);
 });

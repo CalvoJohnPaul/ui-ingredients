@@ -1,9 +1,9 @@
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import type {MarkerProps} from '@zag-js/angle-slider';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {getAngleSliderContext} from './AngleSliderContext.svelte.js';
 
@@ -31,5 +31,5 @@ let mergedProps = $derived(
 {#if asChild}
 	{@render asChild(() => mergedProps)}
 {:else}
-	<div {...mergedProps}>{@render children?.()}</div>
+	<div bind:this={ref} {...mergedProps}>{@render children?.()}</div>
 {/if}

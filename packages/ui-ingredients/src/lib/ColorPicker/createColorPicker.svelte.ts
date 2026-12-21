@@ -35,7 +35,15 @@ export function createColorPicker(
     return {
       dir: locale?.().dir,
       getRootNode: environment?.().getRootNode,
+      readOnly: field?.().readOnly,
+      invalid: field?.().invalid,
+      required: field?.().required,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
@@ -45,6 +53,10 @@ export function createColorPicker(
 
     return {
       ...api,
+      getTriggerProps: () => ({
+        ...api.getTriggerProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
       getViewProps(viewProps) {
         return {
           id: `colorPicker:${props().id}:view`,

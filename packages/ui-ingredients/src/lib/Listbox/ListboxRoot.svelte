@@ -1,13 +1,36 @@
+<!--
+@component
+Displays a collection of options for keyboard or pointer selection.
+
+```svelte
+<script lang="ts">
+  import {Listbox, createListCollection} from 'ui-ingredients';
+  const collection = createListCollection({items: ['Apple', 'Pear', 'Lime']});
+</script>
+
+<Listbox.Root {collection}>
+  <Listbox.Label>Fruit</Listbox.Label>
+  <Listbox.Content>
+    {#each collection.items as item}
+      <Listbox.Item {item}>
+        <Listbox.ItemText>{item}</Listbox.ItemText>
+        <Listbox.ItemIndicator>✓</Listbox.ItemIndicator>
+      </Listbox.Item>
+    {/each}
+  </Listbox.Content>
+</Listbox.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createListbox,
 	type CreateListboxProps,
 	type CreateListboxReturn,
+	createListbox,
 } from './createListbox.svelte.js';
 import {setListboxContext} from './ListboxContext.svelte.js';
 

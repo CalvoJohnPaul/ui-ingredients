@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('expands a branch and selects its nested leaf', async ({page}) => {
   await page.goto('/TreeView');
@@ -40,4 +41,12 @@ test('presence unmounts only after the exit animation on each cycle', async ({pa
     await panel.waitFor({state: 'detached'});
     await expect(page.locator('body')).toHaveAttribute('data-exits', String(cycle + 1));
   }
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/TreeView');
+  await checkAccessibility(page);
+  await page.getByTestId('toggle').click();
+  await expect(page.getByTestId('panel')).toBeVisible();
+  await checkAccessibility(page, 'open');
 });

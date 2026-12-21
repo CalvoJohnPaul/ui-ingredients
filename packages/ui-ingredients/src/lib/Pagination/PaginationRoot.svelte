@@ -1,13 +1,30 @@
+<!--
+@component
+Splits a total item count into pages and reports page changes.
+
+```svelte
+<script lang="ts">
+  import {Pagination} from 'ui-ingredients';
+  let page = $state(1);
+</script>
+
+<Pagination.Root count={50} pageSize={10} onPageChange={(event) => page = event.page}>
+  <Pagination.PrevTrigger>Previous</Pagination.PrevTrigger>
+  <span>Page {page}</span>
+  <Pagination.NextTrigger>Next</Pagination.NextTrigger>
+</Pagination.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createPagination,
 	type CreatePaginationProps,
 	type CreatePaginationReturn,
+	createPagination,
 } from './createPagination.svelte.js';
 import {setPaginationContext} from './PaginationContext.svelte.js';
 

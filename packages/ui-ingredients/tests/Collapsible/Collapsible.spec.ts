@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('supports keyboard toggling and exposes expansion', async ({page}) => {
   await page.goto('/Collapsible');
@@ -54,4 +55,12 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await control.click();
   await expect(page.getByTestId('panel')).toBeVisible();
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Collapsible');
+  await checkAccessibility(page);
+  await page.getByTestId('toggle').click();
+  await expect(page.getByTestId('panel')).toBeVisible();
+  await checkAccessibility(page, 'open');
 });

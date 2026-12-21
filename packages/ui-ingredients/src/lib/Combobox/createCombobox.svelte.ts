@@ -21,19 +21,29 @@ export function createCombobox(
   const service = useMachine(combobox.machine, () => {
     const local = props();
     return {
-      ids: {
-        label: field?.().ids.label,
-        input: field?.().ids.control,
-      },
       dir: locale?.().dir,
       invalid: field?.().invalid,
       readOnly: field?.().readOnly,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        input: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => combobox.connect(service, normalizeProps);
+  return () => {
+    const api = combobox.connect(service, normalizeProps);
+    return {
+      ...api,
+      getInputProps: () => ({
+        ...api.getInputProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

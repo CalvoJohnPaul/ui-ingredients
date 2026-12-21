@@ -1,8 +1,8 @@
 import * as dialog from '@zag-js/dialog';
 import {normalizeProps, useMachine} from '@zag-js/svelte';
-import type {Accessor} from '../types.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 
 export interface CreateDialogProps extends Omit<dialog.Props, 'dir' | 'role' | 'getRootNode'> {}
 
@@ -22,5 +22,14 @@ export function createDialog(props: Accessor<CreateDialogProps>): Accessor<Creat
     }),
   );
 
-  return () => dialog.connect(service, normalizeProps);
+  return () => {
+    const api = dialog.connect(service, normalizeProps);
+    return {
+      ...api,
+      getTriggerProps: (triggerProps) => ({
+        ...api.getTriggerProps(triggerProps),
+        tabindex: api.open && props().modal !== false ? -1 : undefined,
+      }),
+    };
+  };
 }

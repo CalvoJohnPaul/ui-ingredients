@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('regenerates the pattern for new content and downloads a PNG', async ({page}) => {
   await page.goto('/QrCode');
@@ -13,4 +14,9 @@ test('regenerates the pattern for new content and downloads a PNG', async ({page
   const download = await pending;
   expect(download.suggestedFilename()).toBe('invite.png');
   expect(await download.failure()).toBeNull();
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/QrCode');
+  await checkAccessibility(page);
 });

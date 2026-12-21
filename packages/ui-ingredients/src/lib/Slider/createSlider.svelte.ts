@@ -16,15 +16,39 @@ export function createSlider(props: Accessor<CreateSliderProps>): Accessor<Creat
   const locale = getLocaleContext();
   const environment = getEnvironmentContext();
 
+  const local = $derived(props());
+  const disabled = $derived(fieldset?.().disabled || (local.disabled ?? field?.().disabled));
   const service = useMachine(slider.machine, () => {
-    const local = props();
+    const control = field?.().ids.control;
     return {
       dir: locale?.().dir,
       getRootNode: environment?.().getRootNode,
+      readOnly: field?.().readOnly,
+      invalid: field?.().invalid,
       ...local,
-      disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: control
+          ? (index) => (index === 0 ? control : `${control}:${index}`)
+          : undefined,
+        ...local.ids,
+      },
+      disabled,
     };
   });
 
-  return () => slider.connect(service, normalizeProps);
+  return () => {
+    const api = slider.connect(service, normalizeProps);
+    return {
+      ...api,
+      getHiddenInputProps: (thumbProps) => ({
+        ...api.getHiddenInputProps(thumbProps),
+        disabled,
+      }),
+      getThumbProps: (thumbProps) => ({
+        ...api.getThumbProps(thumbProps),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('rejects letters, advances focus and completes a numeric PIN', async ({page}) => {
   await page.goto('/PinInput');
@@ -23,4 +24,17 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await control.focus();
   await page.keyboard.type('1234');
   await expect(page.locator('output')).toHaveText('1234');
+});
+
+test('connects Field helper and error text to the interactive control', async ({page}) => {
+  await page.goto('/PinInput?field');
+  const control = page.getByRole('group', {name: 'Code'});
+  await expect(control).toHaveAccessibleDescription('Choose a value.');
+  await page.getByText('Toggle validation').click();
+  await expect(control).toHaveAccessibleDescription('Check your value. Choose a value.');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/PinInput');
+  await checkAccessibility(page);
 });

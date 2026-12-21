@@ -1,19 +1,40 @@
+<!--
+@component
+Opens a list of actions and reports the selected item value.
+
+```svelte
+<script lang="ts">
+  import {Menu} from 'ui-ingredients';
+  let choice = $state('');
+</script>
+
+<Menu.Root onSelect={(d) => (choice = d.value)}>
+  <Menu.Trigger>Actions</Menu.Trigger>
+  <Menu.Positioner>
+    <Menu.Content>
+      <Menu.Item value="delete">Delete</Menu.Item>
+      <Menu.Item value="save">Save</Menu.Item>
+    </Menu.Content>
+  </Menu.Positioner>
+</Menu.Root>
+<output>{choice}</output>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
 import {type Snippet} from 'svelte';
+import type {SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import {
 	createPresence,
 	type PresenceStrategyProps,
 } from '../Presence/createPresence.svelte.js';
-
 import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
 import {splitProps} from '../splitProps.js';
 import type {Accessor} from '../types.js';
-import type {SetOptional} from 'type-fest';
 import {
-	createMenu,
 	type CreateMenuProps,
 	type CreateMenuReturn,
+	createMenu,
 } from './createMenu.svelte.js';
 import {
 	getMenuContext,

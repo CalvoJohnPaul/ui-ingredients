@@ -10,7 +10,7 @@ import {Editable} from '@lib/Editable/index.js';
 	</Editable.Area>
 	<Editable.Control>
 		<Editable.EditTrigger>Edit</Editable.EditTrigger>
-		<Editable.SubmitTrigger>Save</Editable.SubmitTrigger>
+		<Editable.SubmitTrigger aria-label="Save">Save</Editable.SubmitTrigger>
 		<Editable.CancelTrigger>Cancel</Editable.CancelTrigger>
 	</Editable.Control>
 </Editable.Root>

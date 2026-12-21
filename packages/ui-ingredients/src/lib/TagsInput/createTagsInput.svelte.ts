@@ -21,18 +21,28 @@ export function createTagsInput(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        hiddenInput: field?.().ids.control,
-      },
       invalid: field?.().invalid,
       readOnly: field?.().readOnly,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        input: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => tagsInput.connect(service, normalizeProps);
+  return () => {
+    const api = tagsInput.connect(service, normalizeProps);
+    return {
+      ...api,
+      getInputProps: () => ({
+        ...api.getInputProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

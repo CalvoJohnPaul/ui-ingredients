@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('updates a pending upload in place without duplicating notifications', async ({page}) => {
   await page.goto('/Toast');
@@ -18,4 +19,12 @@ test('opens a notification with its message and dismisses it', async ({page}) =>
   await expect(page.getByText('Draft updated')).toBeVisible();
   await page.getByText('Dismiss').click();
   await expect(page.getByText('Draft updated')).toHaveCount(0);
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Toast');
+  await checkAccessibility(page);
+  await page.getByText('Save', {exact: true}).click();
+  await expect(page.getByText('Saved')).toBeVisible();
+  await checkAccessibility(page, 'notification');
 });

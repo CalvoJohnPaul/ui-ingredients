@@ -1,3 +1,18 @@
+<!--
+@component
+Announces an important message without moving focus.
+
+```svelte
+<script lang="ts">
+  import {Alert} from 'ui-ingredients';
+</script>
+
+<Alert.Root>
+  <Alert.Title>Connection lost</Alert.Title>
+  <Alert.Description>Your changes are saved locally.</Alert.Description>
+</Alert.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

@@ -1,13 +1,29 @@
+<!--
+@component
+Shows progress toward a maximum. Pass `null` for indeterminate progress.
+
+```svelte
+<script lang="ts">
+  import {Progress} from 'ui-ingredients';
+</script>
+
+<Progress.Root value={65} max={100}>
+  <Progress.Label>Uploading</Progress.Label>
+  <Progress.Track><Progress.Range /></Progress.Track>
+  <Progress.ValueText />
+</Progress.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createProgress,
 	type CreateProgressProps,
 	type CreateProgressReturn,
+	createProgress,
 } from './createProgress.svelte.js';
 import {setProgressContext} from './ProgressContext.svelte.js';
 

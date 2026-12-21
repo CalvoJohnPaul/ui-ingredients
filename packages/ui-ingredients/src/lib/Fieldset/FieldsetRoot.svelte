@@ -1,3 +1,22 @@
+<!--
+@component
+Groups related controls under one legend. Disabling the group disables its controls.
+
+```svelte
+<script lang="ts">
+  import {Fieldset} from 'ui-ingredients';
+  let locked = $state(false);
+</script>
+
+<Fieldset.Root disabled={locked}>
+  <Fieldset.Legend>Delivery address</Fieldset.Legend>
+  <label>Street <input name="street" /></label>
+  <label>City <input name="city" /></label>
+  <Fieldset.HelperText>Enter a street address.</Fieldset.HelperText>
+</Fieldset.Root>
+<label><input type="checkbox" bind:checked={locked} /> Use saved address</label>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

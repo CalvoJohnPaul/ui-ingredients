@@ -1,14 +1,33 @@
+<!--
+@component
+Previews linked content when the trigger is hovered.
+
+```svelte
+<script lang="ts">
+  import {HoverCard} from 'ui-ingredients';
+</script>
+
+<HoverCard.Root>
+  <HoverCard.Trigger href="/ada">
+    Ada
+  </HoverCard.Trigger>
+  <HoverCard.Positioner>
+    <HoverCard.Content>Ada Lovelace</HoverCard.Content>
+  </HoverCard.Positioner>
+</HoverCard.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
-import {splitProps} from '../splitProps.js';
-import type {Accessor} from '../types.js';
 import type {Snippet} from 'svelte';
 import type {SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import {
 	createPresence,
 	type PresenceStrategyProps,
 } from '../Presence/createPresence.svelte.js';
+import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
+import type {Accessor} from '../types.js';
 import type {
 	CreateHoverCardProps,
 	CreateHoverCardReturn,

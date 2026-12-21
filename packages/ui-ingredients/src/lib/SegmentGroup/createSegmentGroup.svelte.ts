@@ -1,36 +1,22 @@
-import * as segmentGroup from '@zag-js/radio-group';
-import {normalizeProps, useMachine} from '@zag-js/svelte';
-import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
-import {getFieldContext} from '../Field/FieldContext.svelte.js';
-import {getFieldsetContext} from '../Fieldset/FieldsetContext.svelte.js';
-import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import {
+  type CreateRadioGroupProps,
+  type CreateRadioGroupReturn,
+  createRadioGroup,
+} from '../RadioGroup/createRadioGroup.svelte.js';
 import type {Accessor} from '../types.js';
 import {parts} from './SegmentGroup.anatomy.js';
 
-export interface CreateSegmentGroupProps extends Omit<segmentGroup.Props, 'dir' | 'getRootNode'> {}
+export interface CreateSegmentGroupProps extends CreateRadioGroupProps {}
 
-export interface CreateSegmentGroupReturn extends segmentGroup.Api {}
+export interface CreateSegmentGroupReturn extends CreateRadioGroupReturn {}
 
 export function createSegmentGroup(
   props: Accessor<CreateSegmentGroupProps>,
 ): Accessor<CreateSegmentGroupReturn> {
-  const field = getFieldContext();
-  const fieldset = getFieldsetContext();
-  const locale = getLocaleContext();
-  const environment = getEnvironmentContext();
+  const radioGroup = createRadioGroup(props);
 
-  const service = useMachine(segmentGroup.machine, () => {
-    const local = props();
-    return {
-      dir: locale?.().dir,
-      getRootNode: environment?.().getRootNode,
-      ...local,
-      disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
-    };
-  });
-
-  return (): segmentGroup.Api => {
-    const api = segmentGroup.connect(service, normalizeProps);
+  return () => {
+    const api = radioGroup();
 
     return {
       ...api,

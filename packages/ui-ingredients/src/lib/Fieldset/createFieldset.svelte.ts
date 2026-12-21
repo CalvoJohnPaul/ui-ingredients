@@ -1,10 +1,10 @@
-import {ariaAttr, dataAttr, getDocument, getWindow} from '@zag-js/dom-query';
+import {ariaAttr, dataAttr, getWindow} from '@zag-js/dom-query';
+import {createAttachmentKey} from 'svelte/attachments';
 import type {HTMLAttributes, HTMLFieldsetAttributes} from 'svelte/elements';
-import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
 import type {Accessor} from '../types.js';
 import {parts} from './Fieldset.anatomy.js';
-import {getFieldsetContext} from './FieldsetContext.svelte.js';
+import {getFieldsetContext, setLegendDisabledContext} from './FieldsetContext.svelte.js';
 
 interface ElementIds {
   root: string;
@@ -34,7 +34,6 @@ export function createFieldset(
   props: Accessor<CreateFieldsetProps>,
 ): Accessor<CreateFieldsetReturn> {
   const locale = getLocaleContext();
-  const environment = getEnvironmentContext();
   const parent = getFieldsetContext();
   const disabled = $derived(parent?.().disabled || props().disabled || false);
   const invalid = $derived(props().invalid ?? false);
@@ -49,28 +48,27 @@ export function createFieldset(
   let hasLegend = $state(false);
   let hasHelper = $state(false);
   let hasError = $state(false);
+  let firstLegend = $state<Element | null>(null);
+  const attachment = createAttachmentKey();
 
-  $effect(() => {
-    const scope = environment?.().getRootNode() ?? document;
-    const win = getWindow(scope);
-    const container =
-      scope instanceof win.Element || scope instanceof win.DocumentFragment
-        ? scope
-        : getDocument(scope);
-    const root = container.querySelector(`#${CSS.escape(ids.root)}`);
-    if (!root) return;
+  setLegendDisabledContext((legend) =>
+    legend && legend === firstLegend ? (parent?.().disabled ?? false) : disabled,
+  );
 
+  function observeRoot(root: Element) {
+    const win = getWindow(root);
     function update() {
-      hasLegend = !!root?.querySelector(`#${CSS.escape(ids.legend)}`);
-      hasHelper = !!root?.querySelector(`#${CSS.escape(ids.helperText)}`);
-      hasError = !!root?.querySelector(`#${CSS.escape(ids.errorText)}`);
+      hasLegend = !!root.querySelector(`#${CSS.escape(ids.legend)}`);
+      hasHelper = !!root.querySelector(`#${CSS.escape(ids.helperText)}`);
+      hasError = !!root.querySelector(`#${CSS.escape(ids.errorText)}`);
+      firstLegend = root.matches('fieldset') ? root.querySelector(':scope > legend') : null;
     }
 
     update();
     const observer = new win.MutationObserver(update);
-    observer.observe(root, {childList: true, subtree: true});
+    observer.observe(root, {childList: true, subtree: true, attributeFilter: ['id']});
     return () => observer.disconnect();
-  });
+  }
 
   const state = $derived({
     dir: locale?.().dir,
@@ -84,6 +82,7 @@ export function createFieldset(
     invalid,
     getRootProps: () => ({
       ...parts.root.attrs,
+      [attachment]: observeRoot,
       ...state,
       id: ids.root,
       disabled,

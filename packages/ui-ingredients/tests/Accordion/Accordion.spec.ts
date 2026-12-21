@@ -1,4 +1,5 @@
 import {expect, type Locator, type Page, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 async function accordion(page: Page, options = '') {
   await page.goto(`/Accordion?${options}`);
@@ -158,4 +159,12 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await control.click();
   await expect(page.getByText('Panel one')).toBeVisible();
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Accordion');
+  await checkAccessibility(page);
+  await page.getByRole('button', {name: 'one', exact: true}).click();
+  await expect(page.getByText('Panel one')).toBeVisible();
+  await checkAccessibility(page, 'expanded');
 });

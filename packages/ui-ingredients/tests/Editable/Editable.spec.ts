@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('cancels an edit and commits the next one', async ({page}) => {
   await page.goto('/Editable');
@@ -23,4 +24,12 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await control.click();
   await expect(page.getByRole('textbox')).toBeVisible();
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Editable');
+  await checkAccessibility(page);
+  await page.getByText('Edit', {exact: true}).click();
+  await expect(page.getByRole('textbox')).toBeVisible();
+  await checkAccessibility(page, 'editing');
 });

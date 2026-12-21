@@ -18,15 +18,33 @@ export function createAngleSlider(
   const locale = getLocaleContext();
   const environment = getEnvironmentContext();
 
+  const local = $derived(props());
+  const disabled = $derived(fieldset?.().disabled || (local.disabled ?? field?.().disabled));
   const service = useMachine(angleSlider.machine, () => {
-    const local = props();
     return {
       dir: locale?.().dir,
       getRootNode: environment?.().getRootNode,
+      readOnly: field?.().readOnly,
+      invalid: field?.().invalid,
       ...local,
-      disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
+      disabled,
     };
   });
 
-  return () => angleSlider.connect(service, normalizeProps);
+  return () => {
+    const api = angleSlider.connect(service, normalizeProps);
+    return {
+      ...api,
+      getThumbProps: () => ({
+        ...api.getThumbProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+      getHiddenInputProps: () => ({...api.getHiddenInputProps(), disabled}),
+    };
+  };
 }

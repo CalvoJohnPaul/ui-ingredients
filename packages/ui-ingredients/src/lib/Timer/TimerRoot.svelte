@@ -1,3 +1,23 @@
+<!--
+@component
+Counts elapsed or remaining time. Durations are in milliseconds.
+
+```svelte
+<script lang="ts">
+  import {Timer} from 'ui-ingredients';
+</script>
+
+<Timer.Root countdown startMs={30000} targetMs={0}>
+  <Timer.Area>
+    <Timer.Item type="seconds"><Timer.ItemValue /></Timer.Item>
+  </Timer.Area>
+  <Timer.Control>
+    <Timer.ActionTrigger action="start">Start</Timer.ActionTrigger>
+    <Timer.ActionTrigger action="reset">Reset</Timer.ActionTrigger>
+  </Timer.Control>
+</Timer.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

@@ -1,6 +1,26 @@
+<!--
+@component
+Collects a fixed number of digits and submits them as one value.
+
+```svelte
+<script lang="ts">
+  import {PinInput} from 'ui-ingredients';
+</script>
+
+<PinInput.Root count={4} type="numeric" name="code">
+  <PinInput.Label>Verification code</PinInput.Label>
+  <PinInput.HiddenInput />
+  <PinInput.Control>
+    {#each [0, 1, 2, 3] as index}
+      <PinInput.Input {index} />
+    {/each}
+  </PinInput.Control>
+</PinInput.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import type {HtmlIngredientProps} from '../types.js';
 import type {
 	CreatePinInputProps,
@@ -17,8 +37,8 @@ export interface PinInputProps
 </script>
 
 <script lang="ts">
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
+import {splitProps} from '../splitProps.js';
 
 let {
 	ref = $bindable(null),
@@ -52,7 +72,7 @@ let createPinInputPropKeys = defineKeyset<CreatePinInputProps>()([
 	'selectOnFocus',
 	'translations',
 	'type',
-	'value'
+	'value',
 ]);
 
 let [createPinInputProps, localProps] = $derived(

@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('reveals and masks a password without losing its value', async ({page}) => {
   await page.goto('/PasswordInput');
@@ -21,4 +22,17 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await page.getByText('Toggle', {exact: true}).click();
   await expect(control).toHaveAttribute('type', 'text');
+});
+
+test('connects Field helper and error text to the interactive control', async ({page}) => {
+  await page.goto('/PasswordInput?field');
+  const control = page.getByLabel('Password', {exact: true});
+  await expect(control).toHaveAccessibleDescription('Choose a value.');
+  await page.getByText('Toggle validation').click();
+  await expect(control).toHaveAccessibleDescription('Check your value. Choose a value.');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/PasswordInput');
+  await checkAccessibility(page);
 });

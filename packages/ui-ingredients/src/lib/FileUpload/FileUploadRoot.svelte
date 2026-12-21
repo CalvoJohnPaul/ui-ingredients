@@ -1,13 +1,38 @@
+<!--
+@component
+Selects files and lists the accepted items for removal.
+
+```svelte
+<script lang="ts">
+  import {FileUpload} from 'ui-ingredients';
+</script>
+
+<FileUpload.Root name="photos" accept="image/*" maxFiles={3}>
+  {#snippet children(api)}
+    <FileUpload.HiddenInput />
+    <FileUpload.Trigger>Choose photos</FileUpload.Trigger>
+    <FileUpload.ItemGroup>
+      {#each api().acceptedFiles as file}
+        <FileUpload.Item {file}>
+          <FileUpload.ItemName />
+          <FileUpload.ItemDeleteTrigger>Remove</FileUpload.ItemDeleteTrigger>
+        </FileUpload.Item>
+      {/each}
+    </FileUpload.ItemGroup>
+  {/snippet}
+</FileUpload.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createFileUpload,
 	type CreateFileUploadProps,
 	type CreateFileUploadReturn,
+	createFileUpload,
 } from './createFileUpload.svelte.js';
 import {setFileUploadContext} from './FileUploadContext.svelte.js';
 

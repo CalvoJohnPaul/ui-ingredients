@@ -1,8 +1,20 @@
+<!--
+@component
+Displays a button that alternates between pressed and unpressed states.
+
+```svelte
+<script lang="ts">
+  import {Toggle} from 'ui-ingredients';
+</script>
+
+<Toggle.Root defaultPressed>Mute</Toggle.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import type {
 	CreateToggleProps,

@@ -1,3 +1,15 @@
+<!--
+@component
+Marks matching text in a string.
+
+```svelte
+<script lang="ts">
+  import {Highlight} from 'ui-ingredients';
+</script>
+
+<Highlight text="Red, green, red" query="red" ignoreCase matchAll />
+```
+-->
 <script lang="ts" module>
 import type {HighlightWordProps} from '@zag-js/highlight-word';
 import {highlightWord} from '@zag-js/highlight-word';

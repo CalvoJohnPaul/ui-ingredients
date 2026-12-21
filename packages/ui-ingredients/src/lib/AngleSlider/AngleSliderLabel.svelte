@@ -22,5 +22,5 @@ let mergedProps = $derived(mergeProps(angleSlider().getLabelProps(), props));
 {#if asChild}
 	{@render asChild(() => mergedProps)}
 {:else}
-	<label {...mergedProps}>{@render children?.()}</label>
+	<label bind:this={ref} {...mergedProps}>{@render children?.()}</label>
 {/if}

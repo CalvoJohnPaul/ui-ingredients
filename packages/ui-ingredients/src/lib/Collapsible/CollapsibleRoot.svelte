@@ -1,7 +1,24 @@
+<!--
+@component
+Toggles the visibility of a single section.
+
+```svelte
+<script lang="ts">
+  import {Collapsible} from 'ui-ingredients';
+</script>
+
+<Collapsible.Root>
+  <Collapsible.Trigger>Details</Collapsible.Trigger>
+  <Collapsible.Content>
+    More information
+  </Collapsible.Content>
+</Collapsible.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';
 import {createPresence} from '../Presence/createPresence.svelte.js';
 import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';

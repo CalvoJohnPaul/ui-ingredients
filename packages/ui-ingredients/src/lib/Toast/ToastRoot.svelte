@@ -1,3 +1,22 @@
+<!--
+@component
+Renders each notification created by the surrounding `Toaster` store.
+
+```svelte
+<script lang="ts">
+  import {Toast, Toaster, createToaster} from 'ui-ingredients';
+  const toaster = createToaster({placement: 'bottom-end'});
+</script>
+
+<button onclick={() => toaster.create({title: 'Changes saved'})}>Save</button>
+<Toaster {toaster}>
+  <Toast.Root>
+    <Toast.Title />
+    <Toast.CloseTrigger>Dismiss</Toast.CloseTrigger>
+  </Toast.Root>
+</Toaster>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Api} from '@zag-js/toast';

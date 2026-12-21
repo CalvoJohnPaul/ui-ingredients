@@ -1,15 +1,38 @@
+<!--
+@component
+Guides users through a sequence of steps and displays content when finished.
+
+```svelte
+<script lang="ts">
+  import {Steps} from 'ui-ingredients';
+</script>
+
+<Steps.Root count={2}>
+  <Steps.List>
+    {#each ['Profile', 'Review'] as name, index}
+      <Steps.Item {index}><Steps.Trigger>{name}</Steps.Trigger></Steps.Item>
+    {/each}
+  </Steps.List>
+  <Steps.Content index={0}>Enter name</Steps.Content>
+  <Steps.Content index={1}>Confirm name</Steps.Content>
+  <Steps.CompletedContent>Finished</Steps.CompletedContent>
+  <Steps.PrevTrigger>Back</Steps.PrevTrigger>
+  <Steps.NextTrigger>Next</Steps.NextTrigger>
+</Steps.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {setPresenceStrategyPropsContext} from '../Presence/PresenceContext.svelte.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';
+import {setPresenceStrategyPropsContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createSteps,
 	type CreateStepsProps,
 	type CreateStepsReturn,
+	createSteps,
 } from './createSteps.svelte.js';
 import {setStepsContext} from './StepsContext.svelte.js';
 

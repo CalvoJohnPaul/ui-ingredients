@@ -1,3 +1,20 @@
+<!--
+@component
+Expands and collapses sections. Give each item a unique value.
+
+```svelte
+<script lang="ts">
+  import {Accordion} from 'ui-ingredients';
+</script>
+
+<Accordion.Root collapsible>
+  <Accordion.Item value="shipping">
+    <Accordion.ItemTrigger>When will my order arrive?</Accordion.ItemTrigger>
+    <Accordion.ItemContent>Allow three business days.</Accordion.ItemContent>
+  </Accordion.Item>
+</Accordion.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

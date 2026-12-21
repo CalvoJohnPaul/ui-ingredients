@@ -22,9 +22,23 @@ export function createListbox(props: Accessor<CreateListboxProps>): Accessor<Cre
       dir: locale?.().dir,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        content: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => listbox.connect(service, normalizeProps);
+  return () => {
+    const api = listbox.connect(service, normalizeProps);
+    return {
+      ...api,
+      getContentProps: () => ({
+        ...api.getContentProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

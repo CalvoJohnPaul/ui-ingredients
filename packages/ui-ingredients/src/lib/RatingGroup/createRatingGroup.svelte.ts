@@ -22,18 +22,28 @@ export function createRatingGroup(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        hiddenInput: field?.().ids.control,
-      },
       required: field?.().required,
       invalid: field?.().invalid,
       readOnly: field?.().readOnly,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => ratingGroup.connect(service, normalizeProps);
+  return () => {
+    const api = ratingGroup.connect(service, normalizeProps);
+    return {
+      ...api,
+      getControlProps: () => ({
+        ...api.getControlProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

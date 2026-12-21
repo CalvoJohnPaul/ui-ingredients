@@ -22,16 +22,17 @@ export function createNumberInput(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        input: field?.().ids.control,
-      },
       locale: locale?.().locale,
       invalid: field?.().invalid,
       readOnly: field?.().readOnly,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        input: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });

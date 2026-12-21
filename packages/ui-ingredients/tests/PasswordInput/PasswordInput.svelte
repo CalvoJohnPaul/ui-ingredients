@@ -6,6 +6,8 @@ import {PasswordInput} from '@lib/PasswordInput/index.js';
 	<PasswordInput.Label>Password</PasswordInput.Label>
 	<PasswordInput.Control>
 		<PasswordInput.Input />
-		<PasswordInput.VisibilityTrigger>Toggle</PasswordInput.VisibilityTrigger>
+		<PasswordInput.VisibilityTrigger aria-label="Toggle password visibility"
+			>Toggle</PasswordInput.VisibilityTrigger
+		>
 	</PasswordInput.Control>
 </PasswordInput.Root>

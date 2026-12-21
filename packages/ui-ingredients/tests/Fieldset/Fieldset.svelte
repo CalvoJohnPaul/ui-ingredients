@@ -13,8 +13,35 @@ import {
 let disabled = $state(false);
 let invalid = $state(false);
 let showHelper = $state(true);
+let mounted = $state(false);
 </script>
 
+<button type="button" onclick={() => (mounted = !mounted)}>
+	Toggle extra options
+</button>
+<Fieldset.Root disabled>
+	{#snippet asChild(props)}
+		{#if mounted}
+			<fieldset {...props()}>
+				<Fieldset.Legend>
+					<Checkbox.Root>
+						<Checkbox.Label>Enable options</Checkbox.Label>
+						<Checkbox.HiddenInput name="enable" />
+					</Checkbox.Root>
+				</Fieldset.Legend>
+				<Fieldset.HelperText>Choose your options.</Fieldset.HelperText>
+				<Fieldset.Root>
+					<Fieldset.Legend>
+						<Checkbox.Root>
+							<Checkbox.Label>Nested option</Checkbox.Label>
+							<Checkbox.HiddenInput name="nested" />
+						</Checkbox.Root>
+					</Fieldset.Legend>
+				</Fieldset.Root>
+			</fieldset>
+		{/if}
+	{/snippet}
+</Fieldset.Root>
 <form>
 	<Fieldset.Root {disabled} {invalid} ids={{helperText: 'contact-hint'}}>
 		<Fieldset.Legend>Contact details</Fieldset.Legend>
@@ -22,7 +49,7 @@ let showHelper = $state(true);
 			<Field.Label>Email</Field.Label>
 			<Field.Input name="email" />
 		</Field.Root>
-		<input aria-label="Phone" name="phone">
+		<input style="min-height: 24px;" aria-label="Phone" name="phone">
 		{#if showHelper}
 			<Fieldset.HelperText>
 				{#snippet asChild(props)}
@@ -47,13 +74,15 @@ let showHelper = $state(true);
 				<Checkbox.HiddenInput />
 			</Checkbox.Root>
 			<Clipboard.Root value="Invite link">
-				<Clipboard.Input />
-				<Clipboard.Trigger>Copy link</Clipboard.Trigger>
+				<Clipboard.Input aria-label="Invite link" />
+				<Clipboard.Trigger aria-label="Copy link">Copy link</Clipboard.Trigger>
 			</Clipboard.Root>
 			<ColorPicker.Root>
 				<ColorPicker.Control>
 					<ColorPicker.ChannelInput channel="hex" />
-					<ColorPicker.Trigger data-testid="color">Choose</ColorPicker.Trigger>
+					<ColorPicker.Trigger aria-label="Choose color" data-testid="color"
+						>Choose</ColorPicker.Trigger
+					>
 				</ColorPicker.Control>
 			</ColorPicker.Root>
 			<Slider.Root defaultValue={[30]}>
@@ -78,7 +107,9 @@ let showHelper = $state(true);
 				</DatePicker.Root>
 			</Field.Root>
 			<Clipboard.Root disabled
-				><Clipboard.Trigger>Locked</Clipboard.Trigger></Clipboard.Root
+				><Clipboard.Trigger aria-label="Locked"
+					>Locked</Clipboard.Trigger
+				></Clipboard.Root
 			>
 		</div>
 	{/snippet}

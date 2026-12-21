@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('toggles pressed state by click and keyboard', async ({page}) => {
   await page.goto('/Toggle');
@@ -21,4 +22,9 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(page.getByText('Locked')).toBeDisabled();
   await control.click();
   await expect(control).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Toggle');
+  await checkAccessibility(page);
 });

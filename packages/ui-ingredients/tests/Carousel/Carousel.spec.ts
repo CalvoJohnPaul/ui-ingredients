@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('tracks the active slide and disables controls at the boundaries', async ({page}) => {
   await page.goto('/Carousel');
@@ -14,4 +15,9 @@ test('tracks the active slide and disables controls at the boundaries', async ({
   await expect(next).toBeDisabled();
   await prev.click();
   await expect(page.locator('output')).toHaveText('2');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Carousel');
+  await checkAccessibility(page);
 });

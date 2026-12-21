@@ -1,8 +1,26 @@
+<!--
+@component
+Masks a password and lets the user reveal it.
+
+```svelte
+<script lang="ts">
+  import {PasswordInput} from 'ui-ingredients';
+</script>
+
+<PasswordInput.Root>
+  <PasswordInput.Label>Password</PasswordInput.Label>
+  <PasswordInput.Control>
+    <PasswordInput.Input autocomplete="current-password" />
+    <PasswordInput.VisibilityTrigger>◉</PasswordInput.VisibilityTrigger>
+  </PasswordInput.Control>
+</PasswordInput.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import type {
 	CreatePasswordInputProps,

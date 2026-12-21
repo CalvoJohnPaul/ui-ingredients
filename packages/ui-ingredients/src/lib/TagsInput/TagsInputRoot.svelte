@@ -1,3 +1,32 @@
+<!--
+@component
+Converts text into individually removable tags. Press Enter to add a tag.
+
+```svelte
+<script lang="ts">
+  import {TagsInput} from 'ui-ingredients';
+</script>
+
+<TagsInput.Root name="topics">
+  {#snippet children(api)}
+    <TagsInput.Label>Topics</TagsInput.Label>
+    <TagsInput.Control>
+      {#each api().value as value, index}
+        <TagsInput.Item {value} {index}>
+          <TagsInput.ItemPreview>
+            <TagsInput.ItemText>{value}</TagsInput.ItemText>
+            <TagsInput.ItemDeleteTrigger aria-label={`Remove ${value}`}>×</TagsInput.ItemDeleteTrigger>
+          </TagsInput.ItemPreview>
+          <TagsInput.ItemInput />
+        </TagsInput.Item>
+      {/each}
+      <TagsInput.Input />
+    </TagsInput.Control>
+    <TagsInput.HiddenInput />
+  {/snippet}
+</TagsInput.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

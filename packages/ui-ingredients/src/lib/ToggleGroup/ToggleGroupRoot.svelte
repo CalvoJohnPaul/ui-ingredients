@@ -1,8 +1,23 @@
+<!--
+@component
+Groups toggle buttons. Set `multiple` to allow several pressed items.
+
+```svelte
+<script lang="ts">
+  import {ToggleGroup} from 'ui-ingredients';
+</script>
+
+<ToggleGroup.Root multiple defaultValue={['bold']}>
+  <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
+  <ToggleGroup.Item value="italic">Italic</ToggleGroup.Item>
+</ToggleGroup.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import type {
 	CreateToggleGroupProps,
