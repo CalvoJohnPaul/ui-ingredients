@@ -1,258 +1,115 @@
 <script lang="ts">
-import {CloudMoonIcon, CloudSun02Icon} from '@untitled-theme/icons-svelte';
-import {mode, toggleMode} from 'mode-watcher';
-import packageJson from 'ui-ingredients/package.json';
-import {page} from '$app/state';
 import Metadata from '@components/Metadata.svelte';
-import Badge from '@components/ui/Badge.svelte';
-import Button from '@components/ui/Button.svelte';
-import Link from '@components/ui/Link.svelte';
+import {ArrowRightIcon, Grid01Icon} from '@untitled-theme/icons-svelte';
+import packageJson from 'ui-ingredients/package.json';
 
-let links: {
-	label: string;
-	href: string;
-	active?: boolean;
-	external?: boolean;
-}[] = $derived([
-	{
-		label: 'Home',
-		href: '/',
-		active: page.url.pathname === '/',
-	},
-	{
-		label: 'Docs',
-		href: '/overview/getting-started',
-		active:
-			page.url.pathname.startsWith('/overview') ||
-			page.url.pathname.startsWith('/components') ||
-			page.url.pathname.startsWith('/utilities'),
-	},
-	{
-		label: 'GitHub',
-		href: 'https://github.com/CalvoJohnPaul/ui-ingredients',
-		external: true,
-	},
-]);
-
-const highlights = [
-	{
-		title: 'Headless & composable',
-		description:
-			'Build your own UI layer using flexible parts, snippets, and composition patterns.',
-	},
-	{
-		title: 'Accessibility-first',
-		description:
-			'Components are powered by robust interaction logic with keyboard and screen reader support.',
-	},
-	{
-		title: 'Styling freedom',
-		description:
-			'Use utility classes, CSS modules, or vanilla CSS with data attributes and state selectors.',
-	},
-];
-
+const action =
+	'inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-6 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 dark:focus-visible:outline-pink-400';
 </script>
 
 <svelte:head>
-	<title>UI Ingredients - Headless component library for Svelte</title>
+	<title>UI Ingredients — Headless components for Svelte</title>
 </svelte:head>
-
 <Metadata
-	title="Headless component library for Svelte"
-	description="Start building accessible Svelte UIs without fighting design constraints. UI Ingredients gives you unstyled, behavior-rich components so you can create a design system that matches your product."
+	title="Headless components for Svelte"
+	description="Build accessible interfaces with unstyled Svelte 5 components. Compose the parts, customize the markup, and style them with your own CSS."
 />
 
-<div class="h-16"></div>
-<header
-	class="fixed left-0 right-(--scrollbar-width,0) top-0 z-50 h-16 border-b border-neutral-200 bg-white px-5 md:px-8 lg:px-12 dark:border-neutral-800 dark:bg-neutral-950"
->
-	<div class="flex h-full items-center justify-center">
-		<div class="flex items-center gap-2">
-			<a href="/" class="font-lexend font-semibold tracking-tight lg:text-xl">
-				UI Ingredients
-			</a>
-			<Badge class="font-mono">v{packageJson.version}</Badge>
-		</div>
-		<div class="grow"></div>
-		<div class="flex items-center gap-3 lg:gap-5">
-			<nav class="hidden items-center gap-1 text-sm font-medium lg:flex">
-				{#each links as link}
-					<a
-						href={link.href}
-						target={link.external ? '_blank' : undefined}
-						rel={link.external ? 'noopener noreferrer' : undefined}
-						class={[
-							'block px-2.5 py-0.5 text-neutral-600 dark:text-neutral-300 rounded-full',
-							link.active && 'bg-neutral-50 dark:bg-neutral-800/50 text-neutral-700 dark:text-white'
-						]}
-					>
-						{link.label}
-					</a>
-				{/each}
-			</nav>
-
-			<button
-				type="button"
-				onclick={toggleMode}
-			>
-				{#if mode.current === 'dark'}
-					<CloudMoonIcon class="size-5" />
-					<span class="sr-only">Light mode</span>
-				{:else}
-					<CloudSun02Icon class="size-5" />
-					<span class="sr-only">Dark mode</span>
-				{/if}
-			</button>
-		</div>
-	</div>
-</header>
-
 <div
-	class="relative isolate min-h-[calc(100dvh---spacing(16))] overflow-hidden"
+	class="relative isolate flex min-h-dvh flex-col text-neutral-950 dark:text-neutral-50"
 >
-	<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-		<div
-			class="absolute -left-28 top-0 h-80 w-80 rounded-full bg-linear-to-br from-indigo-500/20 via-fuchsia-500/10 to-transparent blur-3xl dark:from-indigo-500/30 dark:via-fuchsia-500/20"
-		></div>
-		<div
-			class="absolute right-0 top-40 h-96 w-96 rounded-full bg-linear-to-br from-cyan-400/20 via-indigo-500/10 to-transparent blur-3xl dark:from-cyan-500/25 dark:via-indigo-500/20"
-		></div>
-		<div
-			class="absolute -right-24 bottom-0 h-112 w-md rounded-full bg-linear-to-br from-fuchsia-500/16 via-indigo-500/10 to-transparent blur-3xl dark:from-fuchsia-500/24 dark:via-indigo-500/16"
-		></div>
-		<div
-			class="absolute inset-y-0 right-0 w-[44%] bg-linear-to-l from-cyan-500/8 via-indigo-500/6 to-transparent dark:from-cyan-400/10 dark:via-indigo-400/8"
-		></div>
-		<div
-			class="absolute inset-0 bg-linear-to-b from-white via-white/95 to-white dark:from-neutral-950 dark:via-neutral-950/95 dark:to-neutral-950"
-		></div>
-		<div
-			class="absolute inset-0 opacity-40 dark:opacity-30"
-			style="background-image: linear-gradient(to right, rgb(148 163 184 / 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgb(148 163 184 / 0.14) 1px, transparent 1px); background-size: 36px 36px;"
-		></div>
-		<div
-			class="absolute inset-0 opacity-[0.18] dark:opacity-[0.12]"
-			style="background-image: radial-gradient(rgb(100 116 139 / 0.3) 0.6px, transparent 0.6px); background-size: 7px 7px;"
-		></div>
-	</div>
-
-	<main class="relative px-5 py-8 md:px-8 md:py-10 lg:px-12 lg:py-12">
-		<div class="mx-auto flex w-full max-w-6xl flex-col gap-16 lg:gap-20">
-			<section
-				class="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/80 p-6 backdrop-blur-sm md:p-8 lg:p-10 dark:border-neutral-800 dark:bg-neutral-900/55"
+	<div aria-hidden="true" class="backdrop"></div>
+	<main
+		class="mx-auto flex w-full max-w-6xl grow flex-col justify-center px-5 py-10 sm:px-8"
+	>
+		<section class="flex flex-col items-center text-center">
+			<span
+				class="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-xs font-medium text-indigo-700 dark:border-pink-400/25 dark:bg-pink-400/5 dark:text-pink-300"
 			>
-				<div
-					aria-hidden="true"
-					class="pointer-events-none absolute -right-20 -top-16 h-56 w-56 rounded-full bg-linear-to-br from-indigo-500/20 via-fuchsia-500/15 to-transparent blur-3xl dark:from-indigo-400/25 dark:via-fuchsia-500/20"
-				></div>
-				<div class="flex flex-col gap-6">
-					<div class="flex items-center gap-3">
-						<Badge>Headless components for Svelte</Badge>
-					</div>
-
-					<div class="max-w-3xl space-y-4">
-						<h1
-							class="font-lexend text-4xl font-semibold tracking-tight lg:text-5xl"
-						>
-							Build accessible Svelte UIs without fighting design
-							<span
-								class="underline decoration-wavy decoration-[1.75px] underline-offset-[0.16em] decoration-indigo-500 dark:decoration-pink-400"
-							>
-								constraints
-							</span>
-						</h1>
-						<p class="text-lg text-neutral-600 dark:text-neutral-300">
-							UI Ingredients gives you unstyled, behavior-rich components so you
-							can create a design system that matches your product.
-						</p>
-						<div class="flex flex-wrap gap-2 pt-1">
-							<span
-								class="rounded-full border border-neutral-200 bg-white/80 px-3 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200"
-							>
-								Accessible by default
-							</span>
-							<span
-								class="rounded-full border border-neutral-200 bg-white/80 px-3 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200"
-							>
-								40+ components
-							</span>
-							<span
-								class="rounded-full border border-neutral-200 bg-white/80 px-3 py-1 text-xs font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-200"
-							>
-								Svelte-first primitives
-							</span>
-						</div>
-					</div>
-
-					<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-						<Link href="/overview/getting-started">Get Started</Link>
-						<Link href="/components/accordion" variant="outline">
-							Browse Components
-						</Link>
-						<Link
-							href="https://github.com/CalvoJohnPaul/ui-ingredients"
-							target="_blank"
-							rel="noopener noreferrer"
-							variant="outline"
-						>
-							GitHub
-						</Link>
-					</div>
-				</div>
-			</section>
-
-			<section class="grid gap-4 lg:grid-cols-3">
-				{#each highlights as item (item.title)}
-					<article
-						class="rounded-xl border border-neutral-200/80 bg-white/85 p-5 backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/45"
-					>
-						<h2 class="font-lexend text-lg font-semibold">{item.title}</h2>
-						<p
-							class="mt-2 leading-relaxed text-neutral-600 dark:text-neutral-300"
-						>
-							{item.description}
-						</p>
-					</article>
-				{/each}
-			</section>
-
-			<section
-				class="rounded-2xl border border-neutral-200/80 bg-white/80 p-6 backdrop-blur-sm md:p-8 dark:border-neutral-800 dark:bg-neutral-900/55"
+				UI Ingredients v{packageJson.version}
+			</span>
+			<h1
+				class="mt-7 text-balance font-lexend text-[clamp(2.5rem,7.2vw,5.5rem)] leading-[1.08] font-semibold tracking-[-0.055em]"
 			>
-				<div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-					<div>
-						<h2
-							class="font-lexend text-2xl font-semibold tracking-tight lg:text-3xl"
-						>
-							Start with a few lines
-						</h2>
-						<p class="mt-3 text-neutral-600 dark:text-neutral-300">
-							Install the package, compose primitives, and style your own way
-							using Tailwind, CSS, or any design token system.
-						</p>
-						<div class="mt-5">
-							<a href="/overview/styling">
-								<Button variant="outline">See Styling Guide</Button>
-							</a>
-						</div>
-					</div>
-
-					<div
-						class="rounded-xl border border-neutral-200 bg-neutral-50/90 p-4 font-mono text-sm dark:border-neutral-800 dark:bg-neutral-900/80"
+				Headless components<br>for
+				<span class="relative inline-block">
+					<span
+						class="bg-linear-to-r from-indigo-700 via-violet-600 to-pink-600 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-pink-400"
+						>Svelte</span
 					>
-						<p class="text-neutral-600 dark:text-neutral-300">
-							npm install ui-ingredients
-						</p>
-						<p class="mt-3 text-neutral-700 dark:text-neutral-200">
-							import &#123;Dialog, Portal&#125; from 'ui-ingredients';
-						</p>
-						<p class="mt-3 text-neutral-700 dark:text-neutral-200">
-							&lt;Dialog.Root&gt;...&lt;/Dialog.Root&gt;
-						</p>
-					</div>
-				</div>
-			</section>
-		</div>
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 240 14"
+						class="absolute top-full left-0 w-full fill-indigo-500 dark:fill-pink-400"
+					>
+						<path d="M2 11Q101 -8 237 7Q240 8 238 10Q118 1 3 14Q0 14 2 11Z" />
+					</svg>
+				</span>
+			</h1>
+			<p
+				class="mt-9 max-w-xl text-pretty leading-relaxed text-neutral-600 sm:text-lg dark:text-neutral-300"
+			>
+				Build accessible interfaces with unstyled Svelte 5 components. You
+				control the markup and CSS. UI Ingredients handles focus, keyboard
+				interactions, and ARIA.
+			</p>
+			<div
+				class="mt-9 flex w-full max-w-xs flex-col justify-center gap-3 min-[480px]:max-w-none min-[480px]:flex-row"
+			>
+				<a
+					href="/overview/getting-started"
+					class={[
+						action,
+						'group bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200',
+					]}
+				>
+					Get started
+					<ArrowRightIcon
+						aria-hidden="true"
+						class="size-4.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+					/>
+				</a>
+				<a
+					href="/components/accordion"
+					class={[
+						action,
+						'border border-neutral-300 bg-white/60 hover:border-neutral-400 hover:bg-white dark:border-neutral-700 dark:bg-neutral-900/60 dark:hover:border-neutral-500 dark:hover:bg-neutral-900',
+					]}
+				>
+					<Grid01Icon aria-hidden="true" class="size-4.5" />
+					Browse components
+				</a>
+			</div>
+		</section>
 	</main>
 </div>
+
+<style>
+.backdrop {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: -1;
+	height: min(44rem, 100%);
+	background:
+		radial-gradient(ellipse at 32% 30%, rgb(99 102 241 / 10%), transparent 50%),
+		radial-gradient(ellipse at 70% 35%, rgb(236 72 153 / 7%), transparent 46%);
+	mask-image: linear-gradient(black 50%, transparent);
+}
+.backdrop::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(currentColor 1px, transparent 1px),
+		linear-gradient(90deg, currentColor 1px, transparent 1px);
+	background-size: 48px 48px;
+	background-position: center;
+	opacity: 0.045;
+	mask-image: radial-gradient(ellipse, transparent 15%, black 75%);
+}
+@media (forced-colors: active) {
+	h1 span {
+		color: CanvasText;
+	}
+}
+</style>

@@ -1,8 +1,9 @@
 <script>
-import {page} from '$app/state';
+import Badge from '@components/ui/Badge.svelte';
 import {navbarStore} from '@stores/navbar.svelte.ts';
 import {components, overview, utilities} from '@velite';
 import {Drawer, Portal, ScrollArea} from 'ui-ingredients';
+import {page} from '$app/state';
 import Search from './Search.svelte';
 
 const links = [
@@ -43,7 +44,7 @@ const links = [
 ></div>
 
 <div
-	class="fixed left-0 top-16 hidden h-[calc(100dvh---spacing(16))] w-[20rem] shrink-0 border-r border-neutral-200/80 bg-white/80 backdrop-blur-sm lg:block dark:border-neutral-800 dark:bg-neutral-950/75"
+	class="fixed left-0 top-16 hidden h-[calc(100dvh-(--spacing(16)))] w-[20rem] shrink-0 border-r border-neutral-200/80 bg-white/80 backdrop-blur-sm lg:block dark:border-neutral-800 dark:bg-neutral-950/75"
 >
 	<ScrollArea.Root class="size-full">
 		<ScrollArea.Viewport
@@ -82,12 +83,12 @@ const links = [
 <Drawer.Root
 	open={navbarStore.drawer.isOpen}
 	onOpenChange={(detail) => {
-    if (detail.open) {
-      navbarStore.drawer.open();
-    } else {
-      navbarStore.drawer.close();
-    }
-  }}
+		if (detail.open) {
+			navbarStore.drawer.open();
+		} else {
+			navbarStore.drawer.close();
+		}
+	}}
 >
 	<Portal>
 		<Drawer.Backdrop
@@ -128,8 +129,8 @@ const links = [
 										: 'hover:bg-neutral-100/90 dark:hover:bg-neutral-800/45',
 								]}
 								onclick={() => {
-                  navbarStore.drawer.close();
-                }}
+									navbarStore.drawer.close();
+								}}
 							>
 								<span
 									aria-hidden="true"
@@ -144,28 +145,20 @@ const links = [
 								<span
 									class={[
 										'grow font-medium transition-colors duration-150 lg:text-sm',
-                    page.url.pathname === child.path
-                      ? 'text-indigo-500 dark:text-indigo-400'
-                      : 'text-neutral-500 hover:text-inherit dark:text-neutral-400',
-                  ]}
+										page.url.pathname === child.path
+											? 'text-indigo-500 dark:text-indigo-400'
+											: 'text-neutral-500 hover:text-inherit dark:text-neutral-400',
+									]}
 								>
 									{child.label}
 								</span>
 
-								{#if child.beta}
-									<p
-										class="text-xs text-amber-600 dark:text-amber-400 font-medium font-mono uppercase"
+								{#if child.beta || child.deprecated}
+									<Badge
+										class="shrink-0 rounded-md text-[0.6875rem] font-medium leading-4 text-neutral-600 dark:text-neutral-400"
 									>
-										Preview
-									</p>
-								{/if}
-
-								{#if child.deprecated}
-									<p
-										class="text-xs text-rose-600 dark:text-rose-400 font-medium font-mono uppercase"
-									>
-										Deprecated
-									</p>
+										{child.deprecated ? 'Deprecated' : 'Preview'}
+									</Badge>
 								{/if}
 							</a>
 						</li>
