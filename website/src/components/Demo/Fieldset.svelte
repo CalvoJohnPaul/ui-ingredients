@@ -1,46 +1,81 @@
 <script lang="ts">
-import {Fieldset} from 'ui-ingredients';
+import Button from '@components/ui/Button.svelte';
+import Input from '@components/ui/Input.svelte';
+import Label from '@components/ui/Label.svelte';
+import {Field, Fieldset} from 'ui-ingredients';
 
-let email = $state('');
-let phone = $state('');
-let disabled = $state(false);
-let invalid = $derived(!disabled && !email.trim() && !phone.trim());
+const fields = [
+	{type: 'email', label: 'Email address', placeholder: 'you@example.com'},
+	{type: 'tel', label: 'Phone number', placeholder: '+1 (555) 123-4567'},
+] as const;
+
+let values = $state({email: '', tel: ''});
+let status = $state<'idle' | 'invalid' | 'submitting'>('idle');
+let submitting = $derived(status === 'submitting');
+
+async function submit(event: SubmitEvent) {
+	event.preventDefault();
+	if (submitting) return;
+	if (!values.email.trim() && !values.tel.trim()) {
+		status = 'invalid';
+		return;
+	}
+
+	status = 'submitting';
+	// Simulate a request without sending contact information.
+	await new Promise((resolve) => setTimeout(resolve, 1500));
+	status = 'idle';
+}
 </script>
 
-<div class="mx-auto grid w-full max-w-xs gap-4">
+<form
+	class="mx-auto max-w-[20rem]"
+	onsubmit={submit}
+	oninput={() => (status = 'idle')}
+>
 	<Fieldset.Root
-		{disabled}
-		{invalid}
-		class="rounded-lg border border-neutral-400 p-4 disabled:opacity-50"
+		disabled={submitting}
+		invalid={status === 'invalid'}
+		aria-busy={submitting}
 	>
-		<Fieldset.Legend class="px-1 font-medium">Contact details</Fieldset.Legend>
-		<Fieldset.HelperText class="text-sm"
-			>Enter an email address or phone number.</Fieldset.HelperText
+		<Fieldset.Legend class="font-lexend font-semibold"
+			>Contact details</Fieldset.Legend
 		>
-		<label class="mt-3 grid gap-1">
-			<span>Email</span>
-			<input
-				type="email"
-				bind:value={email}
-				class="rounded border border-neutral-400 px-2 py-1"
-			>
-		</label>
-		<label class="mt-3 grid gap-1">
-			<span>Phone</span>
-			<input
-				type="tel"
-				bind:value={phone}
-				class="rounded border border-neutral-400 px-2 py-1"
-			>
-		</label>
+		<Fieldset.HelperText
+			class="mt-1 block text-sm text-neutral-600 dark:text-neutral-400"
+		>
+			Enter an email address or phone number.
+		</Fieldset.HelperText>
+		<div class="mt-5 grid gap-4">
+			{#each fields as field}
+				<Field.Root>
+					<Field.Label>
+						{#snippet asChild(props)}
+							<Label {...props()}>{field.label}</Label>
+						{/snippet}
+					</Field.Label>
+					<Field.Input>
+						{#snippet asChild(props)}
+							<Input
+								{...props()}
+								class="disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 dark:disabled:bg-neutral-800"
+								type={field.type}
+								autocomplete={field.type}
+								placeholder={field.placeholder}
+								bind:value={values[field.type]}
+							/>
+						{/snippet}
+					</Field.Input>
+				</Field.Root>
+			{/each}
+		</div>
 		<Fieldset.ErrorText
-			class="mt-2 block text-sm text-red-600 dark:text-red-400"
+			class="mt-2 block text-sm font-medium text-red-600 dark:text-red-400"
 		>
-			Both fields are empty.
+			Provide at least one way to reach you.
 		</Fieldset.ErrorText>
+		<Button type="submit" class="mt-5 w-full">
+			{submitting ? 'Submitting…' : 'Submit'}
+		</Button>
 	</Fieldset.Root>
-	<label class="flex items-center gap-2 text-sm">
-		<input type="checkbox" bind:checked={disabled}>
-		Disable contact details
-	</label>
-</div>
+</form>

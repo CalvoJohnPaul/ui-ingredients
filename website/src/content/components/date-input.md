@@ -1,6 +1,7 @@
 ---
 id: date-input
 title: Date Input
+beta: true
 description: Edit the month, day, and year separately in the order used by the selected locale.
 ---
 

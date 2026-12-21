@@ -1,6 +1,7 @@
 ---
 id: cascade-select
 title: Cascade Select
+beta: true
 description: Choose a path through nested options, one column at a time.
 ---
 

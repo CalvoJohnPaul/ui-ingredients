@@ -1,6 +1,7 @@
 ---
 id: drawer
 title: Drawer
+beta: true
 description: A component that slides in from the edge of the screen to display additional content or navigation options.
 ---
 

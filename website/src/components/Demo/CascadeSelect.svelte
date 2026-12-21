@@ -1,6 +1,5 @@
 <script lang="ts">
 import Button from '@components/ui/Button.svelte';
-import IconButton from '@components/ui/IconButton.svelte';
 import Label from '@components/ui/Label.svelte';
 import {
 	CheckIcon,
@@ -27,7 +26,6 @@ const collection = createTreeCollection({
 	name="city"
 	lazyMount
 	keepMounted={false}
-	positioning={{sameWidth: true}}
 	class="mx-auto max-w-[20rem]"
 >
 	{#snippet children(api)}
@@ -36,13 +34,16 @@ const collection = createTreeCollection({
 				<Label {...props()}>Destination</Label>
 			{/snippet}
 		</CascadeSelect.Label>
-		<CascadeSelect.Control class="flex gap-2">
+		<CascadeSelect.Control class="relative">
 			<CascadeSelect.Trigger
-				class="grow text-left font-normal ui-placeholder-shown:text-neutral-400"
+				class="w-full text-left font-normal ui-placeholder-shown:text-neutral-400"
 			>
 				{#snippet asChild(props)}
 					<Button variant="outline" {...props()}>
-						<CascadeSelect.ValueText placeholder="Choose a city" class="grow" />
+						<CascadeSelect.ValueText
+							placeholder="Choose a city"
+							class="grow truncate pe-8"
+						/>
 						<CascadeSelect.Indicator class="group"
 							><ChevronDownIcon
 								class="transition-transform duration-150 ui-group-open:rotate-180"
@@ -51,17 +52,17 @@ const collection = createTreeCollection({
 					</Button>
 				{/snippet}
 			</CascadeSelect.Trigger>
-			<CascadeSelect.ClearTrigger>
-				{#snippet asChild(props)}
-					<IconButton {...props()}><XCloseIcon class="shrink-0" /></IconButton>
-				{/snippet}
+			<CascadeSelect.ClearTrigger
+				class="absolute end-11 top-2 grid size-8 place-items-center rounded text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+			>
+				<XCloseIcon class="size-4" />
 			</CascadeSelect.ClearTrigger>
 		</CascadeSelect.Control>
 		<CascadeSelect.HiddenInput />
 		<Portal>
 			<CascadeSelect.Positioner>
 				<CascadeSelect.Content
-					class="flex divide-x divide-neutral-200 rounded border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-900"
+					class="flex max-w-[calc(100dvw-2rem)] divide-x divide-neutral-200 overflow-x-auto rounded border border-neutral-200 bg-white dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-900"
 				>
 					{#each [
 						collection.rootNode,
@@ -71,7 +72,18 @@ const collection = createTreeCollection({
 							api().highlightedValue.slice(0, depth),
 						)}
 						{#if collection.isBranchNode(parent)}
-							<CascadeSelect.List class="flex-1 p-2" indexPath={path}>
+							<CascadeSelect.List
+								{@attach (node) => {
+									if (!depth) return;
+									const observer = new ResizeObserver(() => {
+										node.parentElement?.scrollTo({left: node.offsetLeft});
+									});
+									observer.observe(node);
+									return () => observer.disconnect();
+								}}
+								class="w-[calc(var(--reference-width)-2px)] shrink-0 p-2"
+								indexPath={path}
+							>
 								{#each collection.getNodeChildren(parent) as child, index}
 									<CascadeSelect.Item
 										class="flex cursor-default items-center gap-1 rounded px-2.5 py-1 ui-highlighted:bg-neutral-100 dark:ui-highlighted:bg-neutral-800"

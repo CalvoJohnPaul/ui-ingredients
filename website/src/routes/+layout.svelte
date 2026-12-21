@@ -44,6 +44,7 @@ let home = $derived(page.url.pathname === '/');
 							'prose-neutral',
 							'dark:prose-invert',
 							'prose-headings:font-lexend',
+							'prose-headings:scroll-mt-24',
 							'prose-h1:mb-3',
 							'prose-h1:text-4xl',
 							'prose-p:first:mb-8',
