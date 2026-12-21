@@ -1,8 +1,14 @@
 <script lang="ts">
 import {CommandIcon, SearchLgIcon} from '@untitled-theme/icons-svelte';
-import {Combobox, createListCollection, Dialog, Portal} from 'ui-ingredients';
-import {goto} from '$app/navigation';
 import {components, overview, utilities} from '@velite';
+import {
+	Combobox,
+	createHotkey,
+	createListCollection,
+	Dialog,
+	Portal,
+} from 'ui-ingredients';
+import {goto} from '$app/navigation';
 
 let searchables = [
 	/**/
@@ -61,27 +67,19 @@ let collection = createListCollection(() => ({
 	itemToValue: (item) => item.id,
 }));
 
-$effect(() => {
-	const handler = (e: KeyboardEvent) => {
-		if (e.ctrlKey && e.key === 'k') {
-			e.preventDefault();
-			open = true;
-		}
-	};
-
-	document.addEventListener('keydown', handler);
-
-	return () => {
-		document.removeEventListener('keydown', handler);
-	};
+createHotkey({
+	hotkey: 'Mod+K',
+	action: () => {
+		open = true;
+	},
 });
 </script>
 
 <Dialog.Root
 	{open}
 	onOpenChange={(detail) => {
-    open = detail.open;
-  }}
+		open = detail.open;
+	}}
 >
 	<Dialog.Trigger
 		class="group relative flex h-10 w-full items-center gap-2 overflow-hidden rounded-lg border border-neutral-200/80 bg-white/80 px-3 text-left text-sm text-neutral-500 backdrop-blur-sm transition-colors duration-150 hover:border-neutral-300 hover:bg-white dark:border-neutral-700/80 dark:bg-neutral-900/65 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:bg-neutral-900"
@@ -116,19 +114,19 @@ $effect(() => {
 					{collection}
 					inputValue={keyword}
 					onInputValueChange={(detail) => {
-            keyword = detail.inputValue;
-          }}
+						keyword = detail.inputValue;
+					}}
 					onValueChange={({value}) => {
-            const id = value.at(0);
-            if (!id) return;
-            const item = searchables.find((o) => o.id === id);
-            if (!item) return;
-            goto(item.permalink).then(() => {
-              open = false;
-              keyword = '';
-              saveSearch(id);
-            });
-          }}
+						const id = value.at(0);
+						if (!id) return;
+						const item = searchables.find((o) => o.id === id);
+						if (!item) return;
+						goto(item.permalink).then(() => {
+							open = false;
+							keyword = '';
+							saveSearch(id);
+						});
+					}}
 					loopFocus
 					lazyMount
 				>

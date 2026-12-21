@@ -269,6 +269,9 @@ importers:
       '@zag-js/highlight-word':
         specifier: 1.49.4
         version: 1.49.4
+      '@zag-js/hotkeys':
+        specifier: 1.49.4
+        version: 1.49.4
       '@zag-js/hover-card':
         specifier: 1.49.4
         version: 1.49.4
@@ -1919,6 +1922,9 @@ packages:
 
   '@zag-js/highlight-word@1.49.4':
     resolution: {integrity: sha512-AYxDa4mWyHkNP1B7Sx/GIXsi9Qj/aMalJN9nDwuZffLH9//MXbn9Jb6Bc6y07yMAKUWtyfN+XUigdld7Vk8ubQ==}
+
+  '@zag-js/hotkeys@1.49.4':
+    resolution: {integrity: sha512-Z1wBUV+JDMeT7vkSFArhhSJx5FJ/o7MWAbrXlZdkkqjdku2MUeye4lR2jidnH561v7/rsl8n60j3No9t/p463A==}
 
   '@zag-js/hover-card@1.49.4':
     resolution: {integrity: sha512-AdCmsx5tqSGi8nNMMjpL/bRecQmkc7cxBxkX6Rm0tK5/3BiArz+Scm1SrLdrQS1bn2v2YiCbmtnoXS7x8GCF6w==}
@@ -4445,6 +4451,10 @@ snapshots:
       '@zag-js/dom-query': 1.49.4
 
   '@zag-js/highlight-word@1.49.4': {}
+
+  '@zag-js/hotkeys@1.49.4':
+    dependencies:
+      '@zag-js/dom-query': 1.49.4
 
   '@zag-js/hover-card@1.49.4':
     dependencies:
