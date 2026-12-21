@@ -1,6 +1,19 @@
-# ui-ingredients
+# UI Ingredients
 
-Headless component library for [Svelte](https://svelte.dev/) powered by [zag](https://zagjs.com/)
+[![npm version](https://img.shields.io/npm/v/ui-ingredients)](https://www.npmjs.com/package/ui-ingredients)
+[![License](https://img.shields.io/npm/l/ui-ingredients)](https://github.com/CalvoJohnPaul/ui-ingredients/blob/main/LICENSE)
+
+Headless, accessible components for [Svelte 5](https://svelte.dev/), powered by [Zag.js](https://zagjs.com/).
+
+[Documentation](https://ui-ingredients.vercel.app/) · [npm](https://www.npmjs.com/package/ui-ingredients) · [GitHub](https://github.com/CalvoJohnPaul/ui-ingredients)
+
+## Features
+
+- **Headless** — Style each component with your own CSS.
+- **Accessible** — Built-in keyboard navigation and ARIA support.
+- **Composable** — Combine component parts and use `asChild` to render your own elements.
+- **Type-safe** — Get TypeScript completions for props and events.
+- **Svelte 5** — Use runes and snippets to manage state and customize markup.
 
 ## Installation
 
@@ -11,50 +24,23 @@ npm install ui-ingredients
 ## Usage
 
 ```svelte
-<script>
-  import {Dialog, Portal} from 'ui-ingredients';
-  import {XCloseIcon} from '$lib/icons';
-  import {Button} from '$lib/ui';
-
-  let open = $state(false)
+<script lang="ts">
+  import {Checkbox} from 'ui-ingredients';
 </script>
 
-<Dialog.Root 
-  {open}
-  onOpenChange={function (details) {
-    open = details.open;
-  }}
-  lazyMount
-  keepMounted
-  onExitComplete={function () {
-    console.log('🚀');
-  }}
->
-  <Dialog.Trigger>
-    {#snippet asChild(props)}
-      <Button {...props()}>Open</Button>
-    {/snippet}
-  </Dialog.Trigger>
-  <Portal>
-    <Dialog.Backdrop />
-    <Dialog.Positioner>
-      <Dialog.Content>
-        <Dialog.Title>Title</Dialog.Title>
-        <Dialog.Description>Description</Dialog.Description>
-        <Dialog.CloseTrigger>
-          <XCloseIcon />
-        </Dialog.CloseTrigger>
-      </Dialog.Content>
-    </Dialog.Positioner>
-  </Portal>
-</Dialog.Root>
+<Checkbox.Root name="updates">
+  <Checkbox.Control>
+    <Checkbox.Indicator>✓</Checkbox.Indicator>
+  </Checkbox.Control>
+  <Checkbox.Label>Subscribe to updates</Checkbox.Label>
+  <Checkbox.HiddenInput />
+</Checkbox.Root>
 ```
-
-## Inspiration
-
-- [zag](https://zagjs.com/) - The fantastic library that powers UI ingredients
-- [ark](https://ark-ui.com/) - The outstanding headless component library that greatly inspired this one
 
 ## Documentation
 
-Browse the [documentation](https://ui-ingredients.vercel.app/) for more information on how to use UI Ingredients
+Visit the [documentation](https://ui-ingredients.vercel.app/) for component APIs, examples, and guides.
+
+## License
+
+[MIT](https://github.com/CalvoJohnPaul/ui-ingredients/blob/main/LICENSE)
