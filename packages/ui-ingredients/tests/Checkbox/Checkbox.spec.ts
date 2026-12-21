@@ -21,3 +21,15 @@ test('supports label and keyboard toggles and respects disabled', async ({page})
   await expect(input).toBeChecked();
   await expect(page.locator('input').last()).toBeDisabled();
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/Checkbox?fieldset');
+  const control = page.locator('input[name=updates]');
+  await expect(control).toBeDisabled();
+  await expect(control).toBeChecked();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await expect(page.locator('input').last()).toBeDisabled();
+  await page.getByText('Updates').click();
+  await expect(control).not.toBeChecked();
+});

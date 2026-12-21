@@ -12,3 +12,13 @@ test('retains other selections when toggling a format', async ({page}) => {
   await expect(bold).toHaveAttribute('aria-pressed', 'false');
   await expect(italic).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/ToggleGroup?fieldset');
+  const control = page.getByText('Italic');
+  await expect(control).toBeDisabled();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await control.click();
+  await expect(control).toHaveAttribute('aria-pressed', 'true');
+});

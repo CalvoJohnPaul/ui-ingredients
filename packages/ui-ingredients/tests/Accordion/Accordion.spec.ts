@@ -149,3 +149,13 @@ test.describe('presence', () => {
     await expect(root).toHaveAttribute('data-exits', '1');
   });
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/Accordion?fieldset');
+  const control = page.getByRole('button', {name: 'one', exact: true});
+  await expect(control).toBeDisabled();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await control.click();
+  await expect(page.getByText('Panel one')).toBeVisible();
+});

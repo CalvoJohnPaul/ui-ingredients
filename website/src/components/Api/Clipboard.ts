@@ -44,9 +44,10 @@ export default apiEntryFromAnatomy(clipboardAnatomy)({
     },
   },
   Root: {
-    dataAttr: dataAttrDoc.Root,
+    dataAttr: {...dataAttrDoc.Root, 'data-disabled': 'Present when disabled.'},
     context: {
       ...omit(rootContext, 'dir', 'getRootNode'),
+      disabled: {type: 'boolean', description: 'Disable the input and copy action.'},
 
       ids: {
         type: '{\n\troot?: string;\n\tinput?: string;\n\tlabel?: string;\n}',

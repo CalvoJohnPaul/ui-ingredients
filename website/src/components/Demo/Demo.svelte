@@ -16,6 +16,7 @@ import Dialog from './Dialog.svelte';
 import Drawer from './Drawer.svelte';
 import Editable from './Editable.svelte';
 import Field from './Field.svelte';
+import Fieldset from './Fieldset.svelte';
 import FileUpload from './FileUpload.svelte';
 import FloatingPanel from './FloatingPanel.svelte';
 import HoverCard from './HoverCard.svelte';
@@ -83,6 +84,7 @@ const MAP: Record<string, Component | null> = {
 	editable: Editable,
 	highlight: null,
 	field: Field,
+	fieldset: Fieldset,
 	menu: Menu,
 	marquee: Marquee,
 	pagination: Pagination,

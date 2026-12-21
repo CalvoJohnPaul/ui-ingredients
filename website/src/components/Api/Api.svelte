@@ -1,6 +1,6 @@
 <script lang="ts">
-import {MinusIcon} from '@untitled-theme/icons-svelte';
 import Table from '@components/ui/Table/index.ts';
+import {MinusIcon} from '@untitled-theme/icons-svelte';
 import accordion from './Accordion';
 import alert from './Alert';
 import alertDialog from './AlertDialog';
@@ -18,6 +18,7 @@ import drawer from './Drawer';
 import editable from './Editable';
 import environmentProvider from './EnvironmentProvider';
 import field from './Field';
+import fieldset from './Fieldset';
 import fileUpload from './FileUpload';
 import floatingPanel from './FloatingPanel';
 import focusTrap from './FocusTrap';
@@ -93,6 +94,7 @@ const MAP: Record<string, ApiEntries> = {
 	drawer,
 	editable,
 	field,
+	fieldset,
 	highlight,
 	menu,
 	pagination,
@@ -125,7 +127,7 @@ let parts = $derived(
 );
 </script>
 
-{#each parts as [ i, j ]}
+{#each parts as [i, j]}
 	<h3>{i}</h3>
 
 	<Table.Container class="not-prose">
@@ -139,12 +141,12 @@ let parts = $derived(
 			</Table.Header>
 			<Table.Body>
 				{@const ctx = Object.entries(j?.context ?? {}).toSorted(([a], [b]) => {
-          if (a.toLowerCase() === 'aschild') return 1;
-          if (b.toLowerCase() === 'aschild') return -1;
-          return a.localeCompare(b);
-        })}
+					if (a.toLowerCase() === 'aschild') return 1;
+					if (b.toLowerCase() === 'aschild') return -1;
+					return a.localeCompare(b);
+				})}
 
-				{#each ctx as [ k, l ]}
+				{#each ctx as [k, l]}
 					<Table.Row>
 						<Table.Cell> {@render code(k)} </Table.Cell>
 						<Table.Cell>
@@ -179,7 +181,9 @@ let parts = $derived(
 					</Table.Row>
 				</Table.Header>
 				<Table.Body>
-					{#each Object.entries(j.dataAttr).toSorted( ([a], [b]) => a.localeCompare(b), ) as [ k, v ]}
+					{#each Object.entries(j.dataAttr).toSorted(([a], [b]) =>
+						a.localeCompare(b),
+					) as [k, v]}
 						<Table.Row>
 							<Table.Cell> {@render code(k)} </Table.Cell>
 							<Table.Cell>{@html v}</Table.Cell>
@@ -192,20 +196,20 @@ let parts = $derived(
 {/each}
 
 {#snippet code(
-  children: string,
-  opts?: {
-    id?: string;
-    style?: string;
-    class?: string;
-  },
+	children: string,
+	opts?: {
+		id?: string;
+		style?: string;
+		class?: string;
+	},
 )}
 	<code
 		id={opts?.id}
 		style={opts?.style}
 		class={[
-      'inline-block whitespace-pre rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 font-mono text-xs font-medium [tab-size:0.75rem] dark:border-neutral-800 dark:bg-neutral-800/50',
-      opts?.class,
-    ]}
+			'inline-block whitespace-pre rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 font-mono text-xs font-medium [tab-size:0.75rem] dark:border-neutral-800 dark:bg-neutral-800/50',
+			opts?.class,
+		]}
 	>
 		{children}
 	</code>

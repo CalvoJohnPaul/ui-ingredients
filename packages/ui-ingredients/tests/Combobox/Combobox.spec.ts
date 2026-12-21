@@ -53,3 +53,13 @@ test('presence unmounts only after the exit animation on each cycle', async ({pa
     await expect(page.locator('body')).toHaveAttribute('data-exits', String(cycle + 1));
   }
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/Combobox?fieldset');
+  const control = page.getByRole('combobox');
+  await expect(control).toBeDisabled();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await control.fill('app');
+  await expect(page.getByRole('option')).toHaveCount(1);
+});

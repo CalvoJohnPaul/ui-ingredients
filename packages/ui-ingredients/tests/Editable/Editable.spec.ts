@@ -14,3 +14,13 @@ test('cancels an edit and commits the next one', async ({page}) => {
   await expect(page.getByText('Final')).toBeVisible();
   await expect(input).toBeHidden();
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/Editable?fieldset');
+  const control = page.getByText('Edit', {exact: true});
+  await expect(control).toBeDisabled();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await control.click();
+  await expect(page.getByRole('textbox')).toBeVisible();
+});
