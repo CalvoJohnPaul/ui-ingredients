@@ -1,18 +1,60 @@
+<!--
+@component
+Accepts a typed date or a day chosen from the calendar. Read `api().weeks` to render the current month.
+
+```svelte
+<script lang="ts">
+  import {DatePicker} from 'ui-ingredients';
+</script>
+
+<DatePicker.Root name="arrival">
+  {#snippet children(api)}
+    <DatePicker.Label>Arrival</DatePicker.Label>
+    <DatePicker.Control>
+      <DatePicker.Input />
+      <DatePicker.Trigger>Choose date</DatePicker.Trigger>
+    </DatePicker.Control>
+    <DatePicker.Positioner>
+      <DatePicker.Content>
+        <DatePicker.View view="day">
+          <DatePicker.PrevTrigger>Previous</DatePicker.PrevTrigger>
+          <DatePicker.RangeText />
+          <DatePicker.NextTrigger>Next</DatePicker.NextTrigger>
+          <DatePicker.Table>
+            <DatePicker.TableBody>
+              {#each api().weeks as week}
+                <DatePicker.TableRow>
+                  {#each week as day}
+                    <DatePicker.DayTableCell value={day}>
+                      <DatePicker.DayTableCellTrigger>{day.day}</DatePicker.DayTableCellTrigger>
+                    </DatePicker.DayTableCell>
+                  {/each}
+                </DatePicker.TableRow>
+              {/each}
+            </DatePicker.TableBody>
+          </DatePicker.Table>
+        </DatePicker.View>
+      </DatePicker.Content>
+    </DatePicker.Positioner>
+  {/snippet}
+</DatePicker.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import {
 	createPresence,
 	type PresenceStrategyProps,
 } from '../Presence/createPresence.svelte.js';
+import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createDatePicker,
 	type CreateDatePickerProps,
 	type CreateDatePickerReturn,
+	createDatePicker,
 } from './createDatePicker.svelte.js';
 import {setDatePickerContext} from './DatePickerContext.svelte.js';
 

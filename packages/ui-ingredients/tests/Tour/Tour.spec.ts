@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('advances to the second step and dismisses', async ({page}) => {
   await page.goto('/Tour');
@@ -42,4 +43,12 @@ test('presence unmounts only after the exit animation on each cycle', async ({pa
     await panel.waitFor({state: 'detached'});
     await expect(page.locator('body')).toHaveAttribute('data-exits', String(cycle + 1));
   }
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Tour');
+  await checkAccessibility(page);
+  await page.getByTestId('toggle').click();
+  await expect(page.getByTestId('panel')).toBeVisible();
+  await checkAccessibility(page, 'open');
 });

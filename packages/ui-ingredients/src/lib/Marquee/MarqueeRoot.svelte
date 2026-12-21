@@ -1,13 +1,33 @@
+<!--
+@component
+Scrolls a repeating sequence of items and can pause on interaction.
+
+```svelte
+<script lang="ts">
+  import {Marquee} from 'ui-ingredients';
+</script>
+
+<Marquee.Root pauseOnInteraction side="start" spacing="8px">
+  <Marquee.Viewport>
+    <Marquee.Content>
+      {#each ['Updates', 'Offers', 'News'] as name}
+        <Marquee.Item>{name}</Marquee.Item>
+      {/each}
+    </Marquee.Content>
+  </Marquee.Viewport>
+</Marquee.Root>
+```
+-->
 <script lang="ts" module>
+import {mergeProps} from '@zag-js/svelte';
+import type {Merge, SetOptional} from 'type-fest';
 import {defineKeyset} from '../defineKeySet.js';
 import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
-import {mergeProps} from '@zag-js/svelte';
-import type {Merge, SetOptional} from 'type-fest';
 import {
-	createMarquee,
 	type CreateMarqueeProps,
 	type CreateMarqueeReturn,
+	createMarquee,
 } from './createMarquee.svelte.js';
 import {setMarqueeContext} from './MarqueeContext.svelte.js';
 

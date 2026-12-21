@@ -1,3 +1,27 @@
+<!--
+@component
+Copies a value to the clipboard and shows feedback after copying.
+
+```svelte
+<script lang="ts">
+  import {Clipboard} from 'ui-ingredients';
+</script>
+
+<Clipboard.Root value="https://example.com/invite">
+  <Clipboard.Label>Invite link</Clipboard.Label>
+  <Clipboard.Control>
+    <Clipboard.Input />
+    <Clipboard.Trigger>
+      <Clipboard.Indicator>
+        {#snippet children(state)}
+          {state().copied ? 'Copied' : 'Copy'}
+        {/snippet}
+      </Clipboard.Indicator>
+    </Clipboard.Trigger>
+  </Clipboard.Control>
+</Clipboard.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

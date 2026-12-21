@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('steps by two and stops at both limits', async ({page}) => {
   await page.goto('/NumberInput');
@@ -24,4 +25,9 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await page.getByText('More').click();
   await expect(control).toHaveValue('4');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/NumberInput');
+  await checkAccessibility(page);
 });

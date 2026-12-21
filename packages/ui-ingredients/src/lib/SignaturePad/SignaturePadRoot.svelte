@@ -1,11 +1,36 @@
+<!--
+@component
+Captures freehand strokes. Render completed paths alongside the active stroke.
+
+```svelte
+<script lang="ts">
+  import {SignaturePad} from 'ui-ingredients';
+</script>
+
+<SignaturePad.Root>
+  {#snippet children(api)}
+    <SignaturePad.Label>Signature</SignaturePad.Label>
+    <SignaturePad.Control style="width:320px;height:160px">
+      <SignaturePad.Segment>
+        {#each api().paths as path}
+          <SignaturePad.SegmentPath {path} />
+        {/each}
+        <SignaturePad.CurrentSegmentPath />
+      </SignaturePad.Segment>
+      <SignaturePad.ClearTrigger>Clear</SignaturePad.ClearTrigger>
+    </SignaturePad.Control>
+  {/snippet}
+</SignaturePad.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createSignaturePad,
 	type CreateSignaturePadProps,
 	type CreateSignaturePadReturn,
+	createSignaturePad,
 } from './createSignaturePad.svelte.js';
 
 export interface SignaturePadProps
@@ -16,8 +41,8 @@ export interface SignaturePadProps
 </script>
 
 <script lang="ts">
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
+import {splitProps} from '../splitProps.js';
 import {setSignaturePadContext} from './SignaturePadContext.svelte.js';
 
 let {

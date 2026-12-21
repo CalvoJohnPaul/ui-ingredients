@@ -1,5 +1,6 @@
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
+import {getPresenceContext} from '../Presence/PresenceContext.svelte.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {getFloatingPanelContext} from './FloatingPanelContext.svelte.js';
 
@@ -16,8 +17,13 @@ let {
 }: FloatingPanelTriggerProps = $props();
 
 let floatingPanel = getFloatingPanelContext();
+let presence = getPresenceContext();
 let mergedProps = $derived(
-	mergeProps(floatingPanel().getTriggerProps(), props),
+	mergeProps(
+		floatingPanel().getTriggerProps(),
+		presence().mounted ? {} : {'aria-controls': null},
+		props,
+	),
 );
 </script>
 

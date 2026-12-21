@@ -1,13 +1,30 @@
+<!--
+@component
+Encodes a string as a QR code and offers an optional download.
+
+```svelte
+<script lang="ts">
+  import {QrCode} from 'ui-ingredients';
+</script>
+
+<QrCode.Root value="https://example.com/invite">
+  <QrCode.Frame><QrCode.Pattern /></QrCode.Frame>
+  <QrCode.DownloadTrigger fileName="invite.png" mimeType="image/png">
+    Download
+  </QrCode.DownloadTrigger>
+</QrCode.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createQRCode,
 	type CreateQrCodeProps,
 	type CreateQrCodeReturn,
+	createQRCode,
 } from './createQrCode.svelte.js';
 import {setQrCodeContext} from './QrCodeContext.svelte.js';
 

@@ -20,18 +20,28 @@ export function createSwitch(props: Accessor<CreateSwitchProps>): Accessor<Creat
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        hiddenInput: field?.().ids.control,
-      },
       readOnly: field?.().readOnly,
       invalid: field?.().invalid,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => switch_.connect(service, normalizeProps);
+  return () => {
+    const api = switch_.connect(service, normalizeProps);
+    return {
+      ...api,
+      getHiddenInputProps: () => ({
+        ...api.getHiddenInputProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

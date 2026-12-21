@@ -206,12 +206,15 @@ export function createField(props: Accessor<CreateFieldProps>): Accessor<CreateF
   $effect(() => {
     const rootNode = environment?.().getRootNode() ?? document;
 
-    const doc = getDocument(rootNode);
     const win = getWindow(rootNode);
+    const scope =
+      rootNode instanceof win.Element || rootNode instanceof win.DocumentFragment
+        ? rootNode
+        : getDocument(rootNode);
 
     function handler() {
-      hasErrorText = invalid && doc.getElementById(ids.errorText) !== null;
-      hasHelperText = doc.getElementById(ids.helperText) !== null;
+      hasErrorText = invalid && scope.querySelector(`#${CSS.escape(ids.errorText)}`) !== null;
+      hasHelperText = scope.querySelector(`#${CSS.escape(ids.helperText)}`) !== null;
     }
 
     handler();

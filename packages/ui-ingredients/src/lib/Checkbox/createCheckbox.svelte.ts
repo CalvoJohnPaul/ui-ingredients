@@ -22,18 +22,28 @@ export function createCheckbox(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        hiddenInput: field?.().ids.control,
-      },
       invalid: field?.().invalid,
       readOnly: field?.().readOnly,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => checkbox.connect(service, normalizeProps);
+  return () => {
+    const api = checkbox.connect(service, normalizeProps);
+    return {
+      ...api,
+      getHiddenInputProps: () => ({
+        ...api.getHiddenInputProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

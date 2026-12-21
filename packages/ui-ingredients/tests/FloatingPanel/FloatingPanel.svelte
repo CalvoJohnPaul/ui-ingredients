@@ -9,7 +9,10 @@ import {FloatingPanel} from '@lib/FloatingPanel/index.js';
 			<FloatingPanel.Header>
 				<FloatingPanel.Title>Draft</FloatingPanel.Title>
 				<FloatingPanel.Control>
-					<FloatingPanel.StageTrigger stage="maximized">
+					<FloatingPanel.StageTrigger
+						stage="maximized"
+						aria-label="Expand window"
+					>
 						Expand
 					</FloatingPanel.StageTrigger>
 					<FloatingPanel.StageTrigger stage="default">

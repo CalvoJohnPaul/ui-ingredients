@@ -1,9 +1,9 @@
 import * as dialog from '@zag-js/dialog';
 import {normalizeProps, useMachine} from '@zag-js/svelte';
 import type {HTMLAttributes} from 'svelte/elements';
-import type {Accessor} from '../types.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 import {parts} from './Drawer.anatomy.js';
 
 interface ElementIds extends dialog.ElementIds {
@@ -78,10 +78,11 @@ export function createDrawer(props: Accessor<CreateDrawerProps>): Accessor<Creat
           ...parts.title.attrs,
         };
       },
-      getTriggerProps() {
+      getTriggerProps(triggerProps) {
         return {
-          ...api.getTriggerProps(),
+          ...api.getTriggerProps(triggerProps),
           ...parts.trigger.attrs,
+          tabindex: api.open && props().modal !== false ? -1 : undefined,
         };
       },
       getBodyProps() {

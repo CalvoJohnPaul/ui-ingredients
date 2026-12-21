@@ -1,13 +1,43 @@
+<!--
+@component
+Opens a list of options and submits the selected value through a hidden select.
+
+```svelte
+<script lang="ts">
+  import {Select, createListCollection} from 'ui-ingredients';
+  const collection = createListCollection({items: ['Apple', 'Pear', 'Lime']});
+</script>
+
+<Select.Root {collection} name="fruit">
+  <Select.Label>Fruit</Select.Label>
+  <Select.Control>
+    <Select.Trigger><Select.ValueText placeholder="Choose fruit" /></Select.Trigger>
+  </Select.Control>
+  <Select.HiddenSelect>
+    {#each collection.items as item}
+      <option value={item}>{item}</option>
+    {/each}
+  </Select.HiddenSelect>
+  <Select.Positioner>
+    <Select.Content>
+      {#each collection.items as item}
+        <Select.Item {item}><Select.ItemText>{item}</Select.ItemText></Select.Item>
+      {/each}
+    </Select.Content>
+  </Select.Positioner>
+</Select.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
 import {defineKeyset} from '../defineKeySet.js';
-import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
-import {splitProps} from '../splitProps.js';
 import {
 	createPresence,
 	type PresenceStrategyProps,
 } from '../Presence/createPresence.svelte.js';
+import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
 	type CreateSelectProps,

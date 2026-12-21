@@ -23,5 +23,5 @@ let mergedProps = $derived(
 {#if asChild}
 	{@render asChild(() => mergedProps)}
 {:else}
-	<input {...mergedProps}>
+	<input bind:this={ref} {...mergedProps}>
 {/if}

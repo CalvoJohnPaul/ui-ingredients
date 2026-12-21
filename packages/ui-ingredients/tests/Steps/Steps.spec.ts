@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('moves through the configured steps and completes', async ({page}) => {
   await page.goto('/Steps');
@@ -42,4 +43,12 @@ test('presence unmounts only after the exit animation on each cycle', async ({pa
     await panel.waitFor({state: 'detached'});
     await expect(page.locator('body')).toHaveAttribute('data-exits', String(cycle + 1));
   }
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Steps');
+  await checkAccessibility(page);
+  await page.getByText('Next').click();
+  await expect(page.getByText('Confirm name')).toBeVisible();
+  await checkAccessibility(page, 'second step');
 });

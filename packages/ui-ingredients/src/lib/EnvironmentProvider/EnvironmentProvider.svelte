@@ -1,3 +1,22 @@
+<!--
+@component
+Scopes DOM lookups to the document or shadow root containing the components.
+
+```svelte
+<script lang="ts">
+  import {EnvironmentProvider, Alert} from 'ui-ingredients';
+  let host = $state<HTMLElement>();
+</script>
+
+<section bind:this={host}>
+  {#if host}
+    <EnvironmentProvider rootNode={host.getRootNode()}>
+      <Alert.Root><Alert.Title>Saved</Alert.Title></Alert.Root>
+    </EnvironmentProvider>
+  {/if}
+</section>
+```
+-->
 <script lang="ts" module>
 import type {Snippet} from 'svelte';
 

@@ -1,6 +1,7 @@
 <script lang="ts">
-import {Combobox} from '@lib/Combobox/index.js';
 import {createFilter, createListCollection} from '@lib';
+import {Combobox} from '@lib/Combobox/index.js';
+
 const items = [
 	{label: 'Pear', value: 'pear'},
 	{label: 'Apple', value: 'apple'},
@@ -24,7 +25,9 @@ let selected = $state<string[]>([]);
 	<Combobox.Label>Choose fruit</Combobox.Label>
 	<Combobox.Control>
 		<Combobox.Input />
-		<Combobox.Trigger data-testid="toggle">Fruit</Combobox.Trigger>
+		<Combobox.Trigger aria-label="Fruit options" data-testid="toggle"
+			>Fruit</Combobox.Trigger
+		>
 	</Combobox.Control>
 	<Combobox.Positioner>
 		<Combobox.Content data-testid="panel">

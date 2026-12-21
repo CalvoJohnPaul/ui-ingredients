@@ -11,7 +11,9 @@ import {TagsInput} from '@lib/TagsInput/index.js';
 				<TagsInput.Item {value} {index}>
 					<TagsInput.ItemPreview>
 						<TagsInput.ItemText>{value}</TagsInput.ItemText>
-						<TagsInput.ItemDeleteTrigger>Remove</TagsInput.ItemDeleteTrigger>
+						<TagsInput.ItemDeleteTrigger aria-label={`Remove ${value}`}
+							>Remove</TagsInput.ItemDeleteTrigger
+						>
 					</TagsInput.ItemPreview>
 					<TagsInput.ItemInput />
 				</TagsInput.Item>

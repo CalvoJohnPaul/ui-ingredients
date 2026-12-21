@@ -1,8 +1,26 @@
+<!--
+@component
+Connects a form control to its label, help text, and validation error.
+
+```svelte
+<script lang="ts">
+  import {Field} from 'ui-ingredients';
+  let invalid = $state(false);
+</script>
+
+<Field.Root required {invalid}>
+  <Field.Label>Email <Field.RequiredIndicator /></Field.Label>
+  <Field.Input type="email" name="email" onblur={(e) => invalid = !e.currentTarget.validity.valid} />
+  <Field.HelperText>Use your work address.</Field.HelperText>
+  <Field.ErrorText>Enter a valid email address.</Field.ErrorText>
+</Field.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import type {
 	CreateFieldProps,

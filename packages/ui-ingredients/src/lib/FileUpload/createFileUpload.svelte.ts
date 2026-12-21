@@ -22,18 +22,29 @@ export function createFileUpload(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        hiddenInput: field?.().ids.control,
-      },
       locale: locale?.().locale,
       invalid: field?.().invalid,
+      readOnly: field?.().readOnly,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenInput: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => fileUpload.connect(service, normalizeProps);
+  return () => {
+    const api = fileUpload.connect(service, normalizeProps);
+    return {
+      ...api,
+      getTriggerProps: () => ({
+        ...api.getTriggerProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

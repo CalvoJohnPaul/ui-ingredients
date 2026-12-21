@@ -1,3 +1,18 @@
+<!--
+@component
+Displays a profile image with a fallback while it loads or if it fails.
+
+```svelte
+<script lang="ts">
+  import {Avatar} from 'ui-ingredients';
+</script>
+
+<Avatar.Root>
+  <Avatar.Image src="/ada.jpg" alt="Ada Lovelace" />
+  <Avatar.Fallback>{Avatar.initials('Ada Lovelace')}</Avatar.Fallback>
+</Avatar.Root>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';

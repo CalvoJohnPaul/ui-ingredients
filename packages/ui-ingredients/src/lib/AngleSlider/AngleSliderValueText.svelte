@@ -24,7 +24,7 @@ let mergedProps = $derived(
 {#if asChild}
 	{@render asChild(() => mergedProps)}
 {:else}
-	<span {...mergedProps}>
+	<span bind:this={ref} {...mergedProps}>
 		{#if children}
 			{@render children()}
 		{:else}

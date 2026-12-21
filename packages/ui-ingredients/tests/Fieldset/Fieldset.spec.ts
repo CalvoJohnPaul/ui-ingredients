@@ -1,4 +1,28 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
+
+test('links a delayed asChild fieldset on each mount', async ({page}) => {
+  await page.goto('/Fieldset');
+  const toggle = page.getByText('Toggle extra options');
+  const group = page.getByRole('group', {name: 'Enable options'});
+  for (let cycle = 0; cycle < 2; cycle++) {
+    await toggle.click();
+    await expect(group).toHaveAccessibleDescription('Choose your options.');
+    await expect(group).toHaveAttribute('aria-labelledby', /.+/);
+    await toggle.click();
+    await expect(group).toHaveCount(0);
+  }
+});
+
+test('the first legend exempts controls only from its own disabled fieldset', async ({page}) => {
+  await page.goto('/Fieldset');
+  await page.getByText('Toggle extra options').click();
+  const enable = page.locator('input[name=enable]');
+  await expect(enable).toBeEnabled();
+  await page.getByText('Enable options').click();
+  await expect(enable).toBeChecked();
+  await expect(page.locator('input[name=nested]')).toHaveAttribute('disabled', '');
+});
 
 test('controls inherit disabled through context even with a custom group element', async ({
   page,
@@ -91,4 +115,12 @@ test('presence removes the error after exit and clears its description immediate
     });
     await expect(error).toHaveCount(0);
   }
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Fieldset');
+  await checkAccessibility(page);
+  await page.getByText('Validate').click();
+  await expect(page.getByText('Both fields are empty.')).toBeVisible();
+  await checkAccessibility(page, 'invalid');
 });

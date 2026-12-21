@@ -1,14 +1,37 @@
+<!--
+@component
+Navigates a set of slides. Keep `slideCount` in sync with the items.
+
+```svelte
+<script lang="ts">
+  import {Carousel} from 'ui-ingredients';
+  const slides = ['Overview', 'Features', 'Pricing'];
+</script>
+
+<Carousel.Root slideCount={slides.length}>
+  <Carousel.ItemGroup>
+    {#each slides as slide, index}
+      <Carousel.Item {index}>{slide}</Carousel.Item>
+    {/each}
+  </Carousel.ItemGroup>
+  <Carousel.Control>
+    <Carousel.PrevTrigger>Previous</Carousel.PrevTrigger>
+    <Carousel.NextTrigger>Next</Carousel.NextTrigger>
+  </Carousel.Control>
+</Carousel.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {setCarouselContext} from './CarouselContext.svelte.js';
 import {
-	createCarousel,
 	type CreateCarouselProps,
 	type CreateCarouselReturn,
+	createCarousel,
 } from './createCarousel.svelte.js';
 
 export interface CarouselProps

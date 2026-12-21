@@ -1,3 +1,22 @@
+<!--
+@component
+Keeps keyboard focus within a region while it is mounted. Provide a way to leave.
+
+```svelte
+<script lang="ts">
+  import {FocusTrap} from 'ui-ingredients';
+  let editing = $state(false);
+</script>
+
+<button onclick={() => editing = true}>Edit name</button>
+{#if editing}
+  <FocusTrap>
+    <label>Name <input /></label>
+    <button onclick={() => editing = false}>Done</button>
+  </FocusTrap>
+{/if}
+```
+-->
 <script lang="ts" module>
 import * as focusTrap from '@zag-js/focus-trap';
 import {mergeProps} from '@zag-js/svelte';

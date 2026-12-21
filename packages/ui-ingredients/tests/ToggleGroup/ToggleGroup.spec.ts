@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('retains other selections when toggling a format', async ({page}) => {
   await page.goto('/ToggleGroup');
@@ -21,4 +22,9 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await control.click();
   await expect(control).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/ToggleGroup');
+  await checkAccessibility(page);
 });

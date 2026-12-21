@@ -1,8 +1,8 @@
 import * as dialog from '@zag-js/dialog';
 import {mergeProps, normalizeProps, useMachine} from '@zag-js/svelte';
-import type {Accessor} from '../types.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 import {parts} from './AlertDialog.anatomy.js';
 
 export interface CreateAlertDialogProps
@@ -49,8 +49,10 @@ export function createAlertDialog(
       getTitleProps() {
         return mergeProps(api.getTitleProps(), parts.title.attrs);
       },
-      getTriggerProps() {
-        return mergeProps(api.getTriggerProps(), parts.trigger.attrs);
+      getTriggerProps(triggerProps) {
+        return mergeProps(api.getTriggerProps(triggerProps), parts.trigger.attrs, {
+          tabindex: api.open && props().modal !== false ? -1 : undefined,
+        });
       },
     };
   };

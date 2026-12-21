@@ -23,18 +23,27 @@ export function createPasswordInputContext(
     const local = props();
     return {
       dir: locale?.().dir,
-      ids: {
-        label: field?.().ids.label,
-        input: field?.().ids.control,
-      },
       invalid: field?.().invalid,
       required: field?.().required,
       readOnly: field?.().readOnly,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        input: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => passwordInput.connect(service, normalizeProps);
+  return () => {
+    const api = passwordInput.connect(service, normalizeProps);
+    return {
+      ...api,
+      getInputProps: () => ({
+        ...api.getInputProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

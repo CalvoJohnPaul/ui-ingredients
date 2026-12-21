@@ -28,6 +28,11 @@ export function createClipboard(
   const service = useMachine(clipboard.machine, () => ({
     getRootNode: environment?.().getRootNode,
     ...machineProps,
+    ids: {
+      label: field?.().ids.label,
+      input: field?.().ids.control,
+      ...machineProps.ids,
+    },
   }));
 
   return () => {
@@ -44,6 +49,7 @@ export function createClipboard(
       getControlProps: () => ({...api.getControlProps(), ...state}),
       getInputProps: () => ({
         ...api.getInputProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
         ...state,
         disabled,
         ...(disabled && {oncopy: undefined, onfocus: undefined}),

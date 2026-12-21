@@ -1,8 +1,26 @@
+<!--
+@component
+Lets users opt in to a form value. Include `HiddenInput` for keyboard interaction and form submission.
+
+```svelte
+<script lang="ts">
+  import {Checkbox} from 'ui-ingredients';
+</script>
+
+<Checkbox.Root name="updates">
+  <Checkbox.Control>
+    <Checkbox.Indicator>✓</Checkbox.Indicator>
+  </Checkbox.Control>
+  <Checkbox.Label>Email me updates</Checkbox.Label>
+  <Checkbox.HiddenInput />
+</Checkbox.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {setCheckboxContext} from './CheckboxContext.svelte.js';
 import type {

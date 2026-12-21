@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('separates focus from selection in manual mode and skips disabled tabs', async ({page}) => {
   await page.goto('/Tabs');
@@ -12,4 +13,9 @@ test('separates focus from selection in manual mode and skips disabled tabs', as
   await expect(security).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toHaveText('Security settings');
   await expect(page.getByText('Profile settings')).toBeHidden();
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/Tabs');
+  await checkAccessibility(page);
 });

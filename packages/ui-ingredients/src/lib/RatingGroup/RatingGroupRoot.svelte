@@ -1,13 +1,35 @@
+<!--
+@component
+Collects a rating from a set of selectable items.
+
+```svelte
+<script lang="ts">
+  import {RatingGroup} from 'ui-ingredients';
+</script>
+
+<RatingGroup.Root count={5} name="rating">
+  {#snippet children(api)}
+    <RatingGroup.Label>Rate your visit</RatingGroup.Label>
+    <RatingGroup.Control>
+      {#each api().items as index}
+        <RatingGroup.Item {index}>★</RatingGroup.Item>
+      {/each}
+    </RatingGroup.Control>
+    <RatingGroup.HiddenInput />
+  {/snippet}
+</RatingGroup.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createRatingGroup,
 	type CreateRatingGroupProps,
 	type CreateRatingGroupReturn,
+	createRatingGroup,
 } from './createRatingGroup.svelte.js';
 import {setRatingGroupContext} from './RatingGroupContext.svelte.js';
 

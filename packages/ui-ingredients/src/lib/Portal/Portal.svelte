@@ -1,9 +1,23 @@
+<!--
+@component
+Renders its children outside their original DOM container, in the document body by default.
+
+```svelte
+<script lang="ts">
+  import {Portal} from 'ui-ingredients';
+</script>
+
+<Portal>
+  <div role="status">Changes saved</div>
+</Portal>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
 import {portal} from '@zag-js/svelte';
 import {fromAction} from 'svelte/attachments';
 import type {SvelteHTMLElements} from 'svelte/elements';
 import type {Merge} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/index.js';
 import {splitProps} from '../splitProps.js';
 import {getPortalProviderPropsContext} from './PortalContext.svelte.js';

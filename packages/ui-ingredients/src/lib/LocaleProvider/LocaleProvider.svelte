@@ -1,3 +1,20 @@
+<!--
+@component
+Sets the locale and inferred text direction for nested components.
+
+```svelte
+<script lang="ts">
+  import {LocaleProvider, NumberInput} from 'ui-ingredients';
+</script>
+
+<LocaleProvider locale="fr-FR">
+  <NumberInput.Root defaultValue="12,5">
+    <NumberInput.Label>Prix</NumberInput.Label>
+    <NumberInput.Input />
+  </NumberInput.Root>
+</LocaleProvider>
+```
+-->
 <script lang="ts" module>
 import type {Snippet} from 'svelte';
 

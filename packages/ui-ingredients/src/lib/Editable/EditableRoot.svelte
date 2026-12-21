@@ -1,13 +1,36 @@
+<!--
+@component
+Switches between a text preview and an inline editor.
+
+```svelte
+<script lang="ts">
+  import {Editable} from 'ui-ingredients';
+</script>
+
+<Editable.Root defaultValue="Draft">
+  <Editable.Label>Title</Editable.Label>
+  <Editable.Area>
+    <Editable.Input />
+    <Editable.Preview />
+  </Editable.Area>
+  <Editable.Control>
+    <Editable.EditTrigger>Edit</Editable.EditTrigger>
+    <Editable.SubmitTrigger aria-label="Save">Save</Editable.SubmitTrigger>
+    <Editable.CancelTrigger>Cancel</Editable.CancelTrigger>
+  </Editable.Control>
+</Editable.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {
-	createEditable,
 	type CreateEditableProps,
 	type CreateEditableReturn,
+	createEditable,
 } from './createEditable.svelte.js';
 import {setEditableContext} from './EditableContext.svelte.js';
 

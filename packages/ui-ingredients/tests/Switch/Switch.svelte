@@ -8,7 +8,10 @@ import {Switch} from '@lib/Switch/index.js';
 		<Switch.Label>Updates</Switch.Label>
 		<Switch.HiddenInput />
 	</Switch.Root>
-	<Switch.Root disabled>
+	<Switch.Root
+		disabled
+		ids={{label: 'locked-label', hiddenInput: 'locked-input'}}
+	>
 		<Switch.Label>Locked</Switch.Label>
 		<Switch.HiddenInput />
 	</Switch.Root>

@@ -23,10 +23,27 @@ export function createRadioGroup(
     return {
       dir: locale?.().dir,
       getRootNode: environment?.().getRootNode,
+      invalid: field?.().invalid,
+      required: field?.().required,
+      readOnly: field?.().readOnly,
       ...local,
+      ids: {
+        root: field?.().ids.control,
+        label: field?.().ids.label,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => radioGroup.connect(service, normalizeProps);
+  return () => {
+    const api = radioGroup.connect(service, normalizeProps);
+    return {
+      ...api,
+      getRootProps: () => ({
+        ...api.getRootProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
+    };
+  };
 }

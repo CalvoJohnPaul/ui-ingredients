@@ -1,11 +1,41 @@
+<!--
+@component
+Filters suggestions as the user types and lets them choose a value.
+
+```svelte
+<script lang="ts">
+  import {Combobox, createListCollection} from 'ui-ingredients';
+  let query = $state('');
+  const fruits = ['Apple', 'Pear', 'Lime'];
+  const collection = createListCollection(() => ({
+    items: fruits.filter(fruit => fruit.toLowerCase().includes(query.toLowerCase())),
+  }));
+</script>
+
+<Combobox.Root {collection} onInputValueChange={({inputValue}) => query = inputValue}>
+  <Combobox.Label>Fruit</Combobox.Label>
+  <Combobox.Control>
+    <Combobox.Input />
+    <Combobox.Trigger>⌄</Combobox.Trigger>
+  </Combobox.Control>
+  <Combobox.Positioner>
+    <Combobox.Content>
+      {#each collection.items as item}
+        <Combobox.Item {item}><Combobox.ItemText>{item}</Combobox.ItemText></Combobox.Item>
+      {/each}
+    </Combobox.Content>
+  </Combobox.Positioner>
+</Combobox.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge, SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';
 import {createPresence} from '../Presence/createPresence.svelte.js';
 import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
 import type {HtmlIngredientProps} from '../types.js';
 import {setComboboxContext} from './ComboboxContext.svelte.js';
 import type {

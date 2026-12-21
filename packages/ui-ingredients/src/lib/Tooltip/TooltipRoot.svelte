@@ -1,16 +1,33 @@
+<!--
+@component
+Shows a short description when the trigger receives focus or is hovered.
+
+```svelte
+<script lang="ts">
+  import {Tooltip} from 'ui-ingredients';
+</script>
+
+<Tooltip.Root>
+  <Tooltip.Trigger>Save</Tooltip.Trigger>
+  <Tooltip.Positioner>
+    <Tooltip.Content>Save your changes (Ctrl+S)</Tooltip.Content>
+  </Tooltip.Positioner>
+</Tooltip.Root>
+```
+-->
 <script lang="ts" module>
-import {defineKeyset} from '../defineKeySet.js';
-import {splitProps} from '../splitProps.js';
-import type {Accessor} from '../types.js';
 import type {Snippet} from 'svelte';
 import type {SetOptional} from 'type-fest';
+import {defineKeyset} from '../defineKeySet.js';
 import type {PresenceStrategyProps} from '../Presence/createPresence.svelte.js';
 import {createPresence} from '../Presence/createPresence.svelte.js';
 import {setPresenceContext} from '../Presence/PresenceContext.svelte.js';
+import {splitProps} from '../splitProps.js';
+import type {Accessor} from '../types.js';
 import {
-	createTooltip,
 	type CreateTooltipProps,
 	type CreateTooltipReturn,
+	createTooltip,
 } from './createTooltip.svelte.js';
 import {setTooltipContext} from './TooltipContext.svelte.js';
 

@@ -20,6 +20,9 @@ export function createDatePicker(
 
   const service = useMachine(datePicker.machine, () => {
     const local = props();
+    const ids = field?.().ids;
+    const label = ids?.label;
+    const control = ids?.control;
     return {
       dir: locale?.().dir,
       locale: locale?.().locale,
@@ -28,9 +31,25 @@ export function createDatePicker(
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: label ? (index) => (index === 0 ? label : `${label}:${index}`) : undefined,
+        input: control ? (index) => (index === 0 ? control : `${control}:${index}`) : undefined,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
 
-  return () => datePicker.connect(service, normalizeProps);
+  return () => {
+    const api = datePicker.connect(service, normalizeProps);
+    return {
+      ...api,
+      getInputProps(inputProps) {
+        return {
+          'aria-describedby': field?.()['aria-describedby'],
+          ...api.getInputProps(inputProps),
+        };
+      },
+    };
+  };
 }

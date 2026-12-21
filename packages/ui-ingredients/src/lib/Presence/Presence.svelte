@@ -1,3 +1,19 @@
+<!--
+@component
+Keeps content mounted until its exit animation finishes.
+
+```svelte
+<script lang="ts">
+  import {Presence} from 'ui-ingredients';
+  let visible = $state(false);
+</script>
+
+<button onclick={() => visible = !visible}>Toggle details</button>
+<Presence present={visible} lazyMount keepMounted={false}>
+  Your order has shipped.
+</Presence>
+```
+-->
 <script lang="ts" module>
 import {mergeProps} from '@zag-js/svelte';
 import type {Merge} from 'type-fest';

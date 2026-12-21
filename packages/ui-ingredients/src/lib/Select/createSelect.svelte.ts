@@ -19,16 +19,17 @@ export function createSelect(props: Accessor<CreateSelectProps>): Accessor<Creat
   const service = useMachine(select.machine, () => {
     const local = props();
     return {
-      ids: {
-        label: field?.().ids.label,
-        hiddenSelect: field?.().ids.control,
-      },
       dir: locale?.().dir,
       invalid: field?.().invalid,
       readOnly: field?.().readOnly,
       required: field?.().required,
       getRootNode: environment?.().getRootNode,
       ...local,
+      ids: {
+        label: field?.().ids.label,
+        hiddenSelect: field?.().ids.control,
+        ...local.ids,
+      },
       disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
     };
   });
@@ -38,6 +39,10 @@ export function createSelect(props: Accessor<CreateSelectProps>): Accessor<Creat
 
     return {
       ...api,
+      getTriggerProps: () => ({
+        ...api.getTriggerProps(),
+        'aria-describedby': field?.()['aria-describedby'] || undefined,
+      }),
       getHiddenSelectProps() {
         return {
           'aria-describedby': field?.()['aria-describedby'],

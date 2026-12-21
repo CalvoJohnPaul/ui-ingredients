@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('wraps Tab in both directions and restores focus on unmount', async ({page}) => {
   await page.goto('/FocusTrap');
@@ -16,4 +17,12 @@ test('wraps Tab in both directions and restores focus on unmount', async ({page}
   await expect(last).toBeFocused();
   await last.click();
   await expect(start).toBeFocused();
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/FocusTrap');
+  await checkAccessibility(page);
+  await page.getByText('Start').click();
+  await expect(page.getByText('First')).toBeVisible();
+  await checkAccessibility(page, 'active');
 });

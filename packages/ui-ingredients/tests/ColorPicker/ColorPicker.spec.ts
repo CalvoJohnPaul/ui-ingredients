@@ -1,4 +1,5 @@
 import {expect, test} from '@playwright/test';
+import {checkAccessibility} from '../accessibility.js';
 
 test('accepts hex input and restores the last valid color', async ({page}) => {
   await page.goto('/ColorPicker');
@@ -54,4 +55,23 @@ test('inherits disabled from Fieldset and responds when re-enabled', async ({pag
   await expect(control).toBeEnabled();
   await control.click();
   await expect(page.getByTestId('panel')).toBeVisible();
+});
+
+test('connects Field helper and error text to the interactive control', async ({page}) => {
+  await page.goto('/ColorPicker?field');
+  const control = page.getByTestId('toggle');
+  await expect(control).toHaveAccessibleDescription('Choose a value.');
+  await page.getByText('Toggle validation').click();
+  await expect(control).toHaveAccessibleDescription('Check your value. Choose a value.');
+  await expect(control).toHaveAttribute('data-invalid', '');
+  await page.getByText('Toggle read-only').click();
+  await expect(control).toHaveAttribute('data-readonly', '');
+});
+
+test('accessibility', async ({page}) => {
+  await page.goto('/ColorPicker');
+  await checkAccessibility(page);
+  await page.getByTestId('toggle').click();
+  await expect(page.getByTestId('panel')).toBeVisible();
+  await checkAccessibility(page, 'open');
 });
