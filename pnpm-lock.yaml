@@ -209,6 +209,9 @@ importers:
       '@zag-js/angle-slider':
         specifier: 1.49.4
         version: 1.49.4
+      '@zag-js/async-list':
+        specifier: 1.49.4
+        version: 1.49.4
       '@zag-js/auto-resize':
         specifier: 1.49.4
         version: 1.49.4
@@ -288,6 +291,9 @@ importers:
         specifier: 1.49.4
         version: 1.49.4
       '@zag-js/menu':
+        specifier: 1.49.4
+        version: 1.49.4
+      '@zag-js/navigation-menu':
         specifier: 1.49.4
         version: 1.49.4
       '@zag-js/number-input':
@@ -1839,6 +1845,9 @@ packages:
   '@zag-js/aria-hidden@1.49.4':
     resolution: {integrity: sha512-Ecar/N9eU4w+AwtSBUSYuvaS8RJp5MXRoYJa0VIFGEh8cJJM2kHvxknhjK5Xx3C5FXoDQqhsiKFyphFAGnIGpA==}
 
+  '@zag-js/async-list@1.49.4':
+    resolution: {integrity: sha512-uurVYE1tJyIrJ1Sa84P5i0TbwJ69jKZIty5RBff4RW1SFTe5V7goAb1YX3DCuU3qLme8/pzPMmtdzA+bvaDlhQ==}
+
   '@zag-js/auto-resize@1.49.4':
     resolution: {integrity: sha512-afiXsWV07LKxg2LlGybEL/N/RbAc9CYJNf7/gCvHFAj2/qYPQv1YS7L3G/qxGQFQuKzeTZcs50JgvgGRV1N97Q==}
 
@@ -1949,6 +1958,9 @@ packages:
 
   '@zag-js/menu@1.49.4':
     resolution: {integrity: sha512-rgW/s4QwOMvgezFGuftRNebDfnIhFclfLzrLImFudnA5E/wDtIxLdFVCjp3rCdnS+twIGhLHDrW+mRwbh6sS6A==}
+
+  '@zag-js/navigation-menu@1.49.4':
+    resolution: {integrity: sha512-wcpB9aIGqqTiJoLolf25Vw7dXNryDhrcE7Oeog3R+So9PDD8m+3I6TT9Muqr1ziq9TAaplYCaJvBj9JyMmqpLQ==}
 
   '@zag-js/number-input@1.49.4':
     resolution: {integrity: sha512-c7KMK7M6XTTLPgKH1J/hKKjZ/a+oR1qNeiehEET+GKRk1F2Nc+RKmq+yXb/Dg31jj3aclOI3WuNnFmr4YamAAg==}
@@ -4262,6 +4274,11 @@ snapshots:
     dependencies:
       '@zag-js/dom-query': 1.49.4
 
+  '@zag-js/async-list@1.49.4':
+    dependencies:
+      '@zag-js/core': 1.49.4
+      '@zag-js/utils': 1.49.4
+
   '@zag-js/auto-resize@1.49.4':
     dependencies:
       '@zag-js/dom-query': 1.49.4
@@ -4512,6 +4529,15 @@ snapshots:
       '@zag-js/focus-visible': 1.49.4
       '@zag-js/popper': 1.49.4
       '@zag-js/rect-utils': 1.49.4
+      '@zag-js/types': 1.49.4
+      '@zag-js/utils': 1.49.4
+
+  '@zag-js/navigation-menu@1.49.4':
+    dependencies:
+      '@zag-js/anatomy': 1.49.4
+      '@zag-js/core': 1.49.4
+      '@zag-js/dismissable': 1.49.4
+      '@zag-js/dom-query': 1.49.4
       '@zag-js/types': 1.49.4
       '@zag-js/utils': 1.49.4
 
