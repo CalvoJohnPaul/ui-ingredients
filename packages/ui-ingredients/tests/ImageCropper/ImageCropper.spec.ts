@@ -6,7 +6,7 @@ test('dragging a corner resizes the selection and preserves the aspect ratio', a
   const selection = page.getByRole('slider');
   await expect(selection).toHaveAttribute('data-measured', '');
   const width = await selection.evaluate((node) => node.clientWidth);
-  const handle = page.locator('[data-position="bottom-right"]');
+  const handle = page.locator('[data-part="handle"][data-position="se"]');
   await handle.hover();
   const {x, y} = await handle.evaluate((node) => node.getBoundingClientRect().toJSON());
   await page.mouse.down();
