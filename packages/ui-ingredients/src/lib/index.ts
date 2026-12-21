@@ -13,6 +13,7 @@ export * from './Collapsible/index.js';
 export * from './ColorPicker/index.js';
 export * from './Combobox/index.js';
 export * from './createFilter.svelte.js';
+export * from './createHotkey.svelte.js';
 export * from './createListCollection.svelte.js';
 export * from './createTreeCollection.svelte.js';
 export * from './DateInput/index.js';
