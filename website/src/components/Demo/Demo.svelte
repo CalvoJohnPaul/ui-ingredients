@@ -25,6 +25,7 @@ import HoverCard from './HoverCard.svelte';
 import ImageCropper from './ImageCropper.svelte';
 import Marquee from './Marquee.svelte';
 import Menu from './Menu.svelte';
+import NavigationMenu from './NavigationMenu.svelte';
 import NumberInput from './NumberInput.svelte';
 import Pagination from './Pagination.svelte';
 import PasswordInput from './PasswordInput.svelte';
@@ -40,6 +41,7 @@ import SegmentGroup from './SegmentGroup.svelte';
 import Select from './Select.svelte';
 import SignaturePad from './SignaturePad.svelte';
 import Slider from './Slider.svelte';
+import Splitter from './Splitter.svelte';
 import Steps from './Steps.svelte';
 import Switch from './Switch.svelte';
 import TableOfContents from './TableOfContents.svelte';
@@ -94,12 +96,14 @@ const MAP: Record<string, Component | null> = {
 	field: Field,
 	fieldset: Fieldset,
 	menu: Menu,
+	'navigation-menu': NavigationMenu,
 	marquee: Marquee,
 	pagination: Pagination,
 	popover: Popover,
 	presence: null,
 	select: Select,
 	slider: Slider,
+	splitter: Splitter,
 	steps: Steps,
 	switch: Switch,
 	tabs: Tabs,

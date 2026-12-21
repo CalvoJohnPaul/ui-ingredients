@@ -2474,6 +2474,86 @@ h6 {
 	color: var(--color-muted);
 }
 
+/* NAVIGATION MENU */
+[data-scope="navigation-menu"][data-part="root"] {
+	position: relative;
+	width: fit-content;
+}
+[data-scope="navigation-menu"][data-part="viewport-positioner"] {
+	position: absolute;
+	top: 100%;
+	padding-top: 8px;
+	width: 100%;
+	z-index: 1;
+}
+[data-scope="navigation-menu"][data-part="viewport"] {
+	position: relative;
+}
+[data-scope="navigation-menu"][data-part="arrow"] {
+	position: absolute;
+	left: calc(var(--trigger-x) + var(--trigger-width) / 2);
+	top: 0;
+	width: 12px;
+	height: 12px;
+	transform: translate(-50%, -50%) rotate(45deg);
+	border-top: 1px solid var(--border-default);
+	border-left: 1px solid var(--border-default);
+	background: var(--bg-default);
+	pointer-events: none;
+}
+[data-scope="navigation-menu"][data-part="list"] {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+[data-scope="navigation-menu"][data-part="list"][data-orientation="vertical"] {
+	flex-direction: column;
+}
+[data-scope="navigation-menu"][data-part="item"] {
+	position: relative;
+}
+[data-scope="navigation-menu"]:is([data-part="trigger"], [data-part="link"]) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+}
+[data-scope="navigation-menu"]:is([data-part="trigger"], [data-part="link"]):is(
+	:hover,
+	[data-state="open"],
+	[data-current]
+) {
+	background: var(--bg-muted);
+	color: var(--color-accent);
+}
+[data-scope="navigation-menu"][data-part="item"] > [data-part="content"] {
+	position: absolute;
+	z-index: 1;
+	top: 100%;
+}
+[data-scope="navigation-menu"][data-part="content"] {
+	min-width: max-content;
+	padding: 4px;
+	border: 1px solid var(--border-default);
+	background: var(--bg-default);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-scope="navigation-menu"][data-part="trigger"] svg {
+		transition: transform 200ms;
+	}
+	[data-scope="navigation-menu"][data-part="trigger"][data-state="open"] svg {
+		transform: rotate(180deg);
+	}
+	[data-scope="navigation-menu"][data-part="viewport"][data-state="open"] {
+		animation: slide-fade-in 200ms;
+	}
+	[data-scope="navigation-menu"][data-part="viewport"][data-state="closed"] {
+		pointer-events: none;
+		animation: slide-fade-out 150ms;
+	}
+}
+
 /* IMAGE CROPPER */
 [data-scope="image-cropper"][data-part="root"] {
 	display: flex;

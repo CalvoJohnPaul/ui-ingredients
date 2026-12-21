@@ -30,6 +30,7 @@ import imageCropper from './ImageCropper';
 import localeProvider from './LocaleProvider';
 import marquee from './Marquee';
 import menu from './Menu';
+import navigationMenu from './NavigationMenu';
 import numberInput from './NumberInput';
 import pagination from './Pagination';
 import passwordInput from './PasswordInput';
@@ -105,6 +106,7 @@ const MAP: Record<string, ApiEntries> = {
 	fieldset,
 	highlight,
 	menu,
+	'navigation-menu': navigationMenu,
 	pagination,
 	popover,
 	portal,

@@ -237,6 +237,7 @@ let links: {
 	{label: 'Cascade Select', path: '/cascade-select'},
 	{label: 'Image Cropper', path: '/image-cropper'},
 	{label: 'Table of Contents', path: '/table-of-contents'},
+	{label: 'Navigation Menu', path: '/navigation-menu'},
 ]
 	.filter((o, i, arr) => arr.findIndex((t) => t.label === o.label) === i)
 	.toSorted((i, j) => i.label.localeCompare(j.label));

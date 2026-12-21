@@ -17,6 +17,7 @@ export {default as FloatingPanelAnatomyIcon} from './FloatingPanelAnatomyIcon.sv
 export {default as HoverCardAnatomyIcon} from './HoverCardAnatomyIcon.svelte';
 export {default as LinearProgressAnatomyIcon} from './LinearProgressAnatomyIcon.svelte';
 export {default as MenuAnatomyIcon} from './MenuAnatomyIcon.svelte';
+export {default as NavigationMenuAnatomyIcon} from './NavigationMenuAnatomyIcon.svelte';
 export {default as NumberInputAnatomyIcon} from './NumberInputAnatomyIcon.svelte';
 export {default as PaginationAnatomyIcon} from './PaginationAnatomyIcon.svelte';
 export {default as PasswordInputAnatomyIcon} from './PasswordInputAnatomyIcon.svelte';
