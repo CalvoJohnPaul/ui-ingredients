@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {ratingGroupAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -41,7 +41,7 @@ export default apiEntryFromAnatomy(ratingGroupAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tlabel?: string;\n\thiddenInput?: string;\n\tcontrol?: string;\n\titem(id: string)?: string;\n}',

@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {dialogAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -9,7 +9,7 @@ const rootContext = getApiDoc('dialog').context;
 export default apiEntryFromAnatomy(dialogAnatomy)({
   Root: {
     context: {
-      ...omit(rootContext, 'dir', 'role', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'role', 'getRootNode']),
 
       ids: {
         type: '{\n\ttrigger?: string;\n\tpositioner?: string;\n\tbackdrop?: string;\n\tcontent?: string;\n\tcloseTrigger?: string;\n\ttitle?: string;\n\tdescription?: string;\n}',

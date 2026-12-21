@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {sliderAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -67,7 +67,7 @@ export default apiEntryFromAnatomy(sliderAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tthumb(index: number)?: string;\n\thiddenInput(index: number)?: string;\n\tcontrol?: string;\n\ttrack?: string;\n\trange?: string;\n\tlabel?: string;\n\tvalueText?: string;\n\tmarker(index: number)?: string;\n}',

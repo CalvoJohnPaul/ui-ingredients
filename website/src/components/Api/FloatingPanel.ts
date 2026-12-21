@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {floatingPanelAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -9,7 +9,7 @@ const rootContext = getApiDoc('floating-panel').context;
 export default apiEntryFromAnatomy(floatingPanelAnatomy)({
   Root: {
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       lazyMount: {
         type: 'boolean',

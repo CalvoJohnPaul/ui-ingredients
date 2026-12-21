@@ -1090,6 +1090,35 @@ h6 {
 	aspect-ratio: 1 / 1;
 }
 
+/* DATE INPUT */
+[data-scope="date-input"][data-part="label"] {
+	display: block;
+	margin-bottom: 4px;
+}
+[data-scope="date-input"][data-part="segment-group"] {
+	display: flex;
+	align-items: center;
+	width: 250px;
+	height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--border-default);
+	font-variant-numeric: tabular-nums;
+}
+[data-scope="date-input"][data-part="segment-group"][data-focus] {
+	border-color: var(--border-accent);
+}
+[data-scope="date-input"][data-part="segment"][role="spinbutton"] {
+	min-width: 24px;
+	line-height: 24px;
+	text-align: center;
+}
+
+[data-scope="date-input"][data-part="segment"]:focus {
+	background: var(--color-accent);
+	color: white;
+	outline: 2px solid var(--color-accent);
+}
+
 /* DATE PICKER */
 
 [data-scope="date-picker"][data-part="control"] {
@@ -1555,18 +1584,18 @@ h6 {
 
 /* SELECT */
 
-[data-scope="select"][data-part="label"] {
+:is([data-scope="select"], [data-scope="cascade-select"])[data-part="label"] {
 	display: block;
 	margin-bottom: 4px;
 }
 
-[data-scope="select"][data-part="control"] {
+:is([data-scope="select"], [data-scope="cascade-select"])[data-part="control"] {
 	max-width: 325px;
 	display: flex;
 	gap: 6px;
 }
 
-[data-scope="select"][data-part="trigger"] {
+:is([data-scope="select"], [data-scope="cascade-select"])[data-part="trigger"] {
 	display: flex;
 	flex-grow: 1;
 	align-items: center;
@@ -1577,7 +1606,10 @@ h6 {
 	text-align: left;
 }
 
-[data-scope="select"][data-part="clear-trigger"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="clear-trigger"] {
 	height: 40px;
 	width: 40px;
 	display: flex;
@@ -1586,34 +1618,49 @@ h6 {
 	border: 1px solid var(--border-default);
 }
 
-[data-scope="select"][data-part="value-text"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="value-text"] {
 	flex-grow: 1;
 }
 
-[data-scope="select"][data-part="indicator"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="indicator"] {
 	display: flex;
 	transition: transform 150ms;
 }
 
-[data-scope="select"][data-part="indicator"][data-state="open"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="indicator"][data-state="open"] {
 	transform: rotate(180deg);
 }
 
-[data-scope="select"][data-part="content"] {
+:is([data-scope="select"], [data-scope="cascade-select"])[data-part="content"] {
 	padding: 4px;
 	border: 1px solid var(--border-default);
 	background: var(--bg-default);
 }
 
-[data-scope="select"][data-part="content"][data-state="open"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="content"][data-state="open"] {
 	animation: slide-fade-in 250ms;
 }
 
-[data-scope="select"][data-part="content"][data-state="closed"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="content"][data-state="closed"] {
 	animation: slide-fade-out 150ms;
 }
 
-[data-scope="select"][data-part="item"] {
+:is([data-scope="select"], [data-scope="cascade-select"])[data-part="item"] {
 	min-width: 125px;
 	padding: 4px 6px;
 	display: flex;
@@ -1623,16 +1670,25 @@ h6 {
 	text-align: left;
 }
 
-[data-scope="select"][data-part="item"][data-disabled] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="item"][data-disabled] {
 	opacity: 0.65;
 	cursor: not-allowed;
 }
 
-[data-scope="select"][data-part="item-indicator"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="item-indicator"] {
 	display: flex;
 }
 
-[data-scope="select"][data-part="item-text"] {
+:is(
+	[data-scope="select"],
+	[data-scope="cascade-select"]
+)[data-part="item-text"] {
 	flex-grow: 1;
 }
 
@@ -2363,4 +2419,107 @@ h6 {
 		opacity: 0;
 		transform: translateY(16px);
 	}
+}
+
+/* CASCADE SELECT */
+[data-scope="cascade-select"][data-part="content"]:not([hidden]) {
+	display: flex;
+}
+[data-scope="cascade-select"][data-part="list"] + [data-part="list"] {
+	border-inline-start: 1px solid var(--border-default);
+}
+[data-scope="cascade-select"][data-part="item"][data-highlighted] {
+	background: var(--bg-muted);
+	color: var(--color-accent);
+}
+
+/* TABLE OF CONTENTS */
+.contents-demo {
+	display: flex;
+	gap: 32px;
+	flex-wrap: wrap;
+	max-width: 600px;
+}
+[data-scope="toc"][data-part="title"] {
+	font-size: 1rem;
+	margin-bottom: 12px;
+}
+[data-scope="toc"][data-part="list"] {
+	border-inline-start: 1px solid var(--border-default);
+}
+[data-scope="toc"][data-part="link"] {
+	display: block;
+	min-height: 24px;
+	padding-block: 4px;
+	color: var(--color-muted);
+	border-inline-start: 2px solid transparent;
+	margin-inline-start: -1px;
+}
+[data-scope="toc"][data-part="link"][data-active] {
+	color: var(--color-accent);
+	border-color: currentColor;
+	font-weight: 600;
+}
+.contents-demo [data-scope="scroll-area"][data-part="root"] {
+	height: 200px;
+	border: 1px solid var(--border-default);
+}
+.contents-demo section {
+	min-height: 200px;
+	padding: 16px;
+}
+.contents-demo p {
+	margin-top: 8px;
+	line-height: 1.5;
+	color: var(--color-muted);
+}
+
+/* IMAGE CROPPER */
+[data-scope="image-cropper"][data-part="root"] {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	max-width: 500px;
+}
+[data-scope="image-cropper"][data-part="viewport"] {
+	width: 100%;
+}
+[data-scope="image-cropper"][data-part="image"] {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+[data-scope="image-cropper"][data-part="selection"] {
+	border: 1px solid white;
+	box-shadow: 0 0 0 100vmax #0007;
+	cursor: move;
+}
+[data-scope="image-cropper"][data-part="selection"]:focus-visible {
+	outline: 2px solid var(--border-accent);
+}
+[data-scope="image-cropper"][data-part="handle"] {
+	display: grid;
+	place-items: center;
+	touch-action: none;
+	width: 28px;
+	height: 28px;
+}
+[data-scope="image-cropper"][data-part="handle"] span {
+	width: 10px;
+	height: 10px;
+	background: white;
+	box-shadow: 0 1px 3px #0004;
+}
+[data-scope="image-cropper"][data-part="root"] button {
+	height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--border-default);
+}
+[data-scope="image-cropper"][data-part="root"] button:hover {
+	background: var(--bg-muted);
+}
+[data-scope="image-cropper"] figcaption {
+	margin-bottom: 6px;
+	font-weight: 500;
 }

@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {carouselAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -75,7 +75,7 @@ export default apiEntryFromAnatomy(carouselAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tviewport?: string;\n\titem(index: number)?: string;\n\titemGroup?: string;\n\tnextTrigger?: string;\n\tprevTrigger?: string;\n\tindicatorGroup?: string;\n\tindicator(index: number?): string;\n}',

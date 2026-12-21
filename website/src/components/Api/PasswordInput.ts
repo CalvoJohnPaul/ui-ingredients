@@ -1,5 +1,5 @@
 import {getApiDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {passwordInputAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -75,7 +75,7 @@ export default apiEntryFromAnatomy(passwordInputAnatomy)({
       'data-part': '"root"',
     },
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
       ids: {
         type: '{\n\troot?: string;\n\tcontrol?: string;\n\tinput?: string;\n\tvisibilityTrigger?: string;\n\tindicator?: string;\n}',
         description: 'The ids of the elements in the password input. Useful for composition.',

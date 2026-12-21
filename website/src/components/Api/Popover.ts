@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {popoverAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -82,7 +82,7 @@ export default apiEntryFromAnatomy(popoverAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
       ids: {
         type: '{\n\tanchor?: string;\n\ttrigger?: string;\n\tcontent?: string;\n\ttitle?: string;\n\tdescription?: string;\n\tcloseTrigger?: string;\n\tpositioner?: string;\n\tarrow?: string;\n}',
         description: 'The ids of the elements in the popover. Useful for composition.',

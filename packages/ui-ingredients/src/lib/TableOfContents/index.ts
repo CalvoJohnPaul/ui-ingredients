@@ -1,0 +1,11 @@
+export {anatomy as tableOfContentsAnatomy} from '@zag-js/toc';
+export * from './createTableOfContents.svelte.js';
+export * as TableOfContents from './TableOfContents.js';
+export * from './TableOfContentsContext.svelte.js';
+export type {TableOfContentsIndicatorProps} from './TableOfContentsIndicator.svelte';
+export type {TableOfContentsItemProps} from './TableOfContentsItem.svelte';
+export type {TableOfContentsLinkProps} from './TableOfContentsLink.svelte';
+export type {TableOfContentsListProps} from './TableOfContentsList.svelte';
+export type {TableOfContentsNavProps} from './TableOfContentsNav.svelte';
+export type {TableOfContentsProps} from './TableOfContentsRoot.svelte';
+export type {TableOfContentsTitleProps} from './TableOfContentsTitle.svelte';
