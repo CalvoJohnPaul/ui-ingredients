@@ -7,6 +7,7 @@ import type {
   HTMLTextareaAttributes,
 } from 'svelte/elements';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {getFieldsetContext} from '../Fieldset/FieldsetContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
 import type {Accessor} from '../types.js';
 import {parts} from './Field.anatomy.js';
@@ -49,6 +50,7 @@ export interface CreateFieldReturn {
 export function createField(props: Accessor<CreateFieldProps>): Accessor<CreateFieldReturn> {
   const locale = getLocaleContext();
   const environment = getEnvironmentContext();
+  const fieldset = getFieldsetContext();
 
   const {
     /**/
@@ -73,7 +75,7 @@ export function createField(props: Accessor<CreateFieldProps>): Accessor<CreateF
       ids,
       invalid: props().invalid ?? false,
       required: props().required ?? false,
-      disabled: props().disabled ?? false,
+      disabled: fieldset?.().disabled || props().disabled || false,
       readOnly: props().readOnly ?? false,
     };
   });

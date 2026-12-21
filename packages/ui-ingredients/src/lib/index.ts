@@ -20,6 +20,7 @@ export * from './Drawer/index.js';
 export * from './Editable/index.js';
 export * from './EnvironmentProvider/index.js';
 export * from './Field/index.js';
+export * from './Fieldset/index.js';
 export * from './FileUpload/index.js';
 export * from './FloatingPanel/index.js';
 export * from './FocusTrap/index.js';

@@ -14,3 +14,14 @@ test('steps by two and stops at both limits', async ({page}) => {
   await expect(input).toHaveValue('0');
   await expect(page.getByText('Less')).toBeDisabled();
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/NumberInput?fieldset');
+  const control = page.getByRole('spinbutton');
+  await expect(control).toBeDisabled();
+  await expect(page.getByText('More')).toBeDisabled();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await page.getByText('More').click();
+  await expect(control).toHaveValue('4');
+});

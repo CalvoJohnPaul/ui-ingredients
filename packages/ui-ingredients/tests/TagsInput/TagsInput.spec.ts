@@ -13,3 +13,14 @@ test('commits tags, prevents duplicates and removes individual tags', async ({pa
   await expect(page.getByText('red', {exact: true})).toHaveCount(0);
   await expect(page.getByText('blue', {exact: true})).toBeVisible();
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/TagsInput?fieldset');
+  const control = page.getByPlaceholder('Add tag');
+  await expect(control).toBeDisabled();
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await control.fill('blue');
+  await control.press('Enter');
+  await expect(page.getByText('blue', {exact: true})).toBeVisible();
+});

@@ -1,6 +1,4 @@
 <script lang="ts">
-import {createGradient} from '@zag-js/anatomy-icons';
-import type {Component} from 'svelte';
 import {
 	AccordionAnatomyIcon,
 	AvatarAnatomyIcon,
@@ -13,6 +11,7 @@ import {
 	DialogAnatomyIcon,
 	EditableAnatomyIcon,
 	FieldAnatomyIcon,
+	FieldsetAnatomyIcon,
 	FileUploadAnatomyIcon,
 	FloatingPanelAnatomyIcon,
 	HoverCardAnatomyIcon,
@@ -43,6 +42,8 @@ import {
 	TourAnatomyIcon,
 	TreeViewAnatomyIcon,
 } from '@components/icons/anatomy/index.ts';
+import {createGradient} from '@zag-js/anatomy-icons';
+import type {Component} from 'svelte';
 
 const MAP: Record<string, Component | null> = {
 	'alert-dialog': DialogAnatomyIcon,
@@ -78,6 +79,7 @@ const MAP: Record<string, Component | null> = {
 	drawer: null,
 	editable: EditableAnatomyIcon,
 	field: FieldAnatomyIcon,
+	fieldset: FieldsetAnatomyIcon,
 	menu: MenuAnatomyIcon,
 	pagination: PaginationAnatomyIcon,
 	popover: PopoverAnatomyIcon,
@@ -103,15 +105,15 @@ let Subject = $derived(MAP[id]);
 {#if Subject}
 	<div
 		style={Object.entries({
-      '--bg-dark': createGradient('#6366f1').value,
-      '--bg-light': createGradient('#a5b4fc').value,
-    })
-      .map(([k, v]) => `${k}:${v}`)
-      .join(';')}
+			'--bg-dark': createGradient('#6366f1').value,
+			'--bg-light': createGradient('#a5b4fc').value,
+		})
+			.map(([k, v]) => `${k}:${v}`)
+			.join(';')}
 		class={[
-      'not-prose h-auto w-full overflow-hidden rounded-md',
-      '[background:var(--bg-light)] dark:[background:var(--bg-dark)]',
-    ]}
+			'not-prose h-auto w-full overflow-hidden rounded-md',
+			'[background:var(--bg-light)] dark:[background:var(--bg-dark)]',
+		]}
 	>
 		<Subject class="h-auto w-full" />
 	</div>

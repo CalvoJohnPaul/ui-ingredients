@@ -44,3 +44,14 @@ test('presence unmounts only after the exit animation on each cycle', async ({pa
     await expect(page.locator('body')).toHaveAttribute('data-exits', String(cycle + 1));
   }
 });
+
+test('inherits disabled from Fieldset and responds when re-enabled', async ({page}) => {
+  await page.goto('/ColorPicker?fieldset');
+  const control = page.getByTestId('toggle');
+  await expect(control).toBeDisabled();
+  await expect(page.getByTestId('panel')).toHaveCount(0);
+  await page.getByRole('button', {name: 'Toggle fieldset'}).click();
+  await expect(control).toBeEnabled();
+  await control.click();
+  await expect(page.getByTestId('panel')).toBeVisible();
+});

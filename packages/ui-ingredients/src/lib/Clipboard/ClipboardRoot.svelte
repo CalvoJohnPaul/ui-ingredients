@@ -28,6 +28,7 @@ let {
 
 let createClipboardPropKeys = defineKeyset<CreateClipboardProps>()([
 	'id',
+	'disabled',
 	'ids',
 	'value',
 	'defaultValue',

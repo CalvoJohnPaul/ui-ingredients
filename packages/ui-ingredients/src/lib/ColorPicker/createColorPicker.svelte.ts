@@ -1,9 +1,11 @@
 import * as colorPicker from '@zag-js/color-picker';
 import {normalizeProps, useMachine} from '@zag-js/svelte';
 import type {HTMLAttributes} from 'svelte/elements';
-import type {Accessor} from '../types.js';
 import {getEnvironmentContext} from '../EnvironmentProvider/EnvironmentProviderContext.svelte.js';
+import {getFieldContext} from '../Field/FieldContext.svelte.js';
+import {getFieldsetContext} from '../Fieldset/FieldsetContext.svelte.js';
 import {getLocaleContext} from '../LocaleProvider/LocaleProviderContext.svelte.js';
+import type {Accessor} from '../types.js';
 import {parts} from './ColorPicker.anatomy.js';
 
 interface ElementIds extends colorPicker.ElementIds {
@@ -23,14 +25,20 @@ export interface CreateColorPickerReturn extends colorPicker.Api {
 export function createColorPicker(
   props: Accessor<CreateColorPickerProps>,
 ): Accessor<CreateColorPickerReturn> {
+  const field = getFieldContext();
+  const fieldset = getFieldsetContext();
   const locale = getLocaleContext();
   const environment = getEnvironmentContext();
 
-  const service = useMachine(colorPicker.machine, () => ({
-    dir: locale?.().dir,
-    getRootNode: environment?.().getRootNode,
-    ...props(),
-  }));
+  const service = useMachine(colorPicker.machine, () => {
+    const local = props();
+    return {
+      dir: locale?.().dir,
+      getRootNode: environment?.().getRootNode,
+      ...local,
+      disabled: fieldset?.().disabled || (local.disabled ?? field?.().disabled),
+    };
+  });
 
   return () => {
     const api = colorPicker.connect(service, normalizeProps);
