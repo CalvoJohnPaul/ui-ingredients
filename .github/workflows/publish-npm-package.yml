@@ -1,56 +1,59 @@
-name: publish-npm-package
+name: Publish NPM Package
+run-name: Release ui-ingredients (${{ inputs.bump }})
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - packages/ui-ingredients/package.json
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        required: true
+        default: patch
+        options: [patch, minor, major]
+
+concurrency:
+  group: publish-ui-ingredients
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  version:
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.compare.outputs.tag }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - id: compare
-        name: Check for a version increase across the entire push
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          manifest=packages/ui-ingredients/package.json
-          previous=$(git show "$BEFORE:$manifest" | jq -er .version)
-          current=$(jq -er .version "$manifest")
-          if [[ "$previous" == "$current" ]]; then
-            echo "Version unchanged: $current"
-            exit 0
-          fi
-          npm exec --yes --package=semver@7.8.6 -- semver "$current" --include-prerelease -r ">$previous"
-          tag=latest
-          if [[ "${current%%+*}" == *-* ]]; then tag=next; fi
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-
   verify:
-    needs: version
-    if: needs.version.outputs.tag != ''
+    name: Verify and pack
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
     steps:
+      - name: Require main and a supported version bump
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main || { echo "::error::Run releases from main."; exit 1; }
+          case "$BUMP" in patch|minor|major) ;; *) exit 1 ;; esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
+      - name: Reject stale releases
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::main changed. Start a new release."; exit 1; }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Bump the library version
+        id: bump
+        working-directory: packages/ui-ingredients
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          npm version "$BUMP" --no-git-tag-version --ignore-scripts --workspaces=false
+          echo "version=$(jq -er .version package.json)" >> "$GITHUB_OUTPUT"
+      - run: pnpm lint
       - run: pnpm --filter ui-ingredients check
       - run: pnpm --filter ui-ingredients exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
@@ -63,13 +66,44 @@ jobs:
           path: ${{ runner.temp }}/ui-ingredients-*.tgz
           if-no-files-found: error
 
-  publish:
-    needs: [version, verify]
+  commit:
+    name: Commit and tag the release
+    needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: release-app
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          token: ${{ steps.app.outputs.token }}
+      - name: Push the version commit and tag atomically
+        working-directory: packages/ui-ingredients
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" || { echo "::error::main changed. Start a new release."; exit 1; }
+          npm version "$VERSION" --no-git-tag-version --ignore-scripts --workspaces=false
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: release ui-ingredients@$VERSION" -- package.json
+          git tag "ui-ingredients@$VERSION"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/ui-ingredients@$VERSION"
+
+  publish:
+    name: Publish to npm
+    needs: [verify, commit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
-    concurrency: publish-ui-ingredients
     steps:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -80,5 +114,5 @@ jobs:
           name: npm-package
       - name: Publish the verified tarball using npm trusted publishing
         env:
-          DIST_TAG: ${{ needs.version.outputs.tag }}
-        run: npm publish ./ui-ingredients-*.tgz --access public --provenance --tag "$DIST_TAG"
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: npm publish "./ui-ingredients-$VERSION.tgz" --access public --provenance --tag latest
