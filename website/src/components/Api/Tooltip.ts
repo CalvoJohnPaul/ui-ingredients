@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {tooltipAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -45,7 +45,7 @@ export default apiEntryFromAnatomy(tooltipAnatomy)({
   },
   Root: {
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\ttrigger?: string;\n\tcontent?: string;\n\tarrow?: string;\n\tpositioner?: string;\n}',

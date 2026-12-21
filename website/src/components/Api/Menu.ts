@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {menuAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -158,7 +158,7 @@ export default apiEntryFromAnatomy(menuAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\ttrigger?: string;\n\tcontextTrigger?: string;\n\tcontent?: string;\n\tgroupLabel(id: string)?: string;\n\tgroup(id: string)?: string;\n\tpositioner?: string;\n\tarrow?: string;\n}',

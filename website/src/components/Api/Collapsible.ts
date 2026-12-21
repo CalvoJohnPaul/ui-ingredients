@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {collapsibleAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -19,7 +19,7 @@ export default apiEntryFromAnatomy(collapsibleAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tcontent?: string;\n\ttrigger?: string;\n}',

@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {hoverCardAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -46,7 +46,7 @@ export default apiEntryFromAnatomy(hoverCardAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
       ids: {
         type: '{\n\ttrigger?: string;\n\tcontent?: string;\n\tpositioner?: string;\n\tarrow?: string;\n}',
         description: 'The ids of the elements in the popover. Useful for composition.',

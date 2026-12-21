@@ -1,20 +1,41 @@
+import {fileURLToPath} from 'node:url';
 import adapter from '@sveltejs/adapter-vercel';
 import {sveltekit} from '@sveltejs/kit/vite';
 import {vitePreprocess} from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 
-export default defineConfig({
+export default defineConfig(({command}) => ({
   resolve: {
-    alias: {
-      '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
-      '@stores': fileURLToPath(new URL('./src/stores', import.meta.url)),
-      '@templates': fileURLToPath(new URL('./src/templates', import.meta.url)),
-      '@types': fileURLToPath(new URL('./src/types/index.ts', import.meta.url)),
-      '@velite': fileURLToPath(new URL('./src/.velite/index.js', import.meta.url)),
-    },
+    alias: [
+      // Rewriting dist during development can give a context provider and its
+      // consumers different HMR timestamps, creating two Svelte context keys.
+      ...(command === 'serve'
+        ? [
+            {
+              find: /^ui-ingredients$/,
+              replacement: fileURLToPath(
+                new URL('../packages/ui-ingredients/src/lib/index.ts', import.meta.url),
+              ),
+            },
+          ]
+        : []),
+      {
+        find: '@components',
+        replacement: fileURLToPath(new URL('./src/components', import.meta.url)),
+      },
+      {find: '@stores', replacement: fileURLToPath(new URL('./src/stores', import.meta.url))},
+      {find: '@templates', replacement: fileURLToPath(new URL('./src/templates', import.meta.url))},
+      {
+        find: '@types',
+        replacement: fileURLToPath(new URL('./src/types/index.ts', import.meta.url)),
+      },
+      {
+        find: '@velite',
+        replacement: fileURLToPath(new URL('./src/.velite/index.js', import.meta.url)),
+      },
+    ],
   },
   plugins: [
     devtoolsJson(),
@@ -31,4 +52,4 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-});
+}));

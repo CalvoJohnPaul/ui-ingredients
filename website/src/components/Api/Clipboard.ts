@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {clipboardAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -46,7 +46,7 @@ export default apiEntryFromAnatomy(clipboardAnatomy)({
   Root: {
     dataAttr: {...dataAttrDoc.Root, 'data-disabled': 'Present when disabled.'},
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
       disabled: {type: 'boolean', description: 'Disable the input and copy action.'},
 
       ids: {

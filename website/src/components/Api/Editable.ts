@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {editableAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -73,7 +73,7 @@ export default apiEntryFromAnatomy(editableAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tarea?: string;\n\tlabel?: string;\n\tpreview?: string;\n\tinput?: string;\n\tcontrol?: string;\n\tsubmitTrigger?: string;\n\tcancelTrigger?: string;\n\teditTrigger?: string;\n}',

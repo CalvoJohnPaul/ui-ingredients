@@ -13,8 +13,6 @@ import '@fontsource/lexend/600.css';
 import '@fontsource/lexend/700.css';
 import '../app.css';
 
-import {injectAnalytics} from '@vercel/analytics/sveltekit';
-import {onMount} from 'svelte';
 import {ModeWatcher} from 'mode-watcher';
 import {LocaleProvider} from 'ui-ingredients';
 import {page} from '$app/state';
@@ -25,10 +23,6 @@ import TableOfContents from './TableOfContents.svelte';
 
 let {children} = $props();
 let home = $derived(page.url.pathname === '/');
-
-onMount(() => {
-	injectAnalytics();
-});
 </script>
 
 <ModeWatcher defaultMode="dark" modeStorageKey="theme" />
@@ -42,30 +36,28 @@ onMount(() => {
 		>
 			<Sidebar />
 
-			<main
-				class="flex min-h-full flex-col p-5 md:p-8 lg:grow lg:p-16 xl:p-20"
-			>
+			<main class="flex min-h-full flex-col p-5 md:p-8 lg:grow lg:p-16 xl:p-20">
 				<section class="grow lg:mx-auto lg:w-full lg:max-w-3xl">
 					<div
 						class={[
-							"prose",
-							"prose-neutral",
-							"dark:prose-invert",
-							"prose-headings:font-lexend",
-							"prose-h1:mb-3",
-							"prose-h1:text-4xl",
-							"prose-p:first:mb-8",
-							"prose-p:first:mt-0",
-							"prose-p:first:text-lg",
-							"prose-a:underline-offset-2",
-							"prose-strong:font-medium",
-							"lg:prose-code:text-sm",
-							"min-w-full",
-							"prose-code:font-medium",
-							"prose-code:before:hidden",
-							"prose-code:after:hidden",
-							"prose-code:text-orange-500",
-							"prose-code:dark:text-orange-400",
+							'prose',
+							'prose-neutral',
+							'dark:prose-invert',
+							'prose-headings:font-lexend',
+							'prose-h1:mb-3',
+							'prose-h1:text-4xl',
+							'prose-p:first:mb-8',
+							'prose-p:first:mt-0',
+							'prose-p:first:text-lg',
+							'prose-a:underline-offset-2',
+							'prose-strong:font-medium',
+							'lg:prose-code:text-sm',
+							'min-w-full',
+							'prose-code:font-medium',
+							'prose-code:before:hidden',
+							'prose-code:after:hidden',
+							'prose-code:text-orange-500',
+							'prose-code:dark:text-orange-400',
 						]}
 					>
 						{@render children()}

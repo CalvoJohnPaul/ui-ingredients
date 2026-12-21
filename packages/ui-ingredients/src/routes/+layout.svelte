@@ -1,10 +1,6 @@
 <script lang="ts">
+import {EnvironmentProvider, LocaleProvider, PortalProvider} from '@lib';
 import {page} from '$app/state';
-import {
-	EnvironmentProvider,
-	LocaleProvider,
-	PortalProvider,
-} from '@lib';
 import '../app.css';
 
 let {children} = $props();
@@ -237,6 +233,10 @@ let links: {
 		label: 'Marquee',
 		path: '/marquee',
 	},
+	{label: 'Date Input', path: '/date-input'},
+	{label: 'Cascade Select', path: '/cascade-select'},
+	{label: 'Image Cropper', path: '/image-cropper'},
+	{label: 'Table of Contents', path: '/table-of-contents'},
 ]
 	.filter((o, i, arr) => arr.findIndex((t) => t.label === o.label) === i)
 	.toSorted((i, j) => i.label.localeCompare(j.label));
@@ -250,10 +250,10 @@ let portal: HTMLDivElement | null = $state(null);
 
 <EnvironmentProvider>
 	<LocaleProvider locale="en-US">
-		<div style="min-height:100dvh;display:flex;align-items:start;">
-			<div style="width:280px;flex-shrink:0;"></div>
+		<div style="min-height: 100dvh; display: flex; align-items: start;">
+			<div style="width: 280px; flex-shrink: 0;"></div>
 			<header
-				style="height:100dvh;width:280px;padding:2rem;overflow-y:auto;position:fixed;top:0;left:0;"
+				style="height: 100dvh; width: 280px; padding: 2rem; overflow-y: auto; position: fixed; top: 0; left: 0;"
 			>
 				<nav>
 					<ul>
@@ -264,9 +264,9 @@ let portal: HTMLDivElement | null = $state(null);
 								<a
 									href={link.path}
 									style={sx(
-                    'display:block;width:100%;transition:color 250ms;',
-                    current && 'color:var(--color-accent);',
-                  )}
+										'display:block;width:100%;transition:color 250ms;',
+										current && 'color:var(--color-accent);',
+									)}
 								>
 									{link.label}
 								</a>
@@ -276,7 +276,7 @@ let portal: HTMLDivElement | null = $state(null);
 				</nav>
 			</header>
 
-			<main style="padding:2rem;flex-grow:1;">
+			<main style="padding: 2rem; flex-grow: 1;">
 				<PortalProvider container={portal}>
 					{@render children()}
 				</PortalProvider>

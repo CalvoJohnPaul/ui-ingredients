@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {segmentGroupAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -67,7 +67,7 @@ export default apiEntryFromAnatomy(segmentGroupAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tlabel?: string;\n\tindicator?: string;\n\titem(value: string)?: string;\n\titemLabel(value: string)?: string;\n\titemControl(value: string)?: string;\n\titemHiddenInput(value: string)?: string;\n}',

@@ -7,11 +7,13 @@ import alertDialog from './AlertDialog';
 import angleSlider from './AngleSlider';
 import avatar from './Avatar';
 import carousel from './Carousel';
+import cascadeSelect from './CascadeSelect';
 import checkbox from './Checkbox';
 import clipboard from './Clipboard';
 import collapsible from './Collapsible';
 import colorPicker from './ColorPicker';
 import combobox from './Combobox';
+import dateInput from './DateInput';
 import datePicker from './DatePicker';
 import dialog from './Dialog';
 import drawer from './Drawer';
@@ -24,6 +26,7 @@ import floatingPanel from './FloatingPanel';
 import focusTrap from './FocusTrap';
 import highlight from './Highlight';
 import hoverCard from './HoverCard';
+import imageCropper from './ImageCropper';
 import localeProvider from './LocaleProvider';
 import marquee from './Marquee';
 import menu from './Menu';
@@ -46,6 +49,7 @@ import slider from './Slider';
 import splitter from './Splitter';
 import steps from './Steps';
 import switchApi from './Switch';
+import tableOfContents from './TableOfContents';
 import tabs from './Tabs';
 import tagsInput from './TagsInput';
 import timer from './Timer';
@@ -58,6 +62,10 @@ import treeView from './TreeView';
 import type {ApiEntries} from './utils';
 
 const MAP: Record<string, ApiEntries> = {
+	'table-of-contents': tableOfContents,
+	'image-cropper': imageCropper,
+	'cascade-select': cascadeSelect,
+	'date-input': dateInput,
 	alert,
 	'alert-dialog': alertDialog,
 	'angle-slider': angleSlider,

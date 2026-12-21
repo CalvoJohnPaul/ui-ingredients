@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {fileUploadAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -104,7 +104,7 @@ export default apiEntryFromAnatomy(fileUploadAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tdropzone?: string;\n\thiddenInput?: string;\n\ttrigger?: string;\n\tlabel?: string;\n\titem(id: string)?: string;\n\titemName(id: string)?: string;\n\titemSizeText(id: string)?: string;\n\titemPreview(id: string)?: string;\n}',

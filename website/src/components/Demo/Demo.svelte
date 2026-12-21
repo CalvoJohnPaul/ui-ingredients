@@ -6,11 +6,13 @@ import AlertDialog from './AlertDialog.svelte';
 import AngleSlider from './AngleSlider.svelte';
 import Avatar from './Avatar.svelte';
 import Carousel from './Carousel.svelte';
+import CascadeSelect from './CascadeSelect.svelte';
 import Checkbox from './Checkbox.svelte';
 import Clipboard from './Clipboard.svelte';
 import Collapsible from './Collapsible.svelte';
 import ColorPicker from './ColorPicker.svelte';
 import Combobox from './Combobox.svelte';
+import DateInput from './DateInput.svelte';
 import DatePicker from './DatePicker.svelte';
 import Dialog from './Dialog.svelte';
 import Drawer from './Drawer.svelte';
@@ -20,6 +22,7 @@ import Fieldset from './Fieldset.svelte';
 import FileUpload from './FileUpload.svelte';
 import FloatingPanel from './FloatingPanel.svelte';
 import HoverCard from './HoverCard.svelte';
+import ImageCropper from './ImageCropper.svelte';
 import Marquee from './Marquee.svelte';
 import Menu from './Menu.svelte';
 import NumberInput from './NumberInput.svelte';
@@ -39,6 +42,7 @@ import SignaturePad from './SignaturePad.svelte';
 import Slider from './Slider.svelte';
 import Steps from './Steps.svelte';
 import Switch from './Switch.svelte';
+import TableOfContents from './TableOfContents.svelte';
 import Tabs from './Tabs.svelte';
 import TagsInput from './TagsInput.svelte';
 import Timer from './Timer.svelte';
@@ -50,6 +54,10 @@ import Tour from './Tour.svelte';
 import TreeView from './TreeView.svelte';
 
 const MAP: Record<string, Component | null> = {
+	'table-of-contents': TableOfContents,
+	'image-cropper': ImageCropper,
+	'cascade-select': CascadeSelect,
+	'date-input': DateInput,
 	alert: Alert,
 	'alert-dialog': AlertDialog,
 	'angle-slider': AngleSlider,

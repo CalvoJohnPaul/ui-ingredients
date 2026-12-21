@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {comboboxAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -126,7 +126,7 @@ export default apiEntryFromAnatomy(comboboxAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tlabel?: string;\n\tcontrol?: string;\n\tinput?: string;\n\tcontent?: string;\n\ttrigger?: string;\n\tclearTrigger?: string;\n\titem(id: string, index?: number)?: string;\n\tpositioner?: string;\n\titemGroup(id: string | number)?: string;\n\titemGroupLabel(id: string | number)?: string;\n}',

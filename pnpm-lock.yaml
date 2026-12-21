@@ -201,169 +201,178 @@ importers:
   packages/ui-ingredients:
     dependencies:
       '@zag-js/accordion':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/anatomy':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/angle-slider':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/auto-resize':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/avatar':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/carousel':
-        specifier: ^1.49.4
+        specifier: 1.49.4
+        version: 1.49.4
+      '@zag-js/cascade-select':
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/checkbox':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/clipboard':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/collapsible':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/collection':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/color-picker':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/combobox':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/core':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
+      '@zag-js/date-input':
+        specifier: 1.49.4
+        version: 1.49.4(@internationalized/date@3.12.4)
       '@zag-js/date-picker':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4(@internationalized/date@3.12.4)
       '@zag-js/dialog':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/dom-query':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/editable':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/file-upload':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/floating-panel':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/focus-trap':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/highlight-word':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/hover-card':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/i18n-utils':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/image-cropper':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/listbox':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/marquee':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/menu':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/number-input':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/pagination':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/password-input':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/pin-input':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/popover':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/presence':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/progress':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/qr-code':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/radio-group':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/rating-group':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/scroll-area':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/select':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/signature-pad':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/slider':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/splitter':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/steps':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/svelte':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4(svelte@5.61.1)
       '@zag-js/switch':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/tabs':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/tags-input':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/timer':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/toast':
-        specifier: ^1.49.4
+        specifier: 1.49.4
+        version: 1.49.4
+      '@zag-js/toc':
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/toggle':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/toggle-group':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/tooltip':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/tour':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/tree-view':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       '@zag-js/types':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       es-toolkit:
         specifier: ^1.54.0
@@ -424,7 +433,7 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@zag-js/anatomy-icons':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4(react@19.3.1)(typescript@7.1.2)
       react:
         specifier: ^19.3.1
@@ -459,14 +468,11 @@ importers:
       '@untitled-theme/icons-svelte':
         specifier: ^0.14.3
         version: 0.14.3(svelte@5.61.1)
-      '@vercel/analytics':
-        specifier: ^2.0.1
-        version: 2.0.1(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)))(svelte@5.61.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)))(react@19.3.1)(svelte@5.61.1)
       '@zag-js/anatomy-icons':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4(react@19.3.1)(typescript@7.1.2)
       '@zag-js/docs':
-        specifier: ^1.49.4
+        specifier: 1.49.4
         version: 1.49.4
       es-toolkit:
         specifier: ^1.54.0
@@ -514,12 +520,6 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
-      '@types/lodash.debounce':
-        specifier: ^4.0.9
-        version: 4.0.9
-      '@types/lodash.omit':
-        specifier: ^4.5.9
-        version: 4.5.9
       schema-dts:
         specifier: ^2.1.0
         version: 2.1.0
@@ -1654,15 +1654,6 @@ packages:
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
-  '@types/lodash.debounce@4.0.9':
-    resolution: {integrity: sha512-Ma5JcgTREwpLRwMM+XwBR7DaWe96nC38uCBDFKZWbNKD+osjVzdpnUSwBcqCptrp16sSOLBAUb50Car5I0TCsQ==}
-
-  '@types/lodash.omit@4.5.9':
-    resolution: {integrity: sha512-zuAVFLUPJMOzsw6yawshsYGgq2hWUHtsZgeXHZmSFhaQQFC6EQ021uDKHkSjOpNhSvtNSU9165/o3o/Q51GpTw==}
-
-  '@types/lodash@4.17.28':
-    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
-
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
 
@@ -1823,35 +1814,6 @@ packages:
     peerDependencies:
       svelte: ^5.0.0
 
-  '@vercel/analytics@2.0.1':
-    resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
-    peerDependencies:
-      '@remix-run/react': ^2
-      '@sveltejs/kit': ^1 || ^2
-      next: '>= 13'
-      nuxt: '>= 3'
-      react: ^18 || ^19 || ^19.0.0-rc
-      svelte: '>= 4'
-      vue: ^3
-      vue-router: ^4
-    peerDependenciesMeta:
-      '@remix-run/react':
-        optional: true
-      '@sveltejs/kit':
-        optional: true
-      next:
-        optional: true
-      nuxt:
-        optional: true
-      react:
-        optional: true
-      svelte:
-        optional: true
-      vue:
-        optional: true
-      vue-router:
-        optional: true
-
   '@vercel/nft@1.11.23':
     resolution: {integrity: sha512-EO1PceB3+TCx/DC6hWkfLzBuFN+ng3WVxvCvO/TmbePYDoDOFw0/izN7gAoIeVikwTEsXA7dqRplsLdHfJ12Gw==}
     engines: {node: '>=20'}
@@ -1883,6 +1845,9 @@ packages:
   '@zag-js/carousel@1.49.4':
     resolution: {integrity: sha512-bqBhArsZTMGhPiwSEFnnsrrfpP2n91Npbx72qHKzxSDmP5b7I5aHWql0E6xwJqz+4iaK2SdY8A+H0MFj63ziMQ==}
 
+  '@zag-js/cascade-select@1.49.4':
+    resolution: {integrity: sha512-QzTO6bLQkAYv8OGMeXOQ8ajRICoUS0HeDsSngFiVGVpqJZTZYiC17illfhprqpcdgqKFbGXjLw521QKh6AaBrg==}
+
   '@zag-js/checkbox@1.49.4':
     resolution: {integrity: sha512-6sylXXH61JeZrOS1uA52N5bE1uxkKYDGnNjXwzjq+QB1+Th8fl7jU+K7Gqee8ZWLknOdutkiYX9RWrlmvceqyw==}
 
@@ -1906,6 +1871,11 @@ packages:
 
   '@zag-js/core@1.49.4':
     resolution: {integrity: sha512-qPWMZwdKvESGdvPS1iK5fJT23PVwrf1jV80dqW+PmIfkQR5mPfS8LLSwaH26G33HZoO8pVApKp/fBWp5XlMiDw==}
+
+  '@zag-js/date-input@1.49.4':
+    resolution: {integrity: sha512-juWUSoI4Zgj3olbwDqZ3ryQSotfcxXSwC0iGJpvMYOPZhKgRg635wqoEpgQJpYl7h+kihgnF/0yBnajPdjQd8Q==}
+    peerDependencies:
+      '@internationalized/date': '>=3.0.0'
 
   '@zag-js/date-picker@1.49.4':
     resolution: {integrity: sha512-AEwoWSEFe25UIQFgiHtO96GwxSJpfi3IdFeWQXHMqwc65m9GaXGfo31bc8A/vBmiTuKr++u5YXrZrXxmJm4nkw==}
@@ -2053,6 +2023,9 @@ packages:
 
   '@zag-js/toast@1.49.4':
     resolution: {integrity: sha512-zsBvo3a5UslunIMO2Nm6S945sGlEp+fYeUQYV9Af1w/TAEedhTvI1ERXCSGQw+T4GEmFpstohGLJHdNHG2vW5g==}
+
+  '@zag-js/toc@1.49.4':
+    resolution: {integrity: sha512-deQhgFfQApQ+8nzyNo+1Duniu4RtcCG8vpmJVEtZklZWyiUVa9Ec/gtRo3pgPfxaaYKc/T33ZnK9IvZ7zxyR4Q==}
 
   '@zag-js/toggle-group@1.49.4':
     resolution: {integrity: sha512-hiMn0tR47AOVv+U9dVQQg1M5ndaBSgoicD7wz5LLBD01fFFmbXH5+8stMCsgvsfYRpC+HW2Zt+6RBQ0MNplhtQ==}
@@ -4138,16 +4111,6 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
-  '@types/lodash.debounce@4.0.9':
-    dependencies:
-      '@types/lodash': 4.17.28
-
-  '@types/lodash.omit@4.5.9':
-    dependencies:
-      '@types/lodash': 4.17.28
-
-  '@types/lodash@4.17.28': {}
-
   '@types/mdast@4.0.4':
     dependencies:
       '@types/unist': 3.0.3
@@ -4241,12 +4204,6 @@ snapshots:
     dependencies:
       svelte: 5.61.1
 
-  '@vercel/analytics@2.0.1(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)))(svelte@5.61.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)))(react@19.3.1)(svelte@5.61.1)':
-    optionalDependencies:
-      '@sveltejs/kit': 3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)))(svelte@5.61.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16))
-      react: 19.3.1
-      svelte: 5.61.1
-
   '@vercel/nft@1.11.23':
     dependencies:
       '@mapbox/node-pre-gyp': 2.0.3
@@ -4320,6 +4277,19 @@ snapshots:
       '@zag-js/types': 1.49.4
       '@zag-js/utils': 1.49.4
 
+  '@zag-js/cascade-select@1.49.4':
+    dependencies:
+      '@zag-js/anatomy': 1.49.4
+      '@zag-js/collection': 1.49.4
+      '@zag-js/core': 1.49.4
+      '@zag-js/dismissable': 1.49.4
+      '@zag-js/dom-query': 1.49.4
+      '@zag-js/focus-visible': 1.49.4
+      '@zag-js/popper': 1.49.4
+      '@zag-js/rect-utils': 1.49.4
+      '@zag-js/types': 1.49.4
+      '@zag-js/utils': 1.49.4
+
   '@zag-js/checkbox@1.49.4':
     dependencies:
       '@zag-js/anatomy': 1.49.4
@@ -4380,6 +4350,17 @@ snapshots:
   '@zag-js/core@1.49.4':
     dependencies:
       '@zag-js/dom-query': 1.49.4
+      '@zag-js/utils': 1.49.4
+
+  '@zag-js/date-input@1.49.4(@internationalized/date@3.12.4)':
+    dependencies:
+      '@internationalized/date': 3.12.4
+      '@zag-js/anatomy': 1.49.4
+      '@zag-js/core': 1.49.4
+      '@zag-js/date-utils': 1.49.4(@internationalized/date@3.12.4)
+      '@zag-js/dom-query': 1.49.4
+      '@zag-js/live-region': 1.49.4
+      '@zag-js/types': 1.49.4
       '@zag-js/utils': 1.49.4
 
   '@zag-js/date-picker@1.49.4(@internationalized/date@3.12.4)':
@@ -4728,6 +4709,14 @@ snapshots:
       '@zag-js/anatomy': 1.49.4
       '@zag-js/core': 1.49.4
       '@zag-js/dismissable': 1.49.4
+      '@zag-js/dom-query': 1.49.4
+      '@zag-js/types': 1.49.4
+      '@zag-js/utils': 1.49.4
+
+  '@zag-js/toc@1.49.4':
+    dependencies:
+      '@zag-js/anatomy': 1.49.4
+      '@zag-js/core': 1.49.4
       '@zag-js/dom-query': 1.49.4
       '@zag-js/types': 1.49.4
       '@zag-js/utils': 1.49.4

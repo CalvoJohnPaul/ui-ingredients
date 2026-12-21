@@ -1,5 +1,5 @@
 import {getApiDoc, getDataAttrDoc} from '@zag-js/docs';
-import {omit} from 'es-toolkit/compat';
+import {omit} from 'es-toolkit';
 import {tagsInputAnatomy} from 'ui-ingredients';
 import {apiEntryFromAnatomy} from './utils';
 
@@ -101,7 +101,7 @@ export default apiEntryFromAnatomy(tagsInputAnatomy)({
   Root: {
     dataAttr: dataAttrDoc.Root,
     context: {
-      ...omit(rootContext, 'dir', 'getRootNode'),
+      ...omit(rootContext, ['dir', 'getRootNode']),
 
       ids: {
         type: '{\n\troot?: string;\n\tinput?: string;\n\thiddenInput?: string;\n\tclearTrigger?: string;\n\tlabel?: string;\n\tcontrol?: string;\n\titem(opts: ItemProps)?: string;\n}',

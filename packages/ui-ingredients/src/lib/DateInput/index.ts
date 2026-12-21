@@ -1,0 +1,10 @@
+export {anatomy as dateInputAnatomy} from '@zag-js/date-input';
+export * from './createDateInput.svelte.js';
+export * as DateInput from './DateInput.js';
+export * from './DateInputContext.svelte.js';
+export type {DateInputControlProps} from './DateInputControl.svelte';
+export type {DateInputHiddenInputProps} from './DateInputHiddenInput.svelte';
+export type {DateInputLabelProps} from './DateInputLabel.svelte';
+export type {DateInputProps} from './DateInputRoot.svelte';
+export type {DateInputSegmentProps} from './DateInputSegment.svelte';
+export type {DateInputSegmentGroupProps} from './DateInputSegmentGroup.svelte';
