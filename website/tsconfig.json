@@ -1,9 +1,10 @@
 {
 	"extends": "$app/tsconfig",
-	"contentMappers": [{"package": "@sveltejs/ts-content-mapper"}],
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
 	"compilerOptions": {
 		"paths": {
 			"@components/*": ["./src/components/*"],
+			"@config/*": ["./src/config/*"],
 			"@stores/*": ["./src/stores/*"],
 			"@templates/*": ["./src/templates/*"],
 			"@types": ["./src/types/index.ts"],

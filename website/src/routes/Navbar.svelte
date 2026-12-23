@@ -1,4 +1,7 @@
 <script lang="ts">
+import Badge from '@components/ui/Badge.svelte';
+import {SITE_REPOSITORY} from '@config/site';
+import {navbarStore} from '@stores/navbar.svelte.ts';
 import {
 	CloudMoonIcon,
 	CloudSun02Icon,
@@ -7,9 +10,6 @@ import {
 import {mode, toggleMode} from 'mode-watcher';
 import packageJson from 'ui-ingredients/package.json';
 import {page} from '$app/state';
-import Badge from '@components/ui/Badge.svelte';
-import {navbarStore} from '@stores/navbar.svelte.ts';
-
 
 let links: {
 	label: string;
@@ -32,7 +32,7 @@ let links: {
 	},
 	{
 		label: 'GitHub',
-		href: 'https://github.com/CalvoJohnPaul/ui-ingredients',
+		href: SITE_REPOSITORY,
 		external: true,
 	},
 ]);
@@ -67,7 +67,8 @@ let links: {
 						rel={link.external ? 'noopener noreferrer' : undefined}
 						class={[
 							'block px-2.5 py-0.5 text-neutral-600 dark:text-neutral-300 rounded-full',
-							link.active && 'bg-neutral-50 dark:bg-neutral-800/50 text-neutral-700 dark:text-white'
+							link.active &&
+								'bg-neutral-50 dark:bg-neutral-800/50 text-neutral-700 dark:text-white',
 						]}
 					>
 						{link.label}
@@ -75,10 +76,7 @@ let links: {
 				{/each}
 			</nav>
 
-			<button
-				type="button"
-				onclick={toggleMode}
-			>
+			<button type="button" onclick={toggleMode}>
 				{#if mode.current === 'dark'}
 					<CloudMoonIcon class="size-5" />
 					<span class="sr-only">Light mode</span>

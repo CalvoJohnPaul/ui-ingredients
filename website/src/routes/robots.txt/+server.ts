@@ -1,10 +1,10 @@
+import {SITE_ORIGIN} from '@config/site';
 import type {RequestHandler} from '@sveltejs/kit';
 
 const content = `
   User-agent: *
   Allow: /
-  Host: ui-ingredients.xyz
-  Sitemap: https://ui-ingredients.xyz/sitemap.xml
+  Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `
   .split('\n')
   .map((s) => s.trim())

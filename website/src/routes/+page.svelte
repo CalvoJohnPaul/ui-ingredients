@@ -1,5 +1,6 @@
 <script lang="ts">
 import Metadata from '@components/Metadata.svelte';
+import {SITE_AUTHOR, SITE_AUTHOR_URL} from '@config/site';
 import {
 	ArrowRightIcon,
 	Grid01Icon,
@@ -11,13 +12,7 @@ const action =
 	'inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-6 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 dark:focus-visible:outline-pink-400';
 </script>
 
-<svelte:head>
-	<title>UI Ingredients — Headless components for Svelte</title>
-</svelte:head>
-<Metadata
-	title="Headless components for Svelte"
-	description="Build accessible interfaces with unstyled Svelte 5 components. Compose the parts, customize the markup, and style them with your own CSS."
-/>
+<Metadata />
 
 <div
 	class="relative isolate flex min-h-dvh flex-col text-neutral-950 dark:text-neutral-50"
@@ -118,11 +113,11 @@ const action =
 		<span class="sr-only">love</span>
 		by
 		<a
-			href="https://jpcalvo.vercel.app"
+			href={SITE_AUTHOR_URL}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="font-medium text-neutral-900 transition-colors hover:text-indigo-700 focus-visible:outline-offset-4 dark:text-neutral-100 dark:hover:text-pink-300"
-			>JP Calvo</a
+			>{SITE_AUTHOR}</a
 		>
 	</footer>
 </div>

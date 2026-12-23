@@ -25,6 +25,7 @@ export default defineConfig(({command}) => ({
         find: '@components',
         replacement: fileURLToPath(new URL('./src/components', import.meta.url)),
       },
+      {find: '@config', replacement: fileURLToPath(new URL('./src/config', import.meta.url))},
       {find: '@stores', replacement: fileURLToPath(new URL('./src/stores', import.meta.url))},
       {find: '@templates', replacement: fileURLToPath(new URL('./src/templates', import.meta.url))},
       {

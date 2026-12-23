@@ -5,12 +5,6 @@ import Markdown from '@templates/Markdown.svelte';
 let {data} = $props();
 </script>
 
-<svelte:head><title>{data.title} | UI Ingredients</title></svelte:head>
-
-<Metadata
-	title={data.title}
-	description={data.description}
-	canonical={`https://ui-ingredients.xyz${data.permalink ?? `/components/${data.id}`}`}
-/>
+<Metadata doc={data} />
 
 <Markdown {...data} />
