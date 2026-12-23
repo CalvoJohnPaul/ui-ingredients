@@ -1,6 +1,10 @@
 <script lang="ts">
 import Metadata from '@components/Metadata.svelte';
-import {ArrowRightIcon, Grid01Icon} from '@untitled-theme/icons-svelte';
+import {
+	ArrowRightIcon,
+	Grid01Icon,
+	HeartIcon,
+} from '@untitled-theme/icons-svelte';
 import packageJson from 'ui-ingredients/package.json';
 
 const action =
@@ -82,6 +86,45 @@ const action =
 			</div>
 		</section>
 	</main>
+	<footer
+		class="flex items-center justify-center gap-1 pb-7 text-xs text-neutral-600 dark:text-neutral-400"
+	>
+		Made with
+		<svg aria-hidden="true" class="absolute size-0">
+			<defs>
+				<linearGradient id="heart-gradient">
+					<stop
+						stop-color="currentColor"
+						class="text-indigo-700 dark:text-indigo-300"
+					/>
+					<stop
+						offset="50%"
+						stop-color="currentColor"
+						class="text-violet-600 dark:text-violet-300"
+					/>
+					<stop
+						offset="100%"
+						stop-color="currentColor"
+						class="text-pink-600 dark:text-pink-400"
+					/>
+				</linearGradient>
+			</defs>
+		</svg>
+		<HeartIcon
+			aria-hidden="true"
+			class="mx-0.5 size-3.5"
+			stroke="url(#heart-gradient)"
+		/>
+		<span class="sr-only">love</span>
+		by
+		<a
+			href="https://jpcalvo.vercel.app"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="font-medium text-neutral-900 transition-colors hover:text-indigo-700 focus-visible:outline-offset-4 dark:text-neutral-100 dark:hover:text-pink-300"
+			>JP Calvo</a
+		>
+	</footer>
 </div>
 
 <style>
